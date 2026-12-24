@@ -1,0 +1,50 @@
+/* pages-sense/maps/view.wxss */
+body{font-family:-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif;height:100%}
+.island-home,body{background:#35c7ee;overflow:hidden}
+.island-home{height:100vh;position:relative;width:100vw}
+.island-home wx-button,.island-home wx-image,.island-home wx-view{box-sizing:border-box}
+.island-home wx-button::after{border:0}
+.home-sea{height:100%;inset:0;pointer-events:none;position:absolute;width:100%}
+.island-home .home-back{background:#ffffffb8;border:2px solid #ffffffa0;border-radius:18px;color:#276e89;font-size:36px;height:44px;line-height:38px;margin:0;padding:0;position:absolute;width:44px;z-index:3}
+.home-title{display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-justify-content:center;justify-content:center;pointer-events:none;position:absolute;text-align:center}
+.home-title-blue,.home-title-orange{font-size:32px;font-weight:900;letter-spacing:1px;line-height:1.25;text-shadow:2px 2px 0 #fff,-2px -2px 0 #fff,2px -2px 0 #fff,-2px 2px 0 #fff,0 4px 0 #1686b340}
+.home-title-blue{color:#156599}
+.home-title-orange{color:#f49d32}
+.island-home .home-island{-webkit-align-items:center;align-items:center;background:transparent;border:0;border-radius:24px;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-justify-content:flex-end;justify-content:flex-end;line-height:1.2;margin:0;overflow:visible;padding:0;position:absolute}
+.home-island-art{display:block;pointer-events:none;width:100%}
+.home-island-label{color:#684220;font-size:17px;font-weight:900;left:0;line-height:24px;pointer-events:none;position:absolute;text-align:center;text-shadow:1px 1px 0 #fff9df,-1px -1px 0 #fff9df,1px -1px 0 #fff9df,-1px 1px 0 #fff9df;width:100%}
+.home-island-current .home-island-label{color:#9a5d08}
+.home-discovered{background:#fff7da;border-radius:10px;color:#527547;font-size:10px;padding:3px 6px;position:absolute;right:8%;top:12%}
+.home-island-pressed{opacity:.85;-webkit-transform:scale(.97);transform:scale(.97)}
+.home-island-wait{color:#235d76;font-size:12px;-webkit-justify-content:center;justify-content:center;width:100%}
+.home-footer,.home-island-wait{-webkit-align-items:center;align-items:center;display:-webkit-flex;display:flex}
+.home-footer{gap:10px;-webkit-justify-content:space-between;justify-content:space-between;position:absolute}
+.island-home .home-reload,.island-home .home-resume,.island-home .home-tool{background:#fff8e9e8;border:2px solid #fff8e9;border-radius:20px;color:#65513a;font-size:12px;height:44px;line-height:40px;margin:0;padding:0 14px;white-space:nowrap}
+.island-home .home-resume{background:#078db8;color:#fff;-webkit-flex:1;flex:1;font-size:14px;font-weight:700;max-width:340px;overflow:hidden;text-overflow:ellipsis}
+.island-home .home-reload{background:transparent;border-color:transparent;color:#186489;font-size:11px}
+.island-pad .home-title-blue,.island-pad .home-title-orange{font-size:44px}
+.island-pad .home-island-label{font-size:22px;line-height:28px}
+@media(max-width:350px){.home-title-blue,.home-title-orange{font-size:27px}
+.home-island-label{font-size:14px;line-height:20px}
+.island-home .home-tool{padding:0 10px}
+}.game-map .home-title-blue{font-size:26px;letter-spacing:0}
+.game-map.island-pad .home-title-blue{font-size:38px}
+.game-map .home-island-label{left:1%;letter-spacing:-.3px;line-height:1.15;white-space:nowrap;width:98%}
+.map-rank{-webkit-align-items:center;align-items:center;border:2px solid #fff8df;border-radius:7px 7px 11px 11px;box-shadow:0 2px 4px #28463b38;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;gap:3px;height:30px;-webkit-justify-content:center;justify-content:center;pointer-events:none;position:absolute;right:3%;top:12%;width:25px}
+.map-rank-1{background:linear-gradient(145deg,#efd3ac,#b97e47);color:#78431f}
+.map-rank-2{background:linear-gradient(145deg,#edfaff,#91b9d0);color:#356582}
+.map-rank-3{background:linear-gradient(145deg,#fff1a0,#edb73f);color:#946012}
+.map-rank-bar{background:currentColor;border-radius:2px;box-shadow:0 1px 0 #ffffff80;height:3px;width:13px}
+.island-pad .map-rank{gap:4px;height:35px;width:30px}
+.island-pad .map-rank-bar{width:16px}
+.game-map .home-island-wait{font-size:10px}
+.stage-multiply,.stage-small{background:#b4e49a}
+.stage-large{background:#a7dcc5}
+.stage-middle{background:#b5eafa}
+@media(max-width:350px){.game-map .home-title-blue{font-size:23px}
+}.ns-touch-ripple{-webkit-animation:map-ripple .65s ease-out both;animation:map-ripple .65s ease-out both;border:2px solid #fff9;border-radius:50%;height:24px;margin:-12px;pointer-events:none;position:absolute;width:24px}
+@-webkit-keyframes map-ripple{from{opacity:.8;-webkit-transform:scale(.5);transform:scale(.5)}
+to{opacity:0;-webkit-transform:scale(2);transform:scale(2)}
+}@keyframes map-ripple{from{opacity:.8;-webkit-transform:scale(.5);transform:scale(.5)}
+to{opacity:0;-webkit-transform:scale(2);transform:scale(2)}
+}

@@ -1,0 +1,39 @@
+<view class="ns-tables {{layout.landscape?'ns-table-landscape':''}} {{layout.compact?'ns-table-compact':''}}" style="height:{{layout.height}}px;padding-bottom:{{layout.safeBottom}}px;">
+    <view class="ns-table-header">
+        <picker bindchange="onColumn" mode="selector" range="{{columns}}" value="{{column-1}}">
+            <view class="ns-picker">{{column}} 的口诀<text>⌄</text>
+            </view>
+        </picker>
+        <text class="ns-table-count">第 {{index+1}} / {{column}} 句 · 全部 45 句</text>
+    </view>
+    <view class="ns-table-body">
+        <view class="ns-table-stage">
+            <text class="ns-table-tip">点亮一{{transposed?'列':'行'}}，看看同一组</text>
+            <scroll-view class="ns-table-array" scrollY="true">
+                <view class="ns-table-row" style="grid-template-columns:repeat({{row.cells.length}},minmax(0,1fr))" wx:for="{{rows}}" wx:for-item="row" wx:key="id">
+                    <view bindtap="onGroup" class="ns-table-flower {{item.selected?'selected':''}}" data-index="{{item.group}}" wx:for="{{row.cells}}" wx:key="id">🌼</view>
+                </view>
+            </scroll-view>
+            <scroll-view class="ns-table-group-scroll" scrollX="true">
+                <view class="ns-table-groups">
+                    <button bindtap="onGroup" class="ns-table-group {{item.selected?'selected':''}}" data-index="{{item.id}}" wx:for="{{groups}}" wx:key="id">第{{item.id+1}}{{transposed?'列':'行'}}</button>
+                </view>
+            </scroll-view>
+        </view>
+        <view class="ns-table-panel">
+            <text class="ns-table-eyebrow">{{fact.a}} 组，每组 {{fact.b}} 个</text>
+            <text class="ns-chant">{{fact.phrase}}</text>
+            <text class="ns-equation">{{fact.equation}}</text>
+            <text class="ns-addition">{{addition}}</text>
+            <view class="ns-table-tools">
+                <button bindtap="onRead" class="ns-table-btn">数字读音</button>
+                <button bindtap="onTranspose" class="ns-table-btn">换方向看</button>
+            </view>
+            <view class="ns-table-nav">
+                <button bindtap="onPrev" class="ns-table-btn">← 上一句</button>
+                <button bindtap="onNext" class="ns-table-btn ns-table-primary">下一句 →</button>
+            </view>
+            <view bindtap="onPractice" class="ns-table-foot">理解之后，去玩口诀填空 ↗</view>
+        </view>
+    </view>
+</view>

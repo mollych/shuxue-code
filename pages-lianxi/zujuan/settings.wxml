@@ -1,0 +1,80 @@
+<import src="/templates/share-entry.wxml"></import>
+<template is="share-entry" data="{{shareEntryTitle:shareEntryTitle,shareEntryDescription:shareEntryDescription,singlePageShare:singlePageShare}}" wx:if="{{shareEntry}}"></template>
+<view class="page" wx:else>
+    <canvas id="exportSheet" style="position:fixed;left:-2000px;top:0;width:1240px;height:1754px;pointer-events:none;" type="2d"></canvas>
+    <view class="container">
+        <view class="section">
+            <view class="section-title">
+                <view class="section-title-line"></view>
+                <text class="section-title-text">出题数量（每种最多{{maxItemCount}}题）</text>
+            </view>
+            <view class="section-content">
+                <view class="quantity-row" wx:for="{{myArray}}" wx:key="index">
+                    <view class="quantity-label">{{item.name}}</view>
+                    <view class="quantity-control">
+                        <view class="number-box">
+                            <view bindtap="decrease" class="number-btn minus" data-index="{{index}}">-</view>
+                            <input bindinput="inputNumberValue" class="number-input" data-index="{{index}}" maxlength="{{countMaxLength}}" type="number" value="{{item.allcount}}"></input>
+                            <view bindtap="increase" class="number-btn plus" data-index="{{index}}">+</view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="section">
+            <view class="section-title">
+                <view class="section-title-line"></view>
+                <text class="section-title-text">出题设置</text>
+            </view>
+            <view class="section-content">
+                <view class="item-row">
+                    <view class="item-label">标题</view>
+                    <view class="item-control">
+                        <input bindinput="inputBiaoti" class="input-text" maxlength="20" minlength="1" type="text" value="{{biaoti}}"></input>
+                    </view>
+                </view>
+                <view class="item-row">
+                    <view class="item-label">副标题</view>
+                    <view class="item-control">
+                        <view class="tag-group">
+                            <view bindtap="toggleSelection" class="tag {{tag.inverted?'tag-inverted':''}}" data-text="{{tag.text}}" wx:for="{{tagbiaotis}}" wx:for-index="index0" wx:for-item="tag" wx:key="index">{{tag.text}}</view>
+                        </view>
+                    </view>
+                </view>
+                <view class="item-row blank-position-row" wx:if="{{blankApplicableCount>0}}">
+                    <view class="item-label">得数位置</view>
+                    <view class="item-control blank-position-control">
+                        <view class="tag-group">
+                            <view bindtap="handleeasyTagClick" class="tag {{!tag.inverted?'':'tag-inverted'}}" data-index="{{index3}}" wx:for="{{easys}}" wx:for-index="index3" wx:for-item="tag" wx:key="index">{{tag.text}}</view>
+                        </view>
+                        <text class="blank-position-hint" wx:if="{{blankApplicableCount<myArray.length}}">仅对其中 {{blankApplicableCount}} 项生效，其他题型保持原设置</text>
+                    </view>
+                </view>
+                <view class="item-row">
+                    <view class="item-label">字号</view>
+                    <view class="item-control">
+                        <view class="tag-group">
+                            <view bindtap="handlezihaoTagClick" class="tag {{!tag.inverted?'':'tag-inverted'}}" data-index="{{index1}}" wx:for="{{tagzihaos}}" wx:for-index="index1" wx:for-item="tag" wx:key="index">{{tag.text}}</view>
+                        </view>
+                    </view>
+                </view>
+                <view class="item-row">
+                    <view class="item-label">行间距</view>
+                    <view class="item-control">
+                        <view class="tag-group">
+                            <view bindtap="handlehangjianjuTagClick" class="tag {{!tag.inverted?'':'tag-inverted'}}" data-index="{{index}}" wx:for="{{taghangjianjus}}" wx:for-item="tag" wx:key="index">{{tag.text}}</view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="form-operation-area">
+                <view class="opr-area-but">
+                    <view bindtap="generate" class="btn btn-share" data-type="1" style="font-size:28rpx;">在线预览</view>
+                </view>
+                <view class="opr-area-but">
+                    <view bindtap="generate" class="btn btn-primary" data-type="2" style="font-size:28rpx;">分享到微信</view>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>

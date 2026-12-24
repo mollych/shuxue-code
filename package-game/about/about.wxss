@@ -1,0 +1,20 @@
+/* package-game/about/about.wxss */
+.container{box-sizing:border-box;height:100vh;margin:0 10px}
+.hdBar{border-bottom:1px solid #eee;clear:both;height:50px;line-height:50px;width:100%}
+.hdBar .title{float:left;font-weight:700}
+.bdContent{color:#555;font-size:14px;line-height:2;padding:10px 0;text-indent:1em}
+.container{-webkit-align-items:flex-start;align-items:flex-start;-webkit-justify-content:flex-start;justify-content:flex-start}
+wx-image{box-shadow:1px 2px 7px rgba(0,0,0,.3);height:100%;width:100%}
+wx-text.link{color:#337ab7;text-decoration:underline}
+.tip.hdBar{border-bottom:none}
+.tip.hdBar wx-text{font-weight:400;text-align:center;width:100%}
+.tip.bdContent{background:#eee;margin:0-10px;padding:10px}
+.container .tip.bdContent:first-child{text-indent:0}
+@media (min-width:768px) and (min-height:500px){.container{height:auto;margin:0 auto;max-width:920px;min-height:100vh;padding:24px}
+.hdBar .title{font-size:20px}
+.bdContent{font-size:18px;line-height:1.8}
+.table > wx-view{height:48px}
+.table > wx-view wx-text{font-size:18px;line-height:48px}
+.img{height:auto!important;max-width:100%}
+.img wx-image{width:100%}
+}

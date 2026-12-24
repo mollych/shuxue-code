@@ -1,0 +1,40 @@
+<scroll-view scrollY class="paper">
+    <view class="sheet">
+        <view class="hero">
+            <image class="forest" mode="aspectFill" src="{{forest}}"></image>
+            <view class="title">森林<view>邮局</view>
+            </view>
+            <view bindtap="welcome" class="listen" role="button">
+                <text>{{speaking?'Ⅱ':'▶'}}</text>{{speaking?'停止播放':'听栗栗说'}}</view>
+        </view>
+        <view class="body">
+            <navigator class="entry dispatch" url="{{cards[0].url}}">
+                <view class="stripe"></view>
+                <view class="delivery">
+                    <image class="letter" mode="aspectFit" src="{{post[1]}}"></image>
+                    <view class="grow">
+                        <view class="name">今日派送</view>
+                        <view class="caption">4 个村庄 · 20 封信</view>
+                    </view>
+                    <view class="go">出发<text>→</text>
+                    </view>
+                </view>
+            </navigator>
+            <view class="heading">
+                <text>更多邮路</text>
+                <view class="stamps">
+                    <view class="seal"></view>已集 {{count}} / {{total}} 枚邮戳</view>
+            </view>
+            <view class="routes">
+                <navigator class="entry row" url="{{item.url}}" wx:for="{{others}}" wx:key="key">
+                    <image class="art" mode="aspectFit" src="{{post[item.art]}}"></image>
+                    <view class="grow">
+                        <view class="name">{{item.name}}</view>
+                        <view class="caption">{{item.tip}}</view>
+                    </view>
+                    <view class="chevron"></view>
+                </navigator>
+            </view>
+        </view>
+    </view>
+</scroll-view>

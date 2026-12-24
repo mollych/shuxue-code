@@ -1,0 +1,6 @@
+/* components/tablet/tablet.wxss */
+.tabletInput{grid-gap:3px;background:#fff;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(2,55px);padding:10px;place-items:center center}
+.clearbotton{grid-column:5/7}
+.tabletKey{background-color:#e8f4d9;border-radius:5px;color:#39b54a;font-size:30px;height:100%;line-height:55px;padding:2px;text-align:center;width:100%}
+.hovers{opacity:.9;-webkit-transform:scale(.9,.9);transform:scale(.9,.9)}
+

@@ -1,0 +1,36 @@
+/* package-brain/topics/index.wxss */
+body{background:#fbf7ea}
+.orchard{background:radial-gradient(circle at 88% 35px,hsla(0,0%,100%,.2) 35px,transparent 35px),radial-gradient(circle at 12% 80px,hsla(0,0%,100%,.15) 22px,transparent 22px),radial-gradient(circle at 68% 120px,hsla(0,0%,100%,.12) 14px,transparent 14px),linear-gradient(180deg,#69b86b,#93ce87 34%,#fbf7ea 72%);color:#3d4a3e;height:100vh}
+.orchard-content{box-sizing:border-box;margin:0 auto;max-width:580px;padding:0 min(3.7vw,20px) calc(20px + env(safe-area-inset-bottom))}
+.card-label,.orchard-header,.orchard-progress{-webkit-align-items:center;align-items:center;display:-webkit-flex;display:flex}
+.orchard-header{height:min(15vw,78px);-webkit-justify-content:space-between;justify-content:space-between;padding:0 min(1.4vw,8px)}
+.orchard-title{color:#fff;font-size:min(5.6vw,28px);font-weight:800;text-shadow:0 2px 3px rgba(47,92,49,.22)}
+.orchard-progress{background:hsla(0,0%,100%,.96);border-radius:999px;box-shadow:0 3px 7px rgba(56,104,58,.14);color:#3e7a42;font-size:min(3.9vw,19px);font-weight:800;line-height:1.35;padding:.38em .85em}
+.card-label wx-image,.orchard-progress wx-image{height:1.3em;margin-right:.38em;width:1.3em}
+.orchard-grid{display:grid;gap:min(3.2vw,18px);grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));height:calc(100vh - min(15vw, 78px) - 20px - env(safe-area-inset-bottom));max-height:min(166vw,950px);min-height:min(132vw,640px)}
+.entry,.world{background:#fff;border-radius:min(5vw,26px);box-shadow:0 5px 14px rgba(93,150,95,.16);box-sizing:border-box;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;min-height:0;padding:min(1.75vw,10px) min(1.75vw,10px) 0;transition:-webkit-transform .12s ease;transition:transform .12s ease;transition:transform .12s ease,-webkit-transform .12s ease}
+.portrait{background:#f3f9ec;border-radius:min(3.65vw,19px);display:block;-webkit-flex:1;flex:1;min-height:0;width:100%}
+.card-label{-webkit-flex:none;flex:none;font-size:min(4.5vw,23px);font-weight:800;height:min(10.6vw,56px);-webkit-justify-content:center;justify-content:center;white-space:nowrap}
+.press{-webkit-transform:scale(.965);transform:scale(.965)}
+.round-size{color:#fff;font-size:min(3.8vw,19px);font-weight:600}
+.sheet{background:#fff;border-radius:min(4.8vw,24px);box-shadow:0 5px 14px rgba(93,150,95,.16);overflow:hidden}
+.columns,.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.heading,.level,.skill,.stars{-webkit-align-items:center;align-items:center;display:-webkit-flex;display:flex}
+.heading{background:#dbf2ff;color:#2478a6;font-size:min(4.6vw,22px);font-weight:800;height:min(10.5vw,54px);-webkit-justify-content:center;justify-content:center}
+.heading:last-child{background:#fff1c7;color:#96620b}
+.cell{min-width:0}
+.cell + .cell{border-left:1px solid #e8f1e0}
+.row + .row .cell{border-top:1px dashed #e2ecdc}
+.skill{font-size:min(4.25vw,21px);font-weight:700;height:8.1vh;max-height:min(16vw,76px);min-height:44px;padding:0 min(4.2vw,24px);white-space:nowrap}
+.medal{height:min(7.4vw,38px);margin-right:min(2.6vw,14px);width:min(7.4vw,38px)}
+.chevron{border-right:2px solid #91be91;border-top:2px solid #91be91;height:.4em;margin-left:auto;-webkit-transform:rotate(45deg);transform:rotate(45deg);width:.4em}
+.skill-press{background:#f3f9ec}
+.challenge .skill{height:3.65vh;-webkit-justify-content:center;justify-content:center;max-height:46px;min-height:27px}
+.challenge .medal{height:1.4em;margin-right:.5em;width:1.4em}
+.stars{padding:0 min(1.1vw,6px) 1px}
+.level{color:#3d4a3e;-webkit-flex:1;flex:1;font-size:min(3vw,16px);font-weight:800;height:3.8vh;-webkit-justify-content:center;justify-content:center;max-height:46px;min-height:27px;min-width:0;position:relative}
+.star{height:100%;width:96%}
+.level wx-text{left:50%;position:absolute;top:50%;-webkit-transform:translate(-50%,-42%);transform:translate(-50%,-42%)}
+.level-press{-webkit-transform:scale(.88);transform:scale(.88)}
+.tip{color:#597459;font-size:min(3.7vw,17px);margin:10px auto 0;text-align:center}
+

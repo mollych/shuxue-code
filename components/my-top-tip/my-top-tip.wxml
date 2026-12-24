@@ -1,0 +1,10 @@
+<view>
+    <view class="tipsWrap" wx:if="{{showTips}}">
+        <view class="arrow"></view>
+        <view class="tipsContent">
+            <image class="tipIcon" src="./my.png"></image>
+            <text>添加到我的小程序，使用更方便</text>
+            <text bindtap="closeTips" class="closeIcon">X</text>
+        </view>
+    </view>
+</view>

@@ -1,0 +1,9 @@
+{
+    "navigationBarTitleText": "乘法口诀学习馆",
+    "navigationStyle": "default",
+    "navigationBarBackgroundColor": "#F8F2E9",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F8F2E9",
+    "disableScroll": true,
+    "pageOrientation": "auto"
+}

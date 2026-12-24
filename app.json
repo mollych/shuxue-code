@@ -1,0 +1,233 @@
+{
+    "pages": [
+        "pages/index/index",
+        "pages/pk-home/index",
+        "pages/memory/index",
+        "pages/shushi-demo/shushi-demo",
+        "pages/zujuan/zujuan",
+        "pages/rank/rank",
+        "pages/my/my",
+        "pages/ziyuan/ziyuan"
+    ],
+    "window": {
+        "navigationBarTextStyle": "white",
+        "navigationBarTitleText": "口算数感天天练",
+        "navigationBarBackgroundColor": "#69B86B",
+        "backgroundColor": "#F8F8F8"
+    },
+    "tabBar": {
+        "color": "#666666",
+        "selectedColor": "#69B86B",
+        "borderStyle": "black",
+        "backgroundColor": "#ffffff",
+        "list": [
+            {
+                "pagePath": "pages/index/index",
+                "text": "我的首页",
+                "iconPath": "static/my/home.png",
+                "selectedIconPath": "static/my/home-active.png"
+            },
+            {
+                "pagePath": "pages/zujuan/zujuan",
+                "text": "口算出题",
+                "iconPath": "static/my/ziliao.png",
+                "selectedIconPath": "static/my/ziliao-active.png"
+            },
+            {
+                "pagePath": "pages/pk-home/index",
+                "text": "PK对战",
+                "iconPath": "static/my/yy.png",
+                "selectedIconPath": "static/my/yy-active.png"
+            },
+            {
+                "pagePath": "pages/ziyuan/ziyuan",
+                "text": "应用推荐",
+                "iconPath": "static/my/yy.png",
+                "selectedIconPath": "static/my/yy-active.png"
+            }
+        ]
+    },
+    "subPackages": [
+        {
+            "root": "pages-lianxi/",
+            "name": "lianxi",
+            "pages": [
+                "shuxue/shuxue",
+                "shuxue/practice",
+                "shuxue/kousuan",
+                "shuxue/kousuan2",
+                "shuxue/kousuanclock",
+                "shuxue/result",
+                "shuxue/score",
+                "shuxue/list",
+                "shuxue/print",
+                "shuxue/printclock",
+                "shuxue/group",
+                "zujuan/settings",
+                "zujuan/preview"
+            ]
+        },
+        {
+            "root": "pages-game/",
+            "name": "gameRoom",
+            "pages": [
+                "pages/room/index",
+                "pages/game/index"
+            ]
+        },
+        {
+            "root": "package-game/",
+            "name": "puzzles",
+            "pages": [
+                "shuerte/index",
+                "shuerte/shuerte",
+                "shuerte/record",
+                "index/index",
+                "shudu/shudu",
+                "setting/setting",
+                "record/record",
+                "about/about",
+                "24/24",
+                "help/help"
+            ]
+        },
+        {
+            "root": "package-brain/",
+            "name": "brain",
+            "pages": [
+                "practice/index",
+                "topics/index",
+                "home/index",
+                "select/index",
+                "play/index"
+            ]
+        },
+        {
+            "root": "package-jz/",
+            "name": "conversion",
+            "pages": [
+                "jz/jz"
+            ]
+        },
+        {
+            "root": "package-memory/",
+            "name": "memory",
+            "pages": [
+                "number/index",
+                "number/game",
+                "number/record",
+                "number/result",
+                "nback/index",
+                "nback/game",
+                "nback/record",
+                "nback/result"
+            ]
+        },
+        {
+            "root": "package-life/",
+            "name": "life",
+            "pages": [
+                "play/index"
+            ]
+        },
+        {
+            "root": "pages-static/",
+            "name": "basics",
+            "pages": [
+                "pages/index/index",
+                "pages/num_obj/num_obj",
+                "pages/shuzitiankong/shuzitiankong",
+                "pages/count/count",
+                "pages/big_or_small/big_or_small",
+                "pages/measure/index",
+                "pages/addition/addition",
+                "pages/subtraction/subtraction",
+                "pages/shufenjie/shufenjie",
+                "pages/shuhecheng/shuhecheng",
+                "pages/addInFive/addInFive",
+                "pages/subtractionInFive/subtractionInFive",
+                "pages/addInTen/addInTen",
+                "pages/subtractionInTen/subtractionInTen",
+                "pages/tenFenjie/tenFenjie",
+                "pages/tenJiajian/tenJiajian",
+                "pages/tenCou/tenCou",
+                "pages/tenPing/tenPing",
+                "pages/tenPo/tenPo",
+                "pages/ershijiajian/ershijiajian",
+                "pages/clock/clock",
+                "pages/money/money_1/money_1",
+                "pages/money/money_2/money_2",
+                "pages/money/money_3/money_3",
+                "pages/money/money_4/money_4"
+            ]
+        },
+        {
+            "root": "pages-game-1/",
+            "name": "multiplication",
+            "pages": [
+                "pages/index/index"
+            ]
+        },
+        {
+            "root": "pages-sense/",
+            "name": "numberSense",
+            "pages": [
+                "pages/home/index",
+                "pages/tables/index",
+                "pages/progress/index",
+                "pages/maps/small/index",
+                "pages/maps/middle/index",
+                "pages/maps/large/index",
+                "pages/maps/bridge/index",
+                "pages/maps/multiply/index",
+                "game/S01/index",
+                "game/S02/index",
+                "game/S03/index",
+                "game/S04/index",
+                "game/S05/index",
+                "game/S06/index",
+                "game/S07/index",
+                "game/S08/index",
+                "game/S09/index",
+                "game/S10/index",
+                "game/M11/index",
+                "game/M12/index",
+                "game/M13/index",
+                "game/M14/index",
+                "game/M15/index",
+                "game/M16/index",
+                "game/M17/index",
+                "game/M18/index",
+                "game/M19/index",
+                "game/M20/index",
+                "game/L21/index",
+                "game/L22/index",
+                "game/L23/index",
+                "game/L24/index",
+                "game/L25/index",
+                "game/L26/index",
+                "game/L27/index",
+                "game/L28/index",
+                "game/L29/index",
+                "game/L30/index",
+                "game/P31/index",
+                "game/P32/index",
+                "game/P33/index",
+                "game/P34/index",
+                "game/P35/index",
+                "game/P36/index",
+                "game/P37/index",
+                "game/P38/index",
+                "game/P39/index",
+                "game/P40/index",
+                "game/X41/index",
+                "game/X42/index",
+                "game/X43/index",
+                "game/X44/index",
+                "game/X45/index",
+                "game/X46/index"
+            ]
+        }
+    ],
+    "debug": false
+}

@@ -1,0 +1,16 @@
+<view class="print-page">
+    <image bindtap="previewImage" class="print-preview" mode="aspectFit" showMenuByLongpress="{{true}}" src="{{cover}}"></image>
+    <scroll-view style="height:0;">
+        <canvas canvasId="myCanvas" class="myCanvas" style="width:{{zwidth}}px;height:{{zheight}}px;"></canvas>
+    </scroll-view>
+    <view class="print-tip">
+        <text class="print-tip-text">点击图片可放大查看，长按可保存；下载 PDF 后可直接打印</text>
+    </view>
+    <view class="print-actions">
+        <view bindtap="showAnswer" class="btn btn-orange">{{showAnswer?'查看题目':'查看答案'}}</view>
+        <view bindtap="again" class="btn btn-green">重新生成</view>
+        <view bindtap="downloadQuestionPdf" class="btn btn-blue">下载题目 PDF</view>
+        <view bindtap="downloadAnswerPdf" class="btn btn-red">下载答案 PDF</view>
+    </view>
+    <ad adTheme="{{pageVideo.theme}}" adType="{{pageVideo.type}}" style="margin-top:200rpx;" unitId="{{pageVideo.unitId}}"></ad>
+</view>

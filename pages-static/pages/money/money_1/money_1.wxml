@@ -1,0 +1,36 @@
+<view class="money-game">
+    <view class="money-question-area">
+        <view class="money-pictures bg-green light padding-sm radius  margin-sm shadow">
+            <view wx:for="{{topicImage}}" wx:key="index">
+                <image class="timage" mode="aspectFit" src="../../../image/rmb/{{item}}"></image>
+            </view>
+        </view>
+        <view class="radius shadow bg-white padding-sm margin-sm">
+            <view class="inputnum2 inputnum2--total text-center text-lai">
+                <view wx:if="{{inputType==2}}"></view>
+                <view wx:if="{{inputType==1}}"></view>
+                <view wx:if="{{inputType==1}}"></view>
+                <view class="bg-orange light text-center" wx:if="{{result_yuan}}">{{answer_yuan==0?'':answer_yuan}}</view>
+                <view class="bg-green light text-center" wx:if="{{result_yuan}}">元</view>
+                <view class="bg-orange light  text-center" wx:if="{{result_jiao}}">{{answer_jiao==0?'':answer_jiao}}</view>
+                <view class="bg-green light  text-center" wx:if="{{result_jiao}}">角</view>
+                <view class="bg-orange light  text-center" wx:if="{{result_fen}}">{{answer_fen==0?'':answer_fen}}</view>
+                <view class="bg-green light  text-center" wx:if="{{result_fen}}">分</view>
+                <view wx:if="{{inputType==1}}"></view>
+                <view wx:if="{{inputType==1}}"></view>
+                <view wx:if="{{inputType==2}}"></view>
+            </view>
+        </view>
+    </view>
+    <view class="money-controls money-keypad radius shadow bg-white margin-sm">
+        <view class="margin-lr">
+            <scroll-view scrollX class="bg-white nav text-center">
+                <view bindtap="tabSelect" class="cu-item {{index==TabCur?'text-orange cur':''}}" data-id="{{index}}" wx:for="{{caidanList}}" wx:key="index">{{item}}</view>
+            </scroll-view>
+        </view>
+        <tablet bind:chlickNum="getClickNum" class="money-input"></tablet>
+    </view>
+    <view class="money-footer padding flex flex-direction">
+        <button class="bg-orange margin-top-sm lg" openType="share" style="width:60%;">推荐给好朋友</button>
+    </view>
+</view>

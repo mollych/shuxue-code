@@ -1,0 +1,24 @@
+/* components/my-top-tip/my-top-tip.wxss */
+.tipsWrap{-webkit-align-items:flex-end;align-items:flex-end;-webkit-animation:rotate .9s linear infinite;animation:rotate .9s linear infinite;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-justify-content:flex-end;justify-content:flex-end;position:fixed;right:0;top:-5px;width:300px;z-index:999}
+.tipIcon{-webkit-flex-shrink:0;flex-shrink:0;height:16px;margin-right:3px;width:16px}
+@-webkit-keyframes rotate{0%{-webkit-transform:translateY(0);transform:translateY(0)}
+25%{-webkit-transform:translateY(1px);transform:translateY(1px)}
+50%{-webkit-transform:translateY(2px) scale(1.01,.99);transform:translateY(2px) scale(1.01,.99)}
+75%{ransform:translateY(1px)}
+100%{-webkit-transform:translateY(0);transform:translateY(0)}
+}@keyframes rotate{0%{-webkit-transform:translateY(0);transform:translateY(0)}
+25%{-webkit-transform:translateY(1px);transform:translateY(1px)}
+50%{-webkit-transform:translateY(2px) scale(1.01,.99);transform:translateY(2px) scale(1.01,.99)}
+75%{ransform:translateY(1px)}
+100%{-webkit-transform:translateY(0);transform:translateY(0)}
+}.arrow{border:5px solid transparent;border-bottom-color:#f1f1f1;height:0;margin-right:60px;width:0}
+.tipsContent{-webkit-align-items:center;align-items:center;background-color:#f1f1f1;border-radius:4px;box-shadow:0 5px 10px -5px #f1f1f1;display:-webkit-flex;display:flex;height:28px;-webkit-justify-content:center;justify-content:center;margin-right:20px;padding:0 5px 0 7px}
+.tipsContent > wx-text{color:#4d4d4d;font-size:12px}
+.closeIcon{background:#fff;border-radius:6px;font-size:10px!important;margin-left:5px;padding:0 4px}
+@media (min-width:600px){.tipsWrap{max-width:100%;top:-5px;width:340px}
+.tipIcon{height:16px;margin-right:3px;width:16px}
+.arrow{border-width:5px;margin-right:60px}
+.tipsContent{border-radius:4px;box-shadow:0 5px 10px -5px #f1f1f1;height:auto;margin-right:20px;min-height:34px;padding:2px 8px}
+.tipsContent > wx-text{font-size:13px;line-height:1.5}
+.closeIcon{border-radius:6px;font-size:13px!important;margin-left:6px;padding:4px 8px}
+}

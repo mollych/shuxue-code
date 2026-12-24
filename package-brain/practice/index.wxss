@@ -1,0 +1,24 @@
+/* package-brain/practice/index.wxss */
+body{background:#fbf7ea}
+.orchard{background:radial-gradient(circle at 88% 35px,hsla(0,0%,100%,.2) 35px,transparent 35px),radial-gradient(circle at 12% 80px,hsla(0,0%,100%,.15) 22px,transparent 22px),radial-gradient(circle at 68% 120px,hsla(0,0%,100%,.12) 14px,transparent 14px),linear-gradient(180deg,#69b86b,#93ce87 34%,#fbf7ea 72%);color:#3d4a3e;height:100vh}
+.orchard-content{box-sizing:border-box;margin:0 auto;max-width:580px;padding:0 min(3.7vw,20px) calc(20px + env(safe-area-inset-bottom))}
+.card-label,.orchard-header,.orchard-progress{-webkit-align-items:center;align-items:center;display:-webkit-flex;display:flex}
+.orchard-header{height:min(15vw,78px);-webkit-justify-content:space-between;justify-content:space-between;padding:0 min(1.4vw,8px)}
+.orchard-title{color:#fff;font-size:min(5.6vw,28px);font-weight:800;text-shadow:0 2px 3px rgba(47,92,49,.22)}
+.orchard-progress{background:hsla(0,0%,100%,.96);border-radius:999px;box-shadow:0 3px 7px rgba(56,104,58,.14);color:#3e7a42;font-size:min(3.9vw,19px);font-weight:800;line-height:1.35;padding:.38em .85em}
+.card-label wx-image,.orchard-progress wx-image{height:1.3em;margin-right:.38em;width:1.3em}
+.orchard-grid{display:grid;gap:min(3.2vw,18px);grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));height:calc(100vh - min(15vw, 78px) - 20px - env(safe-area-inset-bottom));max-height:min(166vw,950px);min-height:min(132vw,640px)}
+.entry,.world{background:#fff;border-radius:min(5vw,26px);box-shadow:0 5px 14px rgba(93,150,95,.16);box-sizing:border-box;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;min-height:0;padding:min(1.75vw,10px) min(1.75vw,10px) 0;transition:-webkit-transform .12s ease;transition:transform .12s ease;transition:transform .12s ease,-webkit-transform .12s ease}
+.portrait{background:#f3f9ec;border-radius:min(3.65vw,19px);display:block;-webkit-flex:1;flex:1;min-height:0;width:100%}
+.card-label{-webkit-flex:none;flex:none;font-size:min(4.5vw,23px);font-weight:800;height:min(10.6vw,56px);-webkit-justify-content:center;justify-content:center;white-space:nowrap}
+.press{-webkit-transform:scale(.965);transform:scale(.965)}
+.orchard-content{display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;height:100vh}
+.orchard-header,.post-office{-webkit-flex:none;flex:none}
+.post-office{-webkit-align-items:center;align-items:center;background:#fff;border-radius:min(5vw,26px);box-shadow:0 5px 14px rgba(93,150,95,.16);display:-webkit-flex;display:flex;margin-bottom:min(3vw,16px);padding:min(1.7vw,9px) min(4vw,21px) min(1.7vw,9px) min(3vw,16px);transition:-webkit-transform .12s ease;transition:transform .12s ease;transition:transform .12s ease,-webkit-transform .12s ease}
+.post-letter{height:min(13vw,68px);margin-right:min(3vw,16px);width:min(14vw,72px)}
+.post-copy{-webkit-flex:1;flex:1}
+.post-title{font-size:min(4.7vw,24px);font-weight:800}
+.post-tip{color:#58735a;font-size:min(3.4vw,17px);margin-top:2px}
+.post-arrow{border-right:3px solid #529b53;border-top:3px solid #529b53;height:min(2.2vw,11px);margin-right:min(1vw,5px);-webkit-transform:rotate(45deg);transform:rotate(45deg);width:min(2.2vw,11px)}
+.orchard-grid{-webkit-flex:1;flex:1;height:auto;min-height:min(128vw,640px)}
+

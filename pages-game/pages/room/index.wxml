@@ -1,0 +1,62 @@
+<import src="/templates/share-entry.wxml"></import>
+<template is="share-entry" data="{{shareEntryTitle:shareEntryTitle,shareEntryDescription:shareEntryDescription,singlePageShare:singlePageShare}}" wx:if="{{shareEntry}}"></template>
+<view class="seek game-room-page responsive-game-page" wx:else>
+    <view class="custom-nav">
+        <view bindtap="onBackHome" class="nav-back">返回</view>
+        <view class="nav-title">{{typeName||'PK房间'}}</view>
+    </view>
+    <view class="seekBg">
+        <view class="guest peolpe">
+            <view class="linear linearreverse">
+                <view class="avatarWrap">
+                    <preset-avatar class="photo" preset="{{opponent.avatarPreset}}"></preset-avatar>
+                    <view class="ready-status" wx:if="{{opponent.isReady}}">已准备</view>
+                </view>
+                <view class="name">{{opponent.name}}</view>
+                <view class="padding">{{status==='matching'?'匹配中'+matchingDots:opponent.status}}</view>
+                <view class="tag tagOther">挑战者</view>
+            </view>
+        </view>
+        <view class="owner peolpe">
+            <view class="linear">
+                <view class="avatarWrap">
+                    <preset-avatar class="photo" preset="{{self.avatarPreset}}"></preset-avatar>
+                    <view class="ready-status" wx:if="{{self.isReady}}">已准备</view>
+                </view>
+                <view class="name">{{self.name}}</view>
+                <view class="padding">{{inviteCode?'房间号 '+inviteCode:'等待准备'}}</view>
+                <view class="tag">房主</view>
+            </view>
+        </view>
+        <image class="light" mode="widthFix" src="{{lightAsset}}"></image>
+        <view class="tips">{{statusText}}<image class="tipsImg" mode="widthFix" src="{{tipsAsset}}"></image>
+        </view>
+        <view class="action-stack">
+            <view class="action-slot">
+                <view bindtap="startMatch" class="primary-btn" wx:if="{{!mode}}">开始匹配</view>
+                <view bindtap="cancelCurrentAction" class="primary-btn" wx:elif="{{mode==='match'&&status==='matching'}}">取消匹配</view>
+                <view bindtap="cancelCurrentAction" class="primary-btn" wx:elif="{{mode==='invite'&&status==='waiting_friend'&&createdByMe}}">取消邀请</view>
+                <view bindtap="openGamePage" class="primary-btn" wx:elif="{{status==='playing'}}">{{isSpectator?'进入观战':'进入对战'}}</view>
+                <view class="primary-btn" wx:elif="{{isSpectator&&mode!=='match'}}">旁观中</view>
+                <view bindtap="restartRoom" class="primary-btn" wx:elif="{{!isSpectator&&status==='finished'&&isRoomOwner}}">再来一局</view>
+                <view class="primary-btn" wx:elif="{{!isSpectator&&status==='finished'}}">等待房主</view>
+                <view bindtap="toggleReady" class="primary-btn" wx:elif="{{!isSpectator&&mode&&status==='readying'}}">{{currentReady?'取消准备':'准备对战'}}</view>
+                <view class="primary-btn" wx:else>等待对手</view>
+            </view>
+            <view class="action-slot">
+                <button bindtap="handleInviteShareTap" class="secondary-btn action-button-reset" openType="share" wx:if="{{!mode||mode==='invite'}}">邀请好友</button>
+                <view bindtap="cancelCurrentAction" class="secondary-btn" wx:elif="{{mode==='match'}}">放弃比赛</view>
+                <view class="secondary-btn secondary-btn-disabled" wx:else>等待同步</view>
+            </view>
+            <view class="spectator-panel" wx:if="{{mode==='invite'&&spectators.length}}">
+                <view class="spectator-title">{{isRoomOwner?'点击旁观者可切换挑战者':'旁观者'}}{{isSpectator?'，你当前正在旁观':''}}</view>
+                <view class="spectator-list">
+                    <view bindtap="swapSpectator" class="spectator-item" data-user-id="{{item.userId}}" wx:for="{{spectators}}" wx:key="userId">
+                        <preset-avatar class="spectator-avatar" preset="{{item.avatarPreset}}"></preset-avatar>
+                        <view class="spectator-name">{{item.name}}</view>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>

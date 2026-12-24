@@ -1,0 +1,53 @@
+<view class="ns-record">
+    <text class="ns-record-title">每一次小小的探索</text>
+    <text class="ns-record-intro">这里记录做过的事，不给孩子排名，也不做能力诊断。</text>
+    <view class="ns-stats">
+        <view>
+            <text class="ns-stat-number">{{explored}}</text>
+            <text>探索过的玩法</text>
+        </view>
+        <view>
+            <text class="ns-stat-number">{{total}}</text>
+            <text>完成的小任务</text>
+        </view>
+        <view>
+            <text class="ns-stat-number">{{facts}} / 45</text>
+            <text>看过的口诀</text>
+        </view>
+    </view>
+    <view class="ns-setting">
+        <view>
+            <text>轻柔音效</text>
+            <text class="ns-caption">操作与节拍音，关闭后有视觉提示</text>
+        </view>
+        <switch bindchange="onSetting" checked="{{settings.sound}}" color="#779A7C" data-key="sound"></switch>
+    </view>
+    <view class="ns-setting">
+        <view>
+            <text>数字读音</text>
+            <text class="ns-caption">本地数字录音，不上传声音</text>
+        </view>
+        <switch bindchange="onSetting" checked="{{settings.voice}}" color="#779A7C" data-key="voice"></switch>
+    </view>
+    <view class="ns-setting">
+        <view>
+            <text>减少动态效果</text>
+            <text class="ns-caption">减少位移动效；教学光圈仍保留</text>
+        </view>
+        <switch bindchange="onSetting" checked="{{settings.reduceMotion}}" color="#779A7C" data-key="reduceMotion"></switch>
+    </view>
+    <text class="ns-record-heading">已经留下的足迹</text>
+    <view class="ns-empty-record" wx:if="{{!games.length}}">还没有记录。回到小岛，随便选一个喜欢的游戏吧。</view>
+    <view bindtap="onGame" class="ns-record-row" data-id="{{item.id}}" wx:for="{{games}}" wx:key="id">
+        <view>
+            <text class="ns-record-game">{{item.title}}</text>
+            <text class="ns-caption">完成 {{item.questions}} 题 · 用过 {{item.hints}} 次提示</text>
+        </view>
+        <text class="ns-record-replay">再探索 ↗</text>
+    </view>
+    <view class="ns-record-actions">
+        <button bindtap="onExport">复制本地记录 JSON</button>
+        <button bindtap="onClear">清空本子包记录</button>
+    </view>
+    <text class="ns-privacy-note">全部数据保存在当前微信的本地存储中。不收集姓名、生日、定位或录音；卸载、清理缓存或换设备可能丢失进度。云同步尚未接入。</text>
+</view>

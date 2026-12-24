@@ -1,0 +1,3 @@
+/* components/preset-avatar/index.wxss */
+.avatar-image{border-radius:inherit;display:block;height:100%;width:100%}
+

@@ -1,0 +1,82 @@
+<view class="s04-screen {{metric.landscape?'s04-landscape':''}} {{metric.padPortrait?'s04-pad':''}} {{metric.compact?'s04-compact':''}} {{metric.shortLandscape?'s04-short-landscape':''}} {{reduceMotion?'s04-reduced':''}}">
+    <image binderror="onArtError" bindload="onArtLoad" class="s04-painted" mode="scaleToFill" src="{{metric.background}}" style="left:{{metric.art.x}}px;top:{{metric.art.y}}px;width:{{metric.art.width}}px;height:{{metric.art.height}}px;"></image>
+    <view class="s04-art-notice" wx:if="{{artError}}">
+        <text>场景正在休息</text>
+        <button bindtap="onArtRetry">重试图片</button>
+    </view>
+    <view class="s04-nav" style="top:{{metric.top+4}}px;">
+        <button bindtap="onBack" class="s04-small">‹ 返回</button>
+        <button bindtap="onHome" class="s04-small">⌂ 小岛</button>
+    </view>
+    <view class="s04-title" style="left:{{metric.title.x}}px;top:{{metric.title.y}}px;width:{{metric.title.width}}px;height:{{metric.title.height}}px;">怪兽吃饼干</view>
+    <block wx:if="{{!view.finished}}">
+        <view class="s04-prompt" style="left:{{metric.prompt.x}}px;top:{{metric.prompt.y}}px;width:{{metric.prompt.width}}px;height:{{metric.prompt.height}}px;">
+            <view class="s04-target">
+                <text>🍪 × {{view.target}}</text>
+                <view class="s04-target-dots">
+                    <text wx:for="{{view.targetDots}}" wx:key="*this">●</text>
+                </view>
+            </view>
+            <button ariaLabel="重听任务" bindtap="onRepeat">♪</button>
+        </view>
+        <view class="s04-board" style="left:{{metric.board.x}}px;top:{{metric.board.y}}px;width:{{metric.board.width}}px;height:{{metric.board.height}}px;">
+            <view class="s04-progress">
+                <text>怪兽吃饼干</text>
+                <view class="s04-dots">
+                    <view class="s04-dot {{item.done?'s04-dot-done':item.active?'s04-dot-active':''}}" wx:for="{{view.rounds}}" wx:key="id"></view>
+                </view>
+                <text>{{view.round}} / 4</text>
+            </view>
+            <scroll-view bindscroll="onSceneScroll" scrollY="{{!drag}}" style="position:absolute;top:24px;width:100%;height:{{metric.board.height-82}}px;">
+                <view style="position:relative;height:{{view.sceneHeight}}px;">
+                    <view class="s04-monster" style="left:{{view.mouth.x}}px;top:{{view.mouth.y}}px;width:{{view.mouth.width}}px;height:{{view.mouth.height}}px;">
+                        <view class="s04-eyes">◉ ◉</view>
+                        <view class="s04-mouth">
+                            <text wx:if="{{!view.count}}">啊——</text>
+                            <text wx:for="{{view.eaten}}" wx:key="*this">🍪</text>
+                        </view>
+                    </view>
+                    <button ariaLabel="{{item.fed?'拿回一块饼干':item.distractor?'不是饼干':'喂一块饼干'}}" bindtap="onCookieTap" bindtouchend="onTouchEnd" bindtouchstart="onTouchStart" catchtouchcancel="onTouchCancel" catchtouchmove="onTouchMove" class="s04-cookie {{item.fed?'s04-fed':''}}" data-id="{{item.id}}" style="left:{{item.x}}px;top:{{item.y}}px;width:{{item.width}}px;height:{{item.height}}px;" wx:for="{{view.items}}" wx:key="id">
+                        <text>{{item.symbol}}</text>
+                        <text class="s04-fed-label" wx:if="{{item.fed}}">↩ 拿回</text>
+                    </button>
+                    <view class="s04-hand" style="left:{{view.hand.x}}px;top:{{view.hand.y}}px;" wx:if="{{guide&&!view.done&&view.target>0}}">☝</view>
+                </view>
+            </scroll-view>
+            <view class="s04-answer-panel">
+                <button bindtap="onNext" class="s04-primary" wx:if="{{view.done}}">{{view.round===4?'领取星星':'下一关'}} ➜</button>
+                <block wx:else>
+                    <button bindtap="onTake" class="s04-secondary">↩ 拿回</button>
+                    <button bindtap="onConfirm" class="s04-primary">✓ 完成</button>
+                </block>
+            </view>
+        </view>
+    </block>
+    <view class="s04-drag" style="left:{{drag.x}}px;top:{{drag.y}}px;" wx:if="{{drag}}">{{drag.symbol}}</view>
+    <view class="s04-message" style="top:{{metric.board.y-27}}px;" wx:if="{{!view.finished}}">{{view.task}}</view>
+    <view class="s04-utils" style="bottom:{{metric.bottom+10}}px;">
+        <button bindtap="onHint" class="s04-small" wx:if="{{!view.finished}}">☝ 提示</button>
+        <button bindtap="onReset" class="s04-small" wx:if="{{!view.finished&&!view.done}}">↻ 重摆</button>
+        <button bindtap="onSound" class="s04-small">{{sound?'♪ 声音':'♪ 静音'}}</button>
+        <button bindtap="onParent" class="s04-small">家长</button>
+    </view>
+    <text class="s04-storage" wx:if="{{storageNotice}}">{{storageNotice}}</text>
+    <view catchtouchmove="noop" class="s04-mask" wx:if="{{view.finished}}">
+        <view class="s04-modal">
+            <text class="s04-prize">🌟</text>
+            <text class="s04-modal-title">喂食小能手！</text>
+            <text class="s04-modal-copy">四关完成，小怪兽谢谢你！</text>
+            <button bindtap="onAgain" class="s04-primary">再玩一次</button>
+            <button bindtap="onHome" class="s04-secondary">回到小岛</button>
+        </view>
+    </view>
+    <view catchtouchmove="noop" class="s04-mask s04-parent" wx:if="{{parentOpen}}">
+        <view class="s04-modal">
+            <button bindtap="onParent" class="s04-close s04-small">关闭 ✕</button>
+            <text class="s04-modal-title">陪孩子按数取物</text>
+            <text class="s04-modal-copy">先听目标，再点饼干或拖到嘴边。淡色饼干表示已经喂过，点它可以拿回。只算饼干，不算玩具。三个等级分别练习零到五、零到八、零到十。零块时不用喂，直接点完成；第三档加入两个干扰物。</text>
+            <button bindtap="onVoice" class="s04-secondary">任务语音：{{voice?'开':'关'}}</button>
+            <button bindtap="onReduceMotion" class="s04-secondary">{{reduceMotion?'开启动画':'减少动画'}}</button>
+        </view>
+    </view>
+</view>

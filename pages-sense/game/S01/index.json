@@ -1,0 +1,7 @@
+{
+    "navigationStyle": "custom",
+    "navigationBarTitleText": "点点星球",
+    "pageOrientation": "auto",
+    "disableScroll": true,
+    "backgroundColor": "#ECF7E7"
+}

@@ -1,0 +1,4 @@
+<view class="legacy-entry">
+    <text>此入口已更新</text>
+    <navigator openType="switchTab" url="/pages/pk-home/index">前往PK 对战</navigator>
+</view>

@@ -1,0 +1,8 @@
+/* components/shushi-canvas/shushi-canvas.wxss */
+.shushi-canvas-container{-webkit-align-items:center;align-items:center;background-color:#fff;border-radius:5px;box-shadow:0 1px 5px rgba(0,0,0,.1);display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;padding:10px}
+.shushi-canvas{background-color:#fafafa;border:1px solid #e0e0e0;border-radius:4px;margin-bottom:10px}
+.canvas-actions{display:-webkit-flex;display:flex;gap:10px;margin-top:10px}
+.action-btn{background-color:#007aff;border:none;border-radius:15px;color:#fff;font-size:12px;height:30px;line-height:30px;min-width:60px}
+.action-btn:active{background-color:#0056cc;-webkit-transform:scale(.95);transform:scale(.95)}
+.action-btn[disabled]{background-color:#ccc;color:#999}
+

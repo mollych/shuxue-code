@@ -1,0 +1,27 @@
+/* package-memory/number/record.wxss */
+.page{background:#f4f7fb;min-height:100vh;padding:11px}
+.summary{background:#fff;border-radius:10px;box-shadow:0 4px 9px rgba(0,0,0,.06);display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;padding:13px}
+.item{text-align:center;width:48%}
+.num{color:#1976d2;font-size:21px;font-weight:700}
+.label{color:#666;font-size:12px;margin-top:3px}
+.actions{margin-top:8px}
+.clear-btn{background:#ef5350;border-radius:8px;color:#fff;font-size:14px;height:39px;line-height:39px;width:100%}
+.list{margin-top:8px}
+.record{background:#fff;border-radius:9px;box-shadow:0 3px 7px rgba(0,0,0,.05);margin-bottom:7px;padding:10px}
+.row{-webkit-align-items:center;align-items:center;display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between}
+.title{color:#333;font-size:14px;font-weight:700}
+.time{color:#999;font-size:11px}
+.line{color:#666;font-size:12px;line-height:1.6;margin-top:4px}
+.empty{color:#999;font-size:14px;margin-top:40px;text-align:center}
+@media (min-width:768px) and (min-height:500px){.page{box-sizing:border-box;margin:0 auto;max-width:960px;padding:28px}
+.summary{border-radius:18px;padding:24px}
+.num{font-size:36px}
+.label,.line{font-size:17px}
+.clear-btn{font-size:18px;height:48px;line-height:48px}
+.list{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.record{border-radius:16px;margin:0;padding:20px}
+.row{-webkit-flex-wrap:wrap;flex-wrap:wrap;gap:8px}
+.title{font-size:20px}
+.time{font-size:14px}
+.empty{font-size:20px}
+}

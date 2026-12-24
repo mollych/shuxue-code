@@ -1,0 +1,32 @@
+/* package-game/record/record.wxss */
+.tbody.selected{color:#ffc107;font-weight:700}
+.container{box-sizing:border-box;height:100vh;margin:0 10px}
+.hdBar{border-bottom:1px solid #eee;clear:both;height:50px;line-height:50px;width:100%}
+.hdBar wx-image{float:left;height:17px;padding:17px 7px;width:17px}
+.hdBar .title{float:left;font-weight:700}
+.hdBar .tip{color:#777;font-size:10px}
+.hdBar .right{-webkit-align-items:center;align-items:center;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;float:right;height:50px;-webkit-justify-content:center;justify-content:center}
+.container{-webkit-align-items:flex-start;align-items:flex-start;-webkit-justify-content:flex-start;justify-content:flex-start}
+.newRecord{border-bottom:none;margin-top:17px}
+.records>wx-view{clear:both;height:30px;line-height:30px;width:100%}
+.records>wx-view.thead{background:#eee;border:1px solid #eee;font-weight:700;height:35px;line-height:35px}
+.records wx-view.thead wx-text{border-right:1px solid #eee;font-size:15px}
+.records wx-view.thead wx-text:last-child{border:none}
+.records wx-text{float:left;font-size:14px;text-align:center}
+.records>wx-view wx-text:first-child{width:30%}
+.records>wx-view wx-text:nth-child(2),.records>wx-view wx-text:nth-child(3){width:20%}
+.records>wx-view wx-text:last-child{width:calc(30% - 3px)}
+.records>wx-view.tbody{border-bottom:1px dashed #eee;border-left:1px dashed #eee}
+.records wx-view.tbody wx-text,.records>wx-view.tbody{border-right:1px dashed #eee}
+.records wx-view.tbody wx-text:last-child{border:none}
+.records .total{font-weight:700}
+.records2{margin-bottom:10px}
+@media (min-width:768px) and (min-height:500px){.container{height:auto;margin:0 auto;max-width:920px;min-height:100vh;padding:24px}
+.hdBar .title{font-size:20px}
+.hdBar .tip{font-size:14px}
+.bdContent{font-size:18px;line-height:1.8}
+.table > wx-view{height:48px}
+.table > wx-view wx-text{font-size:18px;line-height:48px}
+.img{height:auto!important;max-width:100%}
+.img wx-image{width:100%}
+}

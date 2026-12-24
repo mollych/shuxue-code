@@ -1,0 +1,4 @@
+<view class="legacy-entry">
+    <text>此入口已更新</text>
+    <navigator openType="switchTab" url="/pages/index/index">前往首页练习</navigator>
+</view>

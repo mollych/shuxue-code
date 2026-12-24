@@ -1,0 +1,36 @@
+module.exports = [ {
+    key: "math",
+    name: "口算/竖式",
+    icon: "",
+    id: "math"
+}, {
+    key: "size",
+    name: "数感训练",
+    icon: "",
+    id: "size"
+}, {
+    key: "clock",
+    name: "时间题",
+    icon: "",
+    id: "clock"
+}, {
+    key: "money",
+    name: "人民币",
+    icon: "",
+    id: "money"
+}, {
+    key: "exchange",
+    name: "单位换算",
+    icon: "",
+    id: "exchange"
+}, {
+    key: "graph",
+    name: "几何图形",
+    icon: "",
+    id: "graph"
+}, {
+    key: "words",
+    name: "应用题",
+    icon: "",
+    id: "words"
+} ];

@@ -1,0 +1,81 @@
+/* pages-lianxi/shuxue/printclock.wxss */
+.print-page,.print-page wx-button,.print-page wx-image,.print-page wx-view,.responsive-page,.responsive-page wx-button,.responsive-page wx-image,.responsive-page wx-navigator,.responsive-page wx-view,.result-container,.result-container wx-button,.result-container wx-image,.result-container wx-view{box-sizing:border-box}
+.responsive-page{min-height:100vh;overflow-x:hidden;padding-bottom:env(safe-area-inset-bottom)}
+.practice-page.responsive-page,.settings-page.responsive-page{background:linear-gradient(180deg,#69b86b,transparent)}
+.list-page,.print-page,.result-container,.settings-page .form{margin-left:auto;margin-right:auto;max-width:450px;width:100%}
+.settings-page.responsive-page .form{margin-left:auto;margin-right:auto;overflow:hidden;width:calc(100% - 24px)}
+.settings-page .form-operation-area{-webkit-flex-wrap:wrap;flex-wrap:wrap;gap:12px}
+.settings-page .button-bottom,.settings-page .opr-area-but{-webkit-flex:1 1 130px;flex:1 1 130px;min-width:120px}
+.settings-page .button-bottom[style],.settings-page .opr-area-but[style]{width:auto!important}
+.settings-page .btn,.settings-page .button-bottom,.settings-page .opr-area-but .btn{max-width:188px;width:100%!important}
+.settings-page .cell-bd{min-width:0}
+.settings-page.responsive-page .cells-group-form .cell-select-after{padding-left:24px;padding-right:24px}
+.settings-page.responsive-page .cell-select .cell-bd:after,.settings-page.responsive-page .cells-group-form .cell-select .cell-bd:after{right:24px}
+.settings-page.responsive-page .cells-group-form .cell-select .select,.settings-page.responsive-page .select{padding-left:0!important;padding-right:44px!important;width:100%!important}
+.practice-page{padding-bottom:calc(250px + env(safe-area-inset-bottom))}
+.practice-page .calc_box,.practice-page .content,.practice-page .keyboard-new,.practice-page .page__bd,.practice-page .page__hd,.practice-page .tip-bar,.practice-page .weui-footer_fixed-bottom,.practice-page .weui-grids{margin-left:auto;margin-right:auto;max-width:450px;width:100%}
+.practice-page.responsive-page .calc_box,.practice-page.responsive-page .keyboard-container,.practice-page.responsive-page .nav-buttons-alt,.practice-page.responsive-page .weui-footer_fixed-bottom{width:calc(100% - 24px)}
+.practice-page.responsive-page .content,.practice-page.responsive-page .keyboard-new,.practice-page.responsive-page .tip-bar{width:100%}
+.practice-page .page__bd{padding-bottom:260px}
+.practice-page .practice-feedback{margin-top:12px!important}
+.practice-page .finish-panel{margin-top:12px;position:static!important}
+.practice-page .finish-actions,.practice-page .finish-summary{-webkit-flex-wrap:wrap;flex-wrap:wrap;gap:8px;padding-left:12px;padding-right:12px}
+.practice-page .finish-summary wx-image{margin-left:8px!important}
+.practice-page .finish-actions .btn{margin-left:0!important;margin-right:0!important;min-width:120px;width:auto}
+.practice-page .clock-preview{max-height:40vw;max-width:40vw}
+.practice-page .content wx-swiper{height:120px!important;line-height:120px!important;min-height:120px!important}
+.practice-page .keyboard-container,.practice-page .nav-buttons-alt,.practice-page .weui-footer_fixed-bottom{left:50%;max-width:450px;right:auto;-webkit-transform:translateX(-50%);transform:translateX(-50%);width:100%}
+.practice-page .tip-bar{margin-left:auto;margin-right:auto}
+.practice-page .comparison-row,.practice-page .key-row{gap:8px}
+.practice-page .key-item,.practice-page .weui-grid__label{min-height:44px}
+.practice-page #shushi-canvas,.practice-page .shushi-container wx-canvas{height:56vw!important;max-height:260px;width:100%!important}
+.practice-page .shushi-container{margin-left:auto;margin-right:auto;max-width:430px}
+.print-page{min-height:100vh;padding:12px 12px calc(16px + env(safe-area-inset-bottom))}
+.print-page .print-preview{background:#fff;height:70vh!important;max-height:490px;width:100%!important}
+.print-page .print-tip{display:-webkit-flex;display:flex;-webkit-justify-content:center;justify-content:center;padding:12px 0;text-align:center}
+.print-page .print-tip-text{color:#4caf50;font-size:13px;line-height:1.5}
+.print-page .print-actions{-webkit-align-items:center;align-items:center;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;gap:12px;-webkit-justify-content:center;justify-content:center}
+.print-page .print-actions .btn,.print-page .print-actions .foot-button{margin:0!important;min-width:130px;width:auto!important}
+.score-page{min-height:100vh;padding:12px}
+.score-page .preview_image{display:block;margin:0 auto;max-width:450px;width:100%}
+.print-page wx-ad{display:block;margin-top:40px!important}
+.result-container{padding-bottom:calc(20px + env(safe-area-inset-bottom));padding-left:12px;padding-right:12px}
+.result-container .action-bar{-webkit-flex-wrap:wrap;flex-wrap:wrap;gap:12px}
+.result-container .question-content{min-width:0}
+@media (min-width:768px){.responsive-page{background-color:#f5f7f5}
+.settings-page .form{margin-bottom:24px;margin-top:24px}
+.practice-page{padding-bottom:calc(170px + env(safe-area-inset-bottom))}
+.practice-page .page__bd{padding-bottom:180px}
+.practice-page .tip-bar{border-radius:6px 6px 0 0;padding:6px 11px}
+.practice-page .tip-text{font-size:13px}
+.practice-page .tip-btn{border-radius:8px;font-size:12px;padding:4px 9px}
+.practice-page .keyboard-new{border-top-left-radius:9px;border-top-right-radius:9px;padding:7px 28px calc(7px + env(safe-area-inset-bottom))}
+.practice-page .keyboard-new::before{height:2px;top:4px;width:26px}
+.practice-page .key-row{height:36px;margin-bottom:6px}
+.practice-page .key-row:last-child{margin-bottom:0}
+.practice-page .key-item{border-radius:6px;font-size:17px;margin:0 4px;max-height:none;min-height:0}
+.print-page{padding-top:20px}
+}@media (max-height:700px){.practice-page{padding-bottom:calc(195px + env(safe-area-inset-bottom))}
+.practice-page .page__bd{padding-bottom:200px}
+.practice-page .content wx-swiper{height:100px!important;line-height:100px!important;min-height:100px!important}
+.practice-page .tip-bar{padding-bottom:6px;padding-top:6px}
+.practice-page .keyboard-new{padding-top:6px}
+.practice-page .key-item,.practice-page .weui-grid__label{min-height:38px}
+}@media (max-width:360px){.settings-page .form{margin-left:10px;margin-right:10px}
+.settings-page .form-operation-area{margin-left:16px;margin-right:16px}
+.practice-page .tip-bar{-webkit-align-items:stretch;align-items:stretch;-webkit-flex-direction:column;flex-direction:column;gap:6px}
+.practice-page .tip-buttons{-webkit-justify-content:flex-end;justify-content:flex-end}
+}.btn{border-radius:4px;box-sizing:border-box;color:#fff;display:block;font-size:17px;font-weight:bolder;margin-left:auto;margin-right:auto;overflow:hidden;padding:8px 24px;position:relative;text-align:center;text-decoration:none;width:188px}
+.btn-share{background-color:orange;border-radius:25px}
+.btn-share:active{background-color:gray}
+@media (min-width:768px){body{background:#e9ebee}
+.print-page{margin:0 auto;max-width:688px;padding:20px 24px calc(16px + env(safe-area-inset-bottom));width:100%}
+.print-page .print-preview{background:transparent;border-radius:0;box-shadow:none;display:block;height:calc(100vh - 164px - env(safe-area-inset-bottom))!important;max-height:900px;min-height:320px;width:100%!important}
+.print-page .print-tip{padding:12px 0!important}
+.print-page .print-tip-text{color:#52604f!important;font-size:14px!important;font-weight:400;line-height:1.5!important}
+.print-page .print-actions{background:#fff;border-radius:16px;-webkit-flex-wrap:nowrap;flex-wrap:nowrap;gap:10px;padding:12px}
+.print-page .print-actions .btn,.print-page .print-actions .foot-button{-webkit-align-items:center;align-items:center;background:#fff;border:1px solid #83b887;border-radius:12px;box-shadow:none;color:#3e7544;display:-webkit-flex;display:flex;-webkit-flex:1 1 0;flex:1 1 0;font-size:16px;font-weight:500;height:auto;-webkit-justify-content:center;justify-content:center;letter-spacing:0;line-height:1.4;margin:0!important;max-width:220px;min-height:44px;min-width:0;padding:10px 6px;width:auto!important}
+.print-page .print-actions .btn-blue,.print-page .print-actions .foot-button{background:#5aa762;border-color:#5aa762;color:#fff}
+.print-page .print-actions .btn:active,.print-page .print-actions .foot-button:active{box-shadow:none;-webkit-transform:translateY(1px);transform:translateY(1px)}
+.print-page wx-ad{margin-top:24px!important}
+}

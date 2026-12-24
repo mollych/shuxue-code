@@ -1,0 +1,19 @@
+<template name="scene">
+    <view class="book-page">
+        <view class="book-field book-{{scene.place}}">
+            <block wx:if="{{scene.place==='room'}}">
+                <view class="book-window"></view>
+                <view class="book-table"></view>
+            </block>
+            <block wx:elif="{{scene.place!=='rug'&&scene.place!=='dusk'}}">
+                <view class="book-cloud"></view>
+                <view class="book-hill"></view>
+                <view class="book-bank"></view>
+                <view class="book-texture"></view>
+            </block>
+            <view class="book-part book-{{part.style}} {{part.paper?'book-paper':''}}" style="left:{{part.x}}%;top:{{part.y}}%;width:{{part.w}}%;height:{{part.h}}%;" wx:for="{{scene.parts}}" wx:for-item="part" wx:key="index">
+                <image class="book-art" mode="aspectFit" src="{{part.src}}"></image>
+            </view>
+        </view>
+    </view>
+</template>

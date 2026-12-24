@@ -1,0 +1,33 @@
+/* package-brain/home/index.wxss */
+.paper,body{background:#f9f1dc;color:#244b3a;height:100vh}
+.sheet{background:#fff8e9;margin:auto;max-width:580px;min-height:100vh}
+.hero{padding-top:50%;position:relative;width:100%}
+.forest{height:100%;inset:0;width:100%}
+.forest,.title{position:absolute}
+.title{color:#204c36;font-family:STKaiti,KaiTi,serif;font-size:min(10.4vw,60px);font-weight:900;left:7%;letter-spacing:.04em;line-height:1.06;text-shadow:1px 2px #ffedbb;top:15%;-webkit-transform:rotate(-5deg);transform:rotate(-5deg)}
+.title wx-view{margin-left:.34em}
+.delivery,.go,.heading,.listen,.row,.stamps{-webkit-align-items:center;align-items:center;display:-webkit-flex;display:flex}
+.listen{background:#fff8e4ed;border:1px solid #dbbe84;border-radius:40px;color:#714525;font-size:min(3.3vw,18px);font-weight:600;left:8%;padding:.52em .9em;position:absolute;top:66%}
+.listen wx-text{color:#ae4726;font-size:.83em;margin-right:.52em}
+.body{margin-top:-4%;padding:0 5% calc(22px + env(safe-area-inset-bottom));position:relative}
+.dispatch,.routes{background:#fffef7;border:1px solid #eddfbf;border-radius:min(4.6vw,24px);overflow:hidden}
+.dispatch{box-shadow:0 5px 14px #75461113}
+.stripe{background:repeating-linear-gradient(-55deg,#c85836,#c85836 12px,#fff8eb 0,#fff8eb 20px,#328478 0,#328478 32px,#fff8eb 0,#fff8eb 40px);height:min(1.7vw,9px)}
+.delivery{padding:min(3vw,15px) 5% min(3vw,15px) 3%}
+.letter{height:min(15.8vw,85px);margin-right:3%;-webkit-transform:rotate(-6deg);transform:rotate(-6deg);width:min(17vw,92px)}
+.grow{-webkit-flex:1;flex:1}
+.name{font-size:min(4.65vw,25px);font-weight:800;letter-spacing:.035em}
+.delivery .name{font-size:min(5.3vw,28px)}
+.caption,.stamps{color:#75684f;font-size:min(3.45vw,18px)}
+.caption{margin-top:.25em}
+.go{background:#24644e;border-radius:50px;color:#fff9e5;font-size:min(4.25vw,23px);font-weight:700;padding:.72em .95em}
+.go wx-text{margin-left:.3em}
+.heading{font-size:min(4.85vw,26px);font-weight:800;-webkit-justify-content:space-between;justify-content:space-between;margin:min(5vw,23px) 1.5% min(2.6vw,15px)}
+.stamps{color:#a24b2c;font-weight:500}
+.seal{border:1px solid;border-radius:50%;height:.8em;margin-right:.66em;outline:1px dashed;outline-offset:2px;width:.8em}
+.row{border-bottom:1px dashed #e6dcc4;margin:0 4.8%;padding:min(2.2vw,11px) 0}
+.row:last-child{border:0}
+.art{height:min(13.8vw,72px);margin-right:5%;width:min(14.2vw,74px)}
+.chevron{border-right:2px solid #83957a;border-top:2px solid #83957a;height:min(1.85vw,10px);margin-right:2%;-webkit-transform:rotate(45deg);transform:rotate(45deg);width:min(1.85vw,10px)}
+.navigator-hover{background:#f9efd3;opacity:.75}
+

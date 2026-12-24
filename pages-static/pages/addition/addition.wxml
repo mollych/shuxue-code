@@ -1,0 +1,59 @@
+<view class="arithmetic-game">
+    <view class="hero">
+        <view class="hero-copy">
+            <text class="eyebrow">{{eyebrow}}</text>
+            <text class="title">{{title}}</text>
+            <text class="subtitle">{{subtitle}}</text>
+        </view>
+        <view class="hero-actions">
+            <button class="share-button share-button--top" openType="share">分享</button>
+            <view class="answer-card answer-card--{{feedbackTone}}">
+                <text class="answer-label">进度</text>
+                <text class="answer-value">{{progressText}}</text>
+            </view>
+        </view>
+    </view>
+    <view class="game-board">
+        <view class="stage stage--{{feedbackTone}}">
+            <view class="stage-glow"></view>
+            <view class="visual-grid visual-grid--{{maxTotal}}">
+                <view class="visual-slot visual-slot--{{item.state}} {{item.active?'visual-slot--focus':''}} {{!item.visible?'visual-slot--hidden':''}}" wx:for="{{visualItems}}" wx:key="id">
+                    <image class="object formula-object" mode="aspectFit" src="{{item.src}}" wx:if="{{item.state!='empty'}}"></image>
+                </view>
+            </view>
+            <view class="formula-fill">
+                <view class="fill-slot {{activeSlotIndex==0?'fill-slot--active':''}}">
+                    <text>{{answers[0]||'?'}}</text>
+                </view>
+                <view class="fill-symbol">
+                    <text>{{currentTopic.symbol}}</text>
+                </view>
+                <view class="fill-slot {{activeSlotIndex==2?'fill-slot--active':''}}">
+                    <text>{{answers[2]||'?'}}</text>
+                </view>
+                <view class="fill-equals">
+                    <text>=</text>
+                </view>
+                <view class="fill-slot {{activeSlotIndex==3?'fill-slot--active':''}}">
+                    <text>{{answers[3]||'?'}}</text>
+                </view>
+            </view>
+        </view>
+        <view class="control-panel control-panel--keypad-only">
+            <view class="number-pad number-pad--twelve">
+                <view bindtap="getClickNum" class="number-key" data-num="{{item}}" wx:for="{{digitKeys}}" wx:key="*this">
+                    <text>{{item}}</text>
+                </view>
+                <view bindtap="getClickNum" class="number-key number-key--ghost" data-num="clear">
+                    <text>清除</text>
+                </view>
+                <view bindtap="getClickNum" class="number-key number-key--zero" data-num="0">
+                    <text>0</text>
+                </view>
+                <view bindtap="confirmAnswer" class="number-key number-key--confirm">
+                    <text>确定</text>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>

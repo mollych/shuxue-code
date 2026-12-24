@@ -1,0 +1,105 @@
+<import src="../practice/ui/frame.wxml"></import>
+<view class="page responsive-page practice-page practice-sample {{finish==1?'practice-complete':''}}">
+    <template is="practice-header" data="{{currentNum:currentNum,totalNum:totalNum,time:time,faSheng:faSheng}}"></template>
+    <view class="page__bd">
+        <view class="calc_box">
+            <view class="content">
+                <swiper current="{{currentNum}}" style="height:240rpx;min-height:240rpx;line-height:240rpx;" vertical="{{true}}">
+                    <swiper-item catchtouchmove="onTouchMove" class="hanzi" wx:for="{{questionList}}" wx:key="index">
+                        <view class="question-line" style="font-size:{{fontSize}}">
+                            <block wx:for="{{item.items}}" wx:for-index="subIndex" wx:for-item="subItem" wx:key="subIndex">
+                                <view class="q-item" wx:if="{{subItem!=''}}">{{subItem}}</view>
+                                <view class="q-blank" wx:else>{{answer}}</view>
+                            </block>
+                        </view>
+                    </swiper-item>
+                </swiper>
+                <view class="pinyin"></view>
+            </view>
+        </view>
+        <view class="practice-feedback">
+            <image class="bt-img" src="/pages-lianxi/assets/icons/{{rightAndWrong}}.png" wx:if="{{rightAndWrong!=''}}"></image>
+            <view class="feedback-placeholder" style="height:137rpx;" wx:else></view>
+        </view>
+        <template is="practice-finish" data="{{rightNum:rightNum,totalNum:totalNum,score:100/totalNum*rightNum}}" wx:if="{{finish==1}}"></template>
+    </view>
+    <view bindtap="hideAnswerCard" class="answer-card-mask" wx:if="{{answerCardVisible}}"></view>
+    <view class="answer-card" wx:if="{{answerCardVisible}}">
+        <view class="answer-card-title">答题卡</view>
+        <view class="answer-card-info">
+            <view class="answer-card-info-item">
+                <view class="answer-card-info-box current"></view>
+                <text>当前题</text>
+            </view>
+            <view class="answer-card-info-item">
+                <view class="answer-card-info-box correct"></view>
+                <text>正确</text>
+            </view>
+            <view class="answer-card-info-item">
+                <view class="answer-card-info-box wrong"></view>
+                <text>错误</text>
+            </view>
+            <view class="answer-card-info-item">
+                <view class="answer-card-info-box has-answer"></view>
+                <text>已答</text>
+            </view>
+        </view>
+        <view class="answer-card-content">
+            <view bindtap="jumpToQuestion" class="answer-card-item {{currentNum==index?'current':''}} {{item.myresult=='gou'?'correct':item.myresult=='cha'?'wrong':answerList[index].answer?'has-answer':''}} {{answerList[index].isSubmitted?'submitted':''}}" data-index="{{index}}" wx:for="{{questionList}}" wx:key="index">{{index+1}}</view>
+        </view>
+        <view class="answer-card-buttons">
+            <view bindtap="hideAnswerCard" class="answer-card-close">关闭</view>
+            <view bindtap="submitAllQuestions" class="answer-card-submit">提交全部</view>
+        </view>
+    </view>
+    <view class="keyboard-container" wx:if="{{keyboardVisible&&finish!=1}}">
+        <view class="tip-bar">
+            <view class="tip-text">
+                <text class="phone-only">答题提示：直接写出数字</text>
+                <text class="pad-only">输入答案</text>
+            </view>
+            <view class="tip-buttons">
+                <view bindtap="canvasswitch" class="tip-btn">草稿纸</view>
+                <view bindtap="bindNumber" class="tip-btn tip-btn-close" data-number="-1">
+                    <text class="phone-only"> 删 除 </text>
+                    <text class="pad-only">删除</text>
+                </view>
+            </view>
+        </view>
+        <view class="keyboard-new">
+            <view class="key-row">
+                <view bindtap="bindNumber" class="key-item" data-number="1">1</view>
+                <view bindtap="bindNumber" class="key-item" data-number="2">2</view>
+                <view bindtap="bindNumber" class="key-item" data-number="3">3</view>
+            </view>
+            <view class="key-row">
+                <view bindtap="bindNumber" class="key-item" data-number="4">4</view>
+                <view bindtap="bindNumber" class="key-item" data-number="5">5</view>
+                <view bindtap="bindNumber" class="key-item" data-number="6">6</view>
+            </view>
+            <view class="key-row">
+                <view bindtap="bindNumber" class="key-item" data-number="7">7</view>
+                <view bindtap="bindNumber" class="key-item" data-number="8">8</view>
+                <view bindtap="bindNumber" class="key-item" data-number="9">9</view>
+            </view>
+            <view class="key-row">
+                <view bindtap="bindNumber" class="key-item" data-number=".">.</view>
+                <view bindtap="bindNumber" class="key-item" data-number="0">0</view>
+                <view bindtap="submitAnswer" class="key-item key-confirm">确认</view>
+            </view>
+        </view>
+    </view>
+    <view class="nav-buttons-alt" wx:if="{{finish!=1&&!keyboardVisible}}">
+        <view class="tip-bar">
+            <view class="tip-text">
+                <text class="phone-only">答题提示：直接写出数字</text>
+                <text class="pad-only">输入答案</text>
+            </view>
+            <view class="tip-buttons">
+                <view bindtap="canvasswitch" class="tip-btn">草稿纸</view>
+                <view bindtap="toggleKeyboard" class="tip-btn tip-btn-close">打开键盘</view>
+            </view>
+        </view>
+    </view>
+    <caogao-canvas bind:close="delCanvas" isNightMode="{{false}}" show="{{canvasshow==1}}"></caogao-canvas>
+</view>

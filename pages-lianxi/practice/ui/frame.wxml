@@ -1,0 +1,21 @@
+<template name="practice-finish">
+    <view class="finish-summary">
+        <view class="stat-chip stat-right">
+            <image src="/pages-lianxi/assets/icons/gou.png"></image>{{rightNum}}题</view>
+        <view class="stat-chip stat-wrong">
+            <image src="/pages-lianxi/assets/icons/cha.png"></image>{{totalNum-rightNum}}题</view>
+        <view class="stat-chip stat-score">
+            <image src="/pages-lianxi/assets/icons/score.png"></image>{{score}}分</view>
+    </view>
+    <view class="finish-actions">
+        <view bindtap="toResult" class="btn">查看结果</view>
+    </view>
+</template>
+<template name="practice-header">
+    <view class="page__hd unified-header">
+        <view class="hd-chip">✏️ {{currentNum+1}}/{{totalNum}}</view>
+        <view class="hd-chip">⏱️ {{time}}</view>
+        <view bindtap="toggleAudio" class="hd-chip">{{faSheng?'🔔':'🔕'}}</view>
+        <view bindtap="toggleAnswerCard" class="hd-chip">📋 答题卡</view>
+    </view>
+</template>

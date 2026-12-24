@@ -1,0 +1,68 @@
+<view class="s02-screen {{metric.landscape?'s02-landscape':''}} {{metric.padPortrait?'s02-pad':''}} {{metric.compact?'s02-compact':''}} {{metric.shortLandscape?'s02-short-landscape':''}} {{reduceMotion?'s02-reduced':''}}">
+    <image binderror="onArtError" bindload="onArtLoad" class="s02-painted" mode="scaleToFill" src="{{metric.background}}" style="left:{{metric.art.x}}px;top:{{metric.art.y}}px;width:{{metric.art.width}}px;height:{{metric.art.height}}px;"></image>
+    <view class="s02-art-notice" wx:if="{{artError}}">
+        <text>场景正在休息</text>
+        <button bindtap="onArtRetry">重试图片</button>
+    </view>
+    <view class="s02-nav" style="top:{{metric.top+4}}px;">
+        <button ariaLabel="返回" bindtap="onBack" class="s02-small">{{metric.compact?'‹':'‹ 返回'}}</button>
+        <button ariaLabel="回到小岛" bindtap="onHome" class="s02-small">{{metric.compact?'⌂':'⌂ 小岛'}}</button>
+    </view>
+    <view class="s02-title" style="left:{{metric.title.x}}px;top:{{metric.title.y}}px;width:{{metric.title.width}}px;height:{{metric.title.height}}px;">闪闪豆豆</view>
+    <block wx:if="{{!view.finished}}">
+        <view class="s02-prompt" style="left:{{metric.prompt.x}}px;top:{{metric.prompt.y}}px;width:{{metric.prompt.width}}px;height:{{metric.prompt.height}}px;">
+            <text>{{view.task}}</text>
+            <button ariaLabel="重听任务" bindtap="onRepeat">♪</button>
+        </view>
+        <view class="s02-board" style="left:{{metric.board.x}}px;top:{{metric.board.y}}px;width:{{metric.board.width}}px;height:{{metric.board.height}}px;">
+            <view class="s02-progress">
+                <text>豆豆花园</text>
+                <view class="s02-dots">
+                    <view class="s02-dot {{item.done?'s02-dot-done':item.active?'s02-dot-active':''}}" wx:for="{{view.rounds}}" wx:key="id"></view>
+                </view>
+                <text>{{view.round}} / 4</text>
+            </view>
+            <view class="s02-bean" style="left:{{item.x}}px;top:{{item.y}}px;width:{{item.size}}px;height:{{item.size}}px;" wx:if="{{view.showing}}" wx:for="{{view.beans}}" wx:key="id"></view>
+            <view class="s02-empty" wx:if="{{view.showing&&view.empty}}">◯<text>一个也没有</text>
+            </view>
+            <view class="s02-answer-panel">
+                <view class="s02-success" wx:if="{{view.done}}">
+                    <text>观察成功！</text>
+                    <button bindtap="onNext" class="s02-primary">{{view.round===4?'领取星星':'下一关'}} ➜</button>
+                </view>
+                <block wx:else>
+                    <text class="s02-pick-guide" wx:if="{{view.ready&&guide}}">☝ 点一个数字</text>
+                    <view class="s02-choices" wx:if="{{view.ready}}">
+                        <button bindtap="onAnswer" class="s02-choice s02-choice-{{item.value}}" data-value="{{item.value}}" wx:for="{{view.choices}}" wx:key="value">{{item.label}}</button>
+                    </view>
+                    <text class="s02-subtle" wx:else>{{view.showing?'记住它们的样子':'☝ 先看，再选数字'}}</text>
+                </block>
+            </view>
+        </view>
+    </block>
+    <view class="s02-utils" style="bottom:{{metric.bottom+10}}px;">
+        <button bindtap="onHint" class="s02-small" wx:if="{{!view.finished}}">☝ 提示</button>
+        <button bindtap="onReset" class="s02-small" wx:if="{{!view.finished&&!view.done}}">↻ 重看</button>
+        <button bindtap="onSound" class="s02-small">{{sound?'♪ 声音':'♪ 静音'}}</button>
+        <button bindtap="onParent" class="s02-small">家长</button>
+    </view>
+    <text class="s02-storage" wx:if="{{storageNotice}}">{{storageNotice}}</text>
+    <view catchtouchmove="noop" class="s02-mask" wx:if="{{view.finished}}">
+        <view class="s02-modal">
+            <text class="s02-prize">🌟</text>
+            <text class="s02-modal-title">观察小能手！</text>
+            <text class="s02-modal-copy">四关完成，小眼睛真敏锐！</text>
+            <button bindtap="onAgain" class="s02-primary">再玩一次</button>
+            <button bindtap="onHome" class="s02-secondary">回到小岛</button>
+        </view>
+    </view>
+    <view catchtouchmove="noop" class="s02-mask s02-parent" wx:if="{{parentOpen}}">
+        <view class="s02-modal">
+            <button bindtap="onParent" class="s02-close s02-small">关闭 ✕</button>
+            <text class="s02-modal-title">陪孩子练习快速识数</text>
+            <text class="s02-modal-copy">先听完任务，再观察闪现的豆豆。鼓励孩子记住小组的样子。重看不扣分，不需要催促。</text>
+            <button bindtap="onVoice" class="s02-secondary">任务语音：{{voice?'开':'关'}}</button>
+            <button bindtap="onReduceMotion" class="s02-secondary">{{reduceMotion?'开启动画':'减少动画'}}</button>
+        </view>
+    </view>
+</view>

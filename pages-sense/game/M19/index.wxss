@@ -1,0 +1,83 @@
+/* pages-sense/game/M19/index.wxss */
+body{background:#e4edcd;color:#61452e;font-family:PingFang SC,Microsoft YaHei,sans-serif;height:100%;overflow:hidden;width:100%}
+wx-button{box-sizing:border-box;font:inherit;line-height:1.3;margin:0;padding:0}
+wx-button::after{border:0}
+.m19-screen{background:linear-gradient(#d8e8bd,#eff4d9 45%,#b3ce93);height:100%;overflow:hidden;position:relative;width:100%}
+.m19-painted{pointer-events:none;position:absolute}
+.m19-nav{display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;gap:6px;left:12px;position:absolute;z-index:4}
+.m19-small{background:rgba(255,252,231,.92);border-radius:18px;box-shadow:0 3px 0 rgba(88,65,25,.14);color:#684a32;font-size:14px;font-weight:600;min-height:44px;min-width:58px;padding:8px 12px}
+.m19-title{color:#624428;font-size:32px;font-weight:900;letter-spacing:4px;pointer-events:none;text-shadow:0 2px #fff4cf}
+.m19-prompt,.m19-title{-webkit-align-items:center;align-items:center;display:-webkit-flex;display:flex;-webkit-justify-content:center;justify-content:center;position:absolute}
+.m19-prompt{font-size:18px;font-weight:700;gap:5px;text-align:center;z-index:2}
+.m19-prompt wx-text{-webkit-flex:1;flex:1}
+.m19-prompt wx-button{background:rgba(255,251,224,.85);border-radius:50%;color:#655037;font-size:23px;height:44px;min-width:44px;width:44px}
+.m19-board{border-radius:20px;position:absolute;touch-action:none}
+.m19-progress{-webkit-align-items:center;align-items:center;font-size:12px;font-weight:600;-webkit-justify-content:space-between;justify-content:space-between;left:10px;opacity:.8;position:absolute;right:10px;top:2px}
+.m19-dots,.m19-progress{display:-webkit-flex;display:flex}
+.m19-dots{gap:6px}
+.m19-dot{background:#d4c7a8;border-radius:50%;height:7px;width:7px}
+.m19-dot-active{background:#a97742}
+.m19-dot-done{background:#77a56a}
+.m19-hand{-webkit-animation:m19-guide 3s ease-in-out infinite;animation:m19-guide 3s ease-in-out infinite;-webkit-filter:drop-shadow(0 2px 2px #8d6f44);filter:drop-shadow(0 2px 2px #8d6f44);font-size:32px;pointer-events:none;position:absolute;z-index:6}
+.m19-answer-panel{-webkit-align-items:center;align-items:center;bottom:8px;display:-webkit-flex;display:flex;-webkit-justify-content:center;justify-content:center;left:4px;min-height:62px;position:absolute;right:4px}
+.m19-subtle{color:#876e52;font-size:12px;font-weight:400}
+.m19-choices{display:-webkit-flex;display:flex;gap:7px;-webkit-justify-content:center;justify-content:center;width:100%}
+.m19-choice{border:1px solid rgba(121,88,47,.13);border-radius:15px;box-shadow:0 4px 0 rgba(114,90,42,.17);-webkit-flex:1;flex:1;font-size:16px;font-weight:800;max-width:150px;min-height:46px}
+.m19-choice-equal{background:#f5d798;color:#795020}
+.m19-choice-more{background:#d5e8cf;color:#416244}
+.m19-choice-less{color:#884f43}
+.m19-success{-webkit-align-items:center;align-items:center;color:#5c7648;display:-webkit-flex;display:flex;font-size:15px;font-weight:700;gap:12px}
+.m19-primary{background:#88ab66;border-radius:18px;box-shadow:0 4px 0 #658948;color:#fffdf0;font-size:18px;font-weight:800;min-height:46px;padding:10px 22px}
+.m19-utils{-webkit-align-items:center;align-items:center;display:-webkit-flex;display:flex;gap:8px;-webkit-justify-content:center;justify-content:center;left:10px;position:absolute;right:10px;z-index:5}
+.m19-utils .m19-small{font-size:13px;padding:8px 10px}
+.m19-feedback{background:rgba(255,250,224,.9);border-radius:14px;color:#82543d;font-size:13px;left:10%;padding:6px;position:absolute;right:10%;text-align:center}
+.m19-mask{-webkit-align-items:center;align-items:center;background:rgba(51,67,35,.28);display:-webkit-flex;display:flex;inset:0;-webkit-justify-content:center;justify-content:center;padding:24px;position:absolute;z-index:10}
+.m19-parent{z-index:12}
+.m19-modal{-webkit-align-items:stretch;align-items:stretch;background:#fff8e6;border:3px solid #dec690;border-radius:28px;box-shadow:0 12px 35px rgba(65,68,28,.2);box-sizing:border-box;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;gap:18px;max-width:400px;padding:30px 24px;position:relative;text-align:center;width:100%}
+.m19-prize{font-size:68px}
+.m19-modal-title{font-size:25px;font-weight:800}
+.m19-modal-copy{color:#846b4e;font-size:16px;line-height:1.7}
+.m19-secondary{background:#e8ead5;border-radius:15px;color:#5f7052;font-weight:600;min-height:46px;padding:10px 14px}
+.m19-close{-webkit-align-self:flex-end;align-self:flex-end;margin-right:-8px;margin-top:-15px}
+.m19-art-notice{-webkit-align-items:center;align-items:center;background:#fff8e5;border-radius:15px;display:-webkit-flex;display:flex;font-size:13px;gap:8px;left:20%;padding:10px;position:absolute;right:20%;top:110px;z-index:9}
+.m19-art-notice wx-button{background:#d5e8cf;min-height:44px;padding:8px}
+.m19-storage{bottom:64px;color:#795c3d;font-size:11px;left:10%;position:absolute;right:10%;text-align:center}
+.m19-landscape .m19-title,.m19-pad .m19-title{font-size:42px}
+.m19-landscape .m19-prompt,.m19-pad .m19-prompt{font-size:23px}
+.m19-landscape .m19-nav{-webkit-flex-direction:row;flex-direction:row}
+.m19-landscape .m19-utils{-webkit-justify-content:flex-start;justify-content:flex-start;left:22px}
+.m19-landscape .m19-choice,.m19-pad .m19-choice{font-size:20px;min-height:54px}
+.m19-compact .m19-title{font-size:26px}
+.m19-compact .m19-prompt{font-size:15px}
+.m19-compact .m19-choice{font-size:14px}
+.m19-compact .m19-utils{gap:6px}
+@-webkit-keyframes m19-guide{0%,18%{opacity:1;-webkit-transform:translate(0,0) scale(1);transform:translate(0,0) scale(1)}
+24%{opacity:1;-webkit-transform:translate(0,0) scale(.86);transform:translate(0,0) scale(.86)}
+65%,80%{opacity:1;-webkit-transform:translate(var(--hand-x),var(--hand-y));transform:translate(var(--hand-x),var(--hand-y))}
+100%{opacity:0;-webkit-transform:translate(var(--hand-x),var(--hand-y));transform:translate(var(--hand-x),var(--hand-y))}
+}@keyframes m19-guide{0%,18%{opacity:1;-webkit-transform:translate(0,0) scale(1);transform:translate(0,0) scale(1)}
+24%{opacity:1;-webkit-transform:translate(0,0) scale(.86);transform:translate(0,0) scale(.86)}
+65%,80%{opacity:1;-webkit-transform:translate(var(--hand-x),var(--hand-y));transform:translate(var(--hand-x),var(--hand-y))}
+100%{opacity:0;-webkit-transform:translate(var(--hand-x),var(--hand-y));transform:translate(var(--hand-x),var(--hand-y))}
+}.m19-short-landscape .m19-answer-panel{bottom:6px;min-height:54px}
+.m19-short-landscape .m19-choice{font-size:15px;min-height:44px}
+.m19-short-landscape .m19-prompt{background:rgba(255,250,225,.92);border-radius:18px;box-sizing:border-box;font-size:16px;padding-left:8px}
+.m19-short-landscape .m19-primary{font-size:16px;min-height:44px}
+.m19-short-landscape .m19-subtle{font-size:11px}
+.m19-choice{-webkit-align-items:center;align-items:center;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;gap:2px;-webkit-justify-content:center;justify-content:center;padding:5px 2px}
+.m19-bead{background:radial-gradient(circle at 30% 25%,#fff8d1 0,#ffc768 22%,#d77b2d 76%);border-radius:50%;box-shadow:inset -3px -4px 5px #a35e3144,0 3px 4px #8a632b33;pointer-events:none;position:absolute;transition:left .8s ease,top .8s ease}
+.m19-bead:nth-child(3n){background:radial-gradient(circle at 30% 25%,#effff2,#89cba5 30%,#559975 80%)}
+.m19-reduced .m19-bead{transition:none}
+.m19-title{font-size:26px;letter-spacing:1px}
+.m19-answer-panel{-webkit-flex-direction:column;flex-direction:column;gap:9px}
+.m19-transform{background:#dbe7c7;border-radius:15px;color:#536638;font-weight:700;min-height:44px;min-width:120px;padding:8px 16px}
+.m19-hand{-webkit-animation:m19-tap 1.5s infinite;animation:m19-tap 1.5s infinite;display:inline-block;font-size:25px;left:0;position:relative;top:0}
+.m19-reduced .m19-hand{-webkit-animation:none;animation:none}
+.m19-choice{min-height:44px;padding:10px 3px}
+.m19-choices{gap:6px}
+.m19-choice-more{background:#f4dca8}
+.m19-choice-same{background:#d5e8cf}
+.m19-choice-less{background:#f2d3c6}
+@-webkit-keyframes m19-tap{50%{-webkit-transform:translateY(5px) scale(.92);transform:translateY(5px) scale(.92)}
+}@keyframes m19-tap{50%{-webkit-transform:translateY(5px) scale(.92);transform:translateY(5px) scale(.92)}
+}

@@ -1,0 +1,12 @@
+<view class="print-page">
+    <image bindtap="previewImage" class="print-preview" mode="aspectFit" showMenuByLongpress="{{true}}" src="{{cover}}" style="width:100%;height:70vh;"></image>
+    <scroll-view style="height:0;">
+        <canvas canvasId="myCanvas" class="myCanvas" style="width:{{zwidth}}px;height:{{zheight}}px;"></canvas>
+    </scroll-view>
+    <view class="print-tip" style="display:flex;justify-content:center;padding:15px 0;">
+        <text class="print-tip-text" style="color:#4CAF50;font-size:14px;line-height:21px;width:px;">点击图片可放大查看，长按可保存</text>
+    </view>
+    <view class="print-actions" style="display:flex;justify-content:center;align-items:center;">
+        <view bindtap="again" class="foot-button">重新生成</view>
+    </view>
+</view>

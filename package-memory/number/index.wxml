@@ -1,0 +1,4 @@
+<view class="stage-wrap">
+    <canvas bindtouchstart="onTouch" class="stage" id="home" type="2d" wx:if="{{canvasOk}}"></canvas>
+    <view class="fallback" wx:if="{{!canvasOk}}">请更新微信后体验</view>
+</view>

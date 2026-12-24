@@ -1,0 +1,45 @@
+<view class="fill-game">
+    <view class="hero">
+        <view class="hero-copy">
+            <text class="eyebrow">找缺少的数</text>
+            <text class="title">数字宝宝排好队</text>
+            <text class="subtitle">观察数字顺序，把空缺的位置补完整。</text>
+        </view>
+        <view class="hero-actions">
+            <button class="share-button share-button--top" openType="share">分享</button>
+            <view class="answer-card answer-card--{{feedbackTone}}">
+                <text class="answer-label">答案</text>
+                <text class="answer-value">{{answerText||'?'}}</text>
+            </view>
+        </view>
+    </view>
+    <view class="game-board">
+        <view class="stage stage--{{feedbackTone}}">
+            <view class="stage-glow"></view>
+            <view class="sequence-grid sequence-grid--{{TabCur<2?'four':'five'}}">
+                <view class="sequence-cell {{item==0?'sequence-cell--blank':''}}" wx:for="{{topic}}" wx:key="index">
+                    <image mode="aspectFit" src="/pages-static/image/shuzi/{{item}}.png" wx:if="{{item>0}}"></image>
+                    <view class="blank-number" wx:else>
+                        <text>?</text>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="control-panel">
+            <scroll-view scrollX class="level-tabs">
+                <view bindtap="tabSelect" class="level-tab {{index==TabCur?'level-tab--active':''}}" data-id="{{index}}" wx:for="{{tiankongList}}" wx:key="index">{{item}}</view>
+            </scroll-view>
+            <view class="number-pad">
+                <view bindtap="getClickNum" class="number-key" data-num="{{item}}" wx:for="{{showResult}}" wx:key="index">
+                    <text>{{item}}</text>
+                </view>
+                <view bindtap="getClickNum" class="number-key number-key--ghost" data-num="clear">
+                    <text>清除</text>
+                </view>
+                <view bindtap="confirmAnswer" class="number-key number-key--confirm">
+                    <text>确定</text>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>

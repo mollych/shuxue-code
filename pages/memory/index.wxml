@@ -1,0 +1,41 @@
+<view class="page">
+    <view class="banner">
+        <view class="title">记忆力训练</view>
+        <view class="sub-title">小游戏锻炼大脑，快乐提升专注力</view>
+    </view>
+    <view class="content">
+        <view bindtap="goNumberMemory" class="card">
+            <view class="left">
+                <view class="card-title">记数训练</view>
+                <view class="card-desc">提升记忆广度与瞬时记忆容量</view>
+                <view class="card-tip">提升数字敏感度和记忆能力</view>
+            </view>
+            <image class="thumb" mode="aspectFit" src="/assets/memory-icons/7.png"></image>
+        </view>
+        <view bindtap="goNBack" class="card">
+            <view class="left">
+                <view class="card-title">N-back</view>
+                <view class="card-desc">强化记忆刷新能力和注意力控制</view>
+                <view class="card-tip">提升多任务处理能力，学习效率倍增</view>
+            </view>
+            <image class="thumb" mode="aspectFit" src="/assets/memory-icons/8.png"></image>
+        </view>
+        <view bindtap="goShuerte" class="card">
+            <view class="left">
+                <view class="card-title">舒尔特</view>
+                <view class="card-desc">锻炼视觉搜索速度与专注力，宇航员专用</view>
+                <view class="card-tip">提高阅读速度和考试注意力，表现更出色</view>
+            </view>
+            <image class="thumb" mode="aspectFit" src="/assets/memory-icons/6.png"></image>
+        </view>
+        <view bindtap="goShudu" class="card">
+            <view class="left">
+                <view class="card-title">数独</view>
+                <view class="card-desc">训练逻辑推理能力与专注持久度</view>
+                <view class="card-tip">增强问题解决能力，延缓大脑衰老</view>
+            </view>
+            <image class="thumb" mode="aspectFit" src="/assets/memory-icons/9.png"></image>
+        </view>
+        <view class="notice">提示：坚持每天练习，脑力就能得到大幅提升！</view>
+    </view>
+</view>

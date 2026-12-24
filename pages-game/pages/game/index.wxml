@@ -1,0 +1,137 @@
+<import src="/templates/share-entry.wxml"></import>
+<template is="share-entry" data="{{shareEntryTitle:shareEntryTitle,shareEntryDescription:shareEntryDescription,singlePageShare:singlePageShare}}" wx:if="{{shareEntry}}"></template>
+<view class="pk-page game-battle-page responsive-game-page {{isSpectator||!countdownReady?'game-battle-page-no-keyboard':''}} {{showResult?'game-battle-page-result':''}}" wx:else>
+    <view class="custom-nav">
+        <view bindtap="onBack" class="nav-back">返回</view>
+        <view class="nav-action">
+            <view bindtap="toggleBGM" class="bgm-btn {{bgmEnabled?'bgm-btn-on':''}}">{{bgmEnabled?'音开':'音关'}}</view>
+        </view>
+    </view>
+    <view class="floating-tools">
+        <view class="type-pill">{{typeName||'PK对战'}}</view>
+    </view>
+    <view class="start-countdown-mask waiting-for-start-mask" wx:if="{{waitingForStart}}">
+        <view class="start-countdown-card">
+            <view class="waiting-title">{{waitingForStart}}</view>
+            <view class="start-countdown-tip">双方题目加载完成后开始倒计时</view>
+        </view>
+    </view>
+    <view class="start-countdown-mask" wx:elif="{{showStartCountdown}}">
+        <view class="start-countdown-card {{startCountdownSeconds===0?'start-countdown-card-active':''}}">
+            <view class="start-countdown-label">{{startCountdownSeconds===0?'冲呀':'对战即将开始'}}</view>
+            <view class="start-countdown-number">{{startCountdownSeconds<0?'准备':startCountdownSeconds===0?'开始':startCountdownSeconds}}</view>
+            <view class="start-countdown-tip">{{startCountdownSeconds===0?'马上进入答题':'准备好后立即进入答题'}}</view>
+        </view>
+    </view>
+    <view class="progress-wrap">
+        <view class="battle-track">
+            <view class="battle-fill battle-fill-left" style="width:{{battleLeftWidth}}%;"></view>
+            <view class="battle-fill battle-fill-right" style="width:{{battleRightWidth}}%;"></view>
+            <view class="battle-center" style="left:{{battleCenterLeft}}%;">{{battleCenterText}}</view>
+        </view>
+        <view class="battle-overlay battle-left">
+            <preset-avatar class="battle-avatar" preset="{{selfPlayer.avatarPreset}}"></preset-avatar>
+            <view class="battle-score">{{selfPlayer.correctCount}}</view>
+        </view>
+        <view class="battle-overlay battle-right">
+            <view class="battle-score">{{opponentPlayer.correctCount}}</view>
+            <preset-avatar class="battle-avatar" preset="{{opponentPlayer.avatarPreset}}"></preset-avatar>
+        </view>
+    </view>
+    <view class="battle-names">
+        <view class="battle-name battle-name-left">{{seatAUserId||seatBUserId?'房主 '+(selfPlayer.name||'房主'):selfPlayer.name||'我'}}</view>
+        <view class="battle-status">{{battleStatusText}}</view>
+        <view class="battle-name battle-name-right">{{seatAUserId||seatBUserId?'挑战者 '+(opponentPlayer.name||'对手'):opponentPlayer.name||'对手'}}</view>
+    </view>
+    <view class="question-card" wx:if="{{!showResult}}">
+        <view hidden="{{!countdownReady}}" wx:if="{{isPlaying}}">
+            <view class="question-board">
+                <view class="question-text question-text-mobile {{answerResultState==='wrong'?'question-text-wrong':''}}">{{currentQuestionText||'等待题目...'}}</view>
+                <view class="question-text question-text-pad {{answerResultState==='wrong'?'question-text-wrong':''}}">
+                    <text>
+                        <block wx:if="{{currentQuestionParts.length}}">
+                            <text class="{{item==='□'?'question-blank':''}}" wx:for="{{currentQuestionParts}}" wx:key="index">{{item}}</text>
+                        </block>
+                        <block wx:else>{{currentQuestionText||'等待题目...'}}</block>
+                    </text>
+                </view>
+                <view class="answer-line"></view>
+                <view class="answer-text {{answerResultState==='wrong'?'answer-text-wrong':''}}">{{isSpectator?'观战中':answerInput||'='}}</view>
+            </view>
+        </view>
+        <view class="question-board waiting-board" wx:if="{{isPlaying&&!countdownReady}}">
+            <view class="waiting-title">倒计时结束后显示题目</view>
+            <view class="waiting-subtitle">开始后立即进入答题</view>
+        </view>
+        <view class="question-board waiting-board" wx:elif="{{!isPlaying}}">
+            <view class="waiting-title">等待服务端开始对战</view>
+            <view class="waiting-subtitle">开始后会在这里显示口算题目</view>
+        </view>
+    </view>
+    <view class="result-card" wx:if="{{showResult}}">
+        <view class="result-banner result-banner-{{resultTheme}}">
+            <view class="result-badge">{{resultTheme==='win'?'胜利':resultTheme==='draw'?'平局':'加油'}}</view>
+            <view class="result-title">{{resultTitle}}</view>
+            <view class="result-subtitle">{{resultSubtitle}}</view>
+            <view class="result-reason">{{settlementReason==='timeout'?'时间到了，按当前成绩结算':'有人答完全部题目，立即完成结算'}}</view>
+        </view>
+        <view class="result-actions result-actions-inline">
+            <view bindtap="playAgain" class="result-action-btn result-action-btn-primary">{{isRoomOwner?isRestarting?'正在重开':'再来一局':'返回房间'}}</view>
+            <view bindtap="goHome" class="result-action-btn result-action-btn-secondary">返回首页</view>
+        </view>
+        <view class="result-list">
+            <view class="result-player-card {{item.isSelf?'result-player-card-self':''}}" wx:for="{{displayResults}}" wx:key="userId">
+                <view class="result-player-head">
+                    <preset-avatar class="result-player-avatar" preset="{{item.avatarPreset}}"></preset-avatar>
+                    <view class="result-player-meta">
+                        <view class="result-player-name">{{item.name}}</view>
+                        <view class="result-player-tag">{{item.isSelf?'我方小勇士':'对手'}}</view>
+                    </view>
+                </view>
+                <view class="result-score-row">
+                    <view class="result-score-pill result-score-pill-correct">答对 {{item.correctCount}} 题</view>
+                    <view class="result-score-pill result-score-pill-wrong">答错 {{item.wrongCount}} 题</view>
+                </view>
+                <view class="result-round-score">
+                    <view class="result-round-score-label">本局得分</view>
+                    <view class="result-round-score-value">{{item.roundScoreText}}</view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="keyboard-panel" hidden="{{!countdownReady}}" wx:if="{{isPlaying&&!isSpectator}}">
+        <view class="keyboard-tip">
+            <view class="keyboard-tip-text">{{isCompareMode?'选择符号即可判题':'直接输入答案'}}</view>
+            <view bindtap="clearAnswer" class="keyboard-tip-btn" wx:if="{{!isCompareMode}}">清空</view>
+        </view>
+        <view class="keyboard-grid">
+            <block wx:if="{{!isCompareMode}}">
+                <view class="key-row">
+                    <view bindtap="appendAnswer" class="key-item" data-value="1">1</view>
+                    <view bindtap="appendAnswer" class="key-item" data-value="2">2</view>
+                    <view bindtap="appendAnswer" class="key-item" data-value="3">3</view>
+                </view>
+                <view class="key-row">
+                    <view bindtap="appendAnswer" class="key-item" data-value="4">4</view>
+                    <view bindtap="appendAnswer" class="key-item" data-value="5">5</view>
+                    <view bindtap="appendAnswer" class="key-item" data-value="6">6</view>
+                </view>
+                <view class="key-row">
+                    <view bindtap="appendAnswer" class="key-item" data-value="7">7</view>
+                    <view bindtap="appendAnswer" class="key-item" data-value="8">8</view>
+                    <view bindtap="appendAnswer" class="key-item" data-value="9">9</view>
+                </view>
+                <view class="key-row">
+                    <view bindtap="deleteAnswer" class="key-item key-func">删除</view>
+                    <view bindtap="appendAnswer" class="key-item" data-value="0">0</view>
+                    <view bindtap="appendAnswer" class="key-item key-submit" data-value=".">.</view>
+                </view>
+            </block>
+            <view class="key-row key-row-compare" wx:else>
+                <view bindtap="selectCompareAnswer" class="key-item key-compare" data-value="<">＜</view>
+                <view bindtap="selectCompareAnswer" class="key-item key-compare" data-value="=">＝</view>
+                <view bindtap="selectCompareAnswer" class="key-item key-compare" data-value=">">＞</view>
+            </view>
+        </view>
+    </view>
+</view>

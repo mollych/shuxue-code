@@ -1,0 +1,9 @@
+{
+    "navigationBarTitleText": "口算出题",
+    "usingComponents": {
+        "lianxi-modules": "/pages-lianxi/shared/components/module-bridge/index"
+    },
+    "componentPlaceholder": {
+        "lianxi-modules": "view"
+    }
+}

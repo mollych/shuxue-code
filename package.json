@@ -1,0 +1,1 @@
+{"description":"口算数感天天练 · 原生微信小程序","dependencies":{"crypto-js":"^4.2.0"},"name":"kousuan-miniprogram","version":"1.0.0","private":true,"scripts":{"check":"node scripts/check-project.cjs","test":"node --test tests/*.test.cjs","verify":"npm run check && npm test"}}

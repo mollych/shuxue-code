@@ -1,0 +1,29 @@
+/* package-memory/number/result.wxss */
+body{background:#fff3e0}
+.page{-webkit-align-items:center;align-items:center;box-sizing:border-box;display:-webkit-flex;display:flex;-webkit-justify-content:center;justify-content:center;min-height:100vh;padding:20px}
+.card{background:#fff;border-radius:14px;box-shadow:0 6px 15px rgba(0,0,0,.08);padding:22px 18px 16px;width:100%}
+.title{color:#3f5f6a;font-size:17px}
+.big,.title{font-weight:700;text-align:center}
+.big{color:#ff7aa2;font-size:42px;line-height:1.1;margin-top:6px}
+.sub{color:#b07a44;font-size:13px;margin-top:3px;text-align:center}
+.rows{margin-top:14px}
+.row{border-bottom:0.5px solid #f0e6d6;display:-webkit-flex;display:flex;font-size:14px;-webkit-justify-content:space-between;justify-content:space-between;padding:8px 3px}
+.row .k{color:#90a4ae}
+.row .v{color:#3f5f6a;font-weight:700}
+.actions{display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;margin-top:15px}
+.btn{border-radius:499px;color:#fff;font-size:13px;height:40px;line-height:40px;padding:0;width:31.5%}
+.continue-btn{background:#ff7aa2}
+.giveup-btn{background:#c0b3a6}
+.share-btn{background:#5ec9c4}
+.record-btn{background:#f0e6d6;border-radius:499px;color:#9a5b1e;font-size:13px;height:36px;line-height:36px;margin-top:10px}
+@media (min-width:768px) and (min-height:500px){.page{padding:28px}
+.card{border-radius:24px;box-sizing:border-box;padding:32px;width:620px}
+.title{font-size:26px}
+.big{font-size:64px;margin-top:12px}
+.sub{font-size:18px}
+.rows{margin-top:24px}
+.row{font-size:18px;padding:14px 4px}
+.actions{gap:12px;margin-top:24px}
+.btn{font-size:18px;height:52px;line-height:52px}
+.record-btn{font-size:18px;height:48px;line-height:48px;margin-top:18px}
+}

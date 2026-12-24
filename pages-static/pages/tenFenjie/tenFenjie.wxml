@@ -1,0 +1,70 @@
+<view class="arithmetic-game ten-basic-game">
+    <view class="hero">
+        <view class="hero-copy">
+            <text class="eyebrow">{{eyebrow}}</text>
+            <text class="title">{{title}}</text>
+            <text class="subtitle">{{subtitle}}</text>
+        </view>
+        <view class="hero-actions">
+            <button class="share-button share-button--top" openType="share">分享</button>
+            <view class="answer-card answer-card--{{feedbackTone}}">
+                <text class="answer-label">答案</text>
+                <text class="answer-value">{{answer||'?'}}</text>
+            </view>
+        </view>
+    </view>
+    <view class="game-board">
+        <view class="stage stage--{{feedbackTone}}">
+            <view class="stage-glow"></view>
+            <view class="ten-hint-toggle">
+                <text>提示</text>
+                <switch bindchange="toggleHints" checked="{{showHints}}" color="#69B86B"></switch>
+            </view>
+            <view class="ten-split-layout">
+                <view class="ten-side-hints ten-side-hints--left">
+                    <view class="ten-animal-group" wx:if="{{showHints}}">
+                        <image class="ten-animal" mode="aspectFit" src="{{item.src}}" style="animation-delay:{{item.delay}};" wx:for="{{leftAnimals}}" wx:key="id"></image>
+                    </view>
+                </view>
+                <view class="ten-bond">
+                    <view class="ten-node ten-node--whole">
+                        <text>{{currentTopic.whole}}</text>
+                    </view>
+                    <view class="ten-lines">
+                        <view></view>
+                        <view></view>
+                    </view>
+                    <view class="ten-parts">
+                        <view class="ten-node {{currentTopic.missing=='left'?'ten-node--active':''}}">
+                            <text>{{currentTopic.missing=='left'?answer||'?':currentTopic.left}}</text>
+                        </view>
+                        <view class="ten-node {{currentTopic.missing=='right'?'ten-node--active':''}}">
+                            <text>{{currentTopic.missing=='right'?answer||'?':currentTopic.right}}</text>
+                        </view>
+                    </view>
+                </view>
+                <view class="ten-side-hints ten-side-hints--right">
+                    <view class="ten-animal-group" wx:if="{{showHints}}">
+                        <image class="ten-animal" mode="aspectFit" src="{{item.src}}" style="animation-delay:{{item.delay}};" wx:for="{{rightAnimals}}" wx:key="id"></image>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="control-panel control-panel--keypad-only">
+            <view class="number-pad number-pad--twelve">
+                <view bindtap="getClickNum" class="number-key" data-num="{{item}}" wx:for="{{digitKeys}}" wx:key="*this">
+                    <text>{{item}}</text>
+                </view>
+                <view bindtap="getClickNum" class="number-key number-key--ghost" data-num="clear">
+                    <text>清除</text>
+                </view>
+                <view bindtap="getClickNum" class="number-key number-key--zero" data-num="0">
+                    <text>0</text>
+                </view>
+                <view bindtap="confirmAnswer" class="number-key number-key--confirm">
+                    <text>确定</text>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>

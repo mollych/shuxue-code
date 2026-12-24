@@ -1,0 +1,21 @@
+<view class="learning-page">
+    <view class="learning-section learning-theme--{{section.theme}}" style="--menu-columns:{{tabletColumns}};--menu-rows:{{section.tabletRows}};" wx:if="{{!section.hidden}}" wx:for="{{lists}}" wx:for-item="section" wx:key="title">
+        <view class="learning-heading">
+            <view class="learning-badge learning-step">{{section.step}}</view>
+            <view class="learning-heading-copy">
+                <text class="learning-section-title">{{section.heading||section.title}}</text>
+                <text class="learning-section-subtitle">{{section.ts}}</text>
+            </view>
+            <text class="learning-section-count">{{section.con.length}}项内容</text>
+        </view>
+        <view class="learning-grid">
+            <view ariaLabel="{{course.tip}}" ariaRole="button" bindtap="toTeach" class="learning-card" data-url="{{course.urlcon}}" hoverClass="learning-card--press" hoverStayTime="80" wx:for="{{section.con}}" wx:for-item="course" wx:key="tip">
+                <view class="learning-icon-wrap">
+                    <image ariaHidden="true" class="learning-icon" mode="aspectFit" src="{{course.art}}" wx:if="{{course.art}}"></image>
+                    <image ariaHidden="true" class="learning-icon" mode="aspectFit" src="/assets/learning-icons/{{course.icon}}.png" wx:else></image>
+                </view>
+                <text class="learning-card-title">{{course.tip}}</text>
+            </view>
+        </view>
+    </view>
+</view>

@@ -1,0 +1,25 @@
+<scroll-view scrollY class="practice orchard">
+    <view class="orchard-content">
+        <view class="orchard-header">
+            <text class="orchard-title">今天想练点什么？</text>
+            <view ariaLabel="闯关已点亮 {{lit}} 颗星，共 {{total}} 颗" class="orchard-progress">
+                <image mode="aspectFit" src="{{litStar}}"></image>
+                <text>{{lit}} / {{total}}</text>
+            </view>
+        </view>
+        <navigator ariaLabel="森林邮局，分信贴邮票，和栗栗去送信" class="post-office" hoverClass="press" url="/package-brain/home/index">
+            <image class="post-letter" mode="aspectFit" src="{{letter}}"></image>
+            <view class="post-copy">
+                <view class="post-title">森林邮局</view>
+                <view class="post-tip">分信贴邮票 · 和栗栗去送信</view>
+            </view>
+            <view class="post-arrow"></view>
+        </navigator>
+        <view class="orchard-grid">
+            <navigator ariaLabel="{{item.name}}" class="entry" hoverClass="press" url="{{item.url}}" wx:for="{{cards}}" wx:key="key">
+                <image class="portrait" mode="aspectFill" src="{{item.cover}}"></image>
+                <view class="card-label">{{item.name}}</view>
+            </navigator>
+        </view>
+    </view>
+</scroll-view>

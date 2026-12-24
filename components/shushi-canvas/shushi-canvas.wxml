@@ -1,0 +1,8 @@
+<view class="shushi-canvas-container">
+    <canvas class="shushi-canvas" id="shushiCanvas" style="width:{{width}}rpx;height:{{canvasHeight||height}}rpx;" type="2d"></canvas>
+    <view class="canvas-actions" wx:if="{{showActions}}">
+        <button bindtap="clearCanvas" class="action-btn" size="mini">清除</button>
+        <button bindtap="previewImage" class="action-btn" size="mini">预览</button>
+        <button bindtap="saveImage" class="action-btn" size="mini">保存</button>
+    </view>
+</view>

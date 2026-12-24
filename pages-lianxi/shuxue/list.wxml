@@ -1,0 +1,35 @@
+<view class="page responsive-page list-page">
+    <view class="page__hd">
+        <view class="list-banner-title">今天想练点什么？</view>
+        <view class="list-banner-desc">每天 10 分钟，做口算小达人 🌟</view>
+    </view>
+    <view class="page__bd">
+        <view class="weui-panel weui-panel_access kid-card" wx:for="{{result}}" wx:key="index">
+            <view class="weui-panel__hd">
+                <view class="crumb"></view>
+                <label>{{item.title}}</label>
+            </view>
+            <view class="weui-panel__bd">
+                <block wx:for="{{item.grades}}" wx:for-item="grade" wx:key="code">
+                    <navigator class="weui-media-box weui-media-box_appmsg" url="{{grade.url}}" wx:if="{{grade.local}}">
+                        <view class="weui-media-box__bd">
+                            <view class="weui-media-box__title">{{grade.desc}}</view>
+                            <view class="weui-media-box__desc" wx:if="{{grade.example}}">例题：{{grade.example}}</view>
+                        </view>
+                        <view class="weui-media-box__hd">开始练习</view>
+                    </navigator>
+                    <navigator class="weui-media-box weui-media-box_appmsg" url="/pages-lianxi/shuxue/shuxue?grade={{grade.code}}&title={{grade.desc}}&rowNumCount={{grade.rowNumCount}}&type={{grade.type}}" wx:else>
+                        <view class="weui-media-box__bd">
+                            <view class="weui-media-box__title">{{grade.desc}}</view>
+                            <view class="weui-media-box__desc">例题：{{grade.example}}</view>
+                        </view>
+                        <view class="weui-media-box__hd">开始练习</view>
+                    </navigator>
+                </block>
+            </view>
+        </view>
+        <view class="list-empty" wx:if="{{result.length===0}}">这个分类暂时没有可练题型</view>
+        <view style="margin:8px 11px;"></view>
+    </view>
+    <ad adTheme="{{pageVideo.theme}}" adType="{{pageVideo.type}}" style="margin-top:200rpx;" unitId="{{pageVideo.unitId}}"></ad>
+</view>

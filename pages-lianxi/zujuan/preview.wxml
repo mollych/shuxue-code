@@ -1,0 +1,25 @@
+<import src="/templates/share-entry.wxml"></import>
+<template is="share-entry" data="{{shareEntryTitle:shareEntryTitle,shareEntryDescription:shareEntryDescription,singlePageShare:singlePageShare}}" wx:if="{{shareEntry}}"></template>
+<view class="pv-page" wx:else>
+    <canvas id="exportSheet" style="position:fixed;left:-2000px;top:0;width:1240px;height:1754px;pointer-events:none;" type="2d"></canvas>
+    <canvas class="pv-render-canvas" id="sheet" style="width:{{canvasW}}px;height:{{canvasH}}px;" type="2d"></canvas>
+    <view class="pv-warn" wx:if="{{status==='error'}}">{{errorText}}<button bindtap="loadAndRender">重试</button>
+    </view>
+    <scroll-view class="pv-scroll" scrollY="{{true}}">
+        <view class="pv-paper">
+            <image class="pv-canvas" mode="aspectFit" src="{{previewSrc}}" style="width:{{canvasW}}px;height:{{canvasH}}px;" wx:if="{{previewSrc}}"></image>
+        </view>
+    </scroll-view>
+    <view class="pv-loading" wx:if="{{loading}}">生成中…</view>
+    <view class="pv-pager" wx:if="{{status==='ready'&&pageCount>1}}">
+        <view bindtap="prevPage" class="pv-pg-btn {{pageIndex<=0?'dis':''}}">上一页</view>
+        <text class="pv-pg-info">第 {{pageIndex+1}} 页 / 共 {{pageCount}} 页</text>
+        <view bindtap="nextPage" class="pv-pg-btn {{pageIndex>=pageCount-1?'dis':''}}">下一页</view>
+    </view>
+    <view class="pv-bar" wx:if="{{status==='ready'}}">
+        <view bindtap="regenerate" class="pv-btn ghost" wx:if="{{!isSnapshot}}">换一批</view>
+        <view bindtap="toggleAnswer" class="pv-btn ghost">{{showAnswer?'题目':'答案'}}</view>
+        <view bindtap="saveImage" class="pv-btn ghost">存图</view>
+        <view bindtap="downloadPdf" class="pv-btn primary">下载PDF</view>
+    </view>
+</view>

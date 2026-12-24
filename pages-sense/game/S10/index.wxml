@@ -1,0 +1,55 @@
+<view class="s10-screen {{metric.compact?'compact':''}} {{metric.landscape?'landscape':''}}">
+    <image binderror="onArtError" bindload="onArtLoad" class="art" mode="scaleToFill" src="{{metric.background}}" style="left:{{metric.art.x}}px;top:{{metric.art.y}}px;width:{{metric.art.width}}px;height:{{metric.art.height}}px"></image>
+    <view class="nav" style="top:{{metric.top+4}}px">
+        <button ariaLabel="返回" bindtap="onBack">{{metric.compact?'‹':'‹ 返回'}}</button>
+        <button ariaLabel="回到小岛" bindtap="onHome">{{metric.compact?'⌂':'⌂ 小岛'}}</button>
+    </view>
+    <view class="title" style="left:{{metric.title.x}}px;top:{{metric.title.y}}px;width:{{metric.title.width}}px;height:{{metric.title.height}}px">铃鼓节奏岛</view>
+    <view class="prompt" style="left:{{metric.prompt.x}}px;top:{{metric.prompt.y}}px;width:{{metric.prompt.width}}px;height:{{metric.prompt.height}}px">{{!sound?'静音：只看光圈':phase==='preview'?'看光圈，听鼓声':phase==='act'?'示范结束，轮到你':phase==='done'?'次数一样多，真棒！':'先听引导，再看示范'}}</view>
+    <view class="board" style="left:{{metric.board.x}}px;top:{{metric.board.y}}px;width:{{metric.board.width}}px;height:{{metric.board.height}}px" wx:if="{{!view.finished}}">
+        <view class="progress">节奏挑战 · {{view.round}} / 4</view>
+        <block wx:if="{{audioError}}">
+            <text class="error">鼓声还没准备好</text>
+            <button bindtap="onRepeat">重试声音</button>
+            <button bindtap="onSilent">静音，只看光圈</button>
+        </block>
+        <block wx:else>
+            <view class="status">{{phase==='loading'?'准备鼓声…':phase==='guide'?'听完引导再开始':phase==='preview'?'仔细看，仔细听':view.done?'挑战成功！':'已敲 '+view.count+' 下'}}</view>
+            <button ariaLabel="敲一下铃鼓" bindtap="onTap" class="drum {{pulse?'pulse':''}}" disabled="{{phase!=='act'||view.done}}">
+                <view class="drum-skin">{{phase==='act'&&!view.done?'☝':'♪'}}</view>
+            </button>
+            <text class="caption">{{phase==='act'&&!view.done?'没有响声就不敲，点确认':' '}}</text>
+            <view class="actions" wx:if="{{view.done}}">
+                <button bindtap="onNext" class="primary">{{view.round===4?'领取星星':'下一关'}} ➜</button>
+            </view>
+            <view class="actions" wx:else>
+                <button bindtap="onClear" disabled="{{phase!=='act'}}">清空</button>
+                <button bindtap="onConfirm" class="primary" disabled="{{phase!=='act'}}">确认 ✓</button>
+            </view>
+        </block>
+    </view>
+    <view class="utils">
+        <button bindtap="onRepeat" wx:if="{{!view.done&&!view.finished}}">↻ 重听</button>
+        <button bindtap="onSound">{{sound?'♪ 声音':'静音'}}</button>
+        <button bindtap="onParent">家长</button>
+    </view>
+    <view bindtap="onArtRetry" class="art-error" wx:if="{{artError}}">背景暂未加载 · 重试</view>
+    <text class="storage" wx:if="{{storageNotice}}">{{storageNotice}}</text>
+    <view catchtouchmove="noop" class="mask" wx:if="{{view.finished}}">
+        <view class="modal">
+            <text class="prize">🌟</text>
+            <text class="modal-title">节奏小能手！</text>
+            <text>四关完成，你敲出了相同次数！</text>
+            <button bindtap="onAgain" class="primary">再玩一次</button>
+            <button bindtap="onHome">回到小岛</button>
+        </view>
+    </view>
+    <view catchtouchmove="noop" class="mask" wx:if="{{parentOpen}}">
+        <view class="modal">
+            <text class="modal-title">听声音，数次数</text>
+            <text>先听完示范，再点铃鼓。次数一样就成功，不要求快慢相同。静音时只看光圈。重听会保留已敲次数，清空可重新作答。</text>
+            <button bindtap="onVoice">任务语音：{{voice?'开':'关'}}</button>
+            <button bindtap="onParent" class="primary">继续玩</button>
+        </view>
+    </view>
+</view>

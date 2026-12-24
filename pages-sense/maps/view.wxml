@@ -1,0 +1,24 @@
+<view bindtouchstart="onMapTouch" class="island-home game-map {{layout.tablet?'island-pad':''}} stage-{{stageId}}">
+    <image binderror="onImageError" class="home-sea" data-source="{{background}}" mode="aspectFill" src="{{background}}" wx:if="{{background}}"></image>
+    <button ariaLabel="返回" bindtap="onMapBack" class="home-back" style="left:{{layout.headerRect.x}}px;top:{{layout.headerRect.y}}px;">‹</button>
+    <view class="home-title" style="left:{{layout.titleRect.x}}px;top:{{layout.titleRect.y}}px;width:{{layout.titleRect.width}}px;height:{{layout.titleRect.height}}px;">
+        <text class="home-title-blue">{{title}}</text>
+    </view>
+    <button ariaLabel="{{item.title}}{{item.rank?'，'+item.rankLabel:item.explored?'，已探索':''}}" bindtap="onNode" class="home-island {{item.current?'home-island-current':''}}" data-id="{{item.id}}" hoverClass="home-island-pressed" style="left:{{item.x}}px;top:{{item.y}}px;width:{{item.width}}px;height:{{item.height}}px;" wx:for="{{nodes}}" wx:key="id">
+        <image binderror="onIslandError" class="home-island-art" data-id="{{item.id}}" data-source="{{islandImages[item.id]}}" mode="aspectFit" src="{{islandImages[item.id]}}" style="height:{{item.imageHeight}}px;" wx:if="{{islandImages[item.id]}}"></image>
+        <view class="home-island-wait" style="height:{{item.imageHeight}}px;" wx:else>{{islandErrors[item.id]?'图片暂未加载':'小岛正在赶来'}}</view>
+        <view class="home-island-label" style="top:{{item.labelTop}}px;font-size:{{item.labelSize}}px;">
+            <text>{{item.title}}</text>
+        </view>
+        <view ariaLabel="{{item.rankLabel}}" class="map-rank map-rank-{{item.rank}}" wx:if="{{item.rank}}">
+            <view class="map-rank-bar" wx:for="{{item.rankBars}}" wx:for-item="bar" wx:key="*this"></view>
+        </view>
+    </button>
+    <view class="home-footer" style="left:{{layout.footerRect.x}}px;top:{{layout.footerRect.y}}px;width:{{layout.footerRect.width}}px;height:{{layout.footerRect.height}}px;">
+        <button bindtap="onSound" class="home-tool">{{sound?'声音开':'静音'}}</button>
+        <button bindtap="onRetry" class="home-tool" wx:if="{{imageError||hasIslandError}}">重试图片</button>
+        <button bindtap="onLevel" class="home-tool" wx:else>{{levels[level]}} · {{rangeLimits?'0–'+rangeLimits[level]:level+1}}</button>
+        <button bindtap="onProgress" class="home-tool">家长</button>
+    </view>
+    <view class="ns-touch-ripple" style="left:{{item.x}}px;top:{{item.y}}px;" wx:if="{{!reduceMotion}}" wx:for="{{ripples}}" wx:key="id"></view>
+</view>

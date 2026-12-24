@@ -1,0 +1,130 @@
+<view style="height:100%;">
+    <view class="wrapper">
+        <image class="background" mode="scaleToFill" src="../static/images/bg.png"></image>
+        <image class="ad-line" mode="scaleToFill" src="../static/images/game_bg.png"></image>
+        <view class="top-button" style="{{'margin-top: '+(isiPhoneX?320:isiPad?110:180)+'rpx;'}}">
+            <view bindtap="onButtonTap" class="btn-help" id="btnHelp">
+                <image class="btn-help-icon" mode="scaleToFill" src="../static/images/btn_help.png"></image>
+            </view>
+            <view bindtap="onButtonTap" class="btn-help" id="btnReset" style="margin-left:30rpx;">
+                <image class="btn-reset-icon" mode="scaleToFill" src="../static/images/btn_reset.png"></image>
+            </view>
+            <view class="count-bg" style="margin-left:20rpx;">
+                <image class="count-bg-img" mode="scaleToFill" src="../static/images/count_bg.png"></image>
+                <text class="count-title">题数</text>
+                <text class="count-text">{{currentIndex+1+'/'+(isShare?'1':'5')}}</text>
+            </view>
+            <view class="count-bg" style="margin-left:20rpx;">
+                <image class="count-bg-img" mode="scaleToFill" src="../static/images/count_bg.png"></image>
+                <text class="count-title">时间</text>
+                <text class="count-text">{{countTime}}</text>
+            </view>
+            <view bindtap="onButtonTap" class="count-bg" id="btnLevel" style="margin-left:20rpx;" wx:if="{{!isShare}}">
+                <image class="count-bg-img" mode="scaleToFill" src="../static/images/count_bg.png"></image>
+                <text class="count-title">难度</text>
+                <text class="count-text">{{myData.level}}</text>
+            </view>
+        </view>
+        <view class="button-line" style="{{'margin-top: '+(isiPad?0:10)+'rpx;'}}">
+            <view bindtap="onButtonTap" class="{{[buttonNumber[0].selected?'button-card-selected':'button-card-normal']}}" data-idx="0" id="btn" style="{{'visibility: '+(buttonNumber[0].visible?'visible':'hidden')+'; height: '+(isiPad?200:210)+'rpx;'}}">
+                <text class="card-number">{{buttonNumber[0].number}}</text>
+            </view>
+            <view bindtap="onButtonTap" class="{{[buttonNumber[1].selected?'button-card-selected':'button-card-normal']}}" data-idx="1" id="btn" style="{{'visibility: '+(buttonNumber[1].visible?'visible':'hidden')+'; height: '+(isiPad?200:210)+'rpx;'}}">
+                <text class="card-number">{{buttonNumber[1].number}}</text>
+            </view>
+        </view>
+        <view class="button-line">
+            <view bindtap="onButtonTap" class="{{[buttonNumber[2].selected?'button-card-selected':'button-card-normal']}}" data-idx="2" id="btn" style="{{'visibility: '+(buttonNumber[2].visible?'visible':'hidden')+'; height: '+(isiPad?200:210)+'rpx;'}}">
+                <text class="card-number">{{buttonNumber[2].number}}</text>
+            </view>
+            <view bindtap="onButtonTap" class="{{[buttonNumber[3].selected?'button-card-selected':'button-card-normal']}}" data-idx="3" id="btn" style="{{'visibility: '+(buttonNumber[3].visible?'visible':'hidden')+'; height: '+(isiPad?200:210)+'rpx;'}}">
+                <text class="card-number">{{buttonNumber[3].number}}</text>
+            </view>
+        </view>
+        <view class="button-line" style="{{'margin-top: '+(isiPad?0:10)+'rpx;'}}">
+            <view bindtap="onButtonTap" class="{{[operator==1?'button-opertation-selected':'button-opertation']}}" data-operate="1" id="btnOperator" style="margin-left:20rpx;">
+                <image class="button-opertation-icon" mode="scaleToFill" src="../static/images/btn_plus.png" style="width:60rpx;height:60rpx;"></image>
+            </view>
+            <view bindtap="onButtonTap" class="{{[operator==2?'button-opertation-selected':'button-opertation']}}" data-operate="2" id="btnOperator">
+                <image class="button-opertation-icon" mode="scaleToFill" src="../static/images/btn_minus.png" style="width:60rpx;height:11rpx;"></image>
+            </view>
+            <view bindtap="onButtonTap" class="{{[operator==3?'button-opertation-selected':'button-opertation']}}" data-operate="3" id="btnOperator">
+                <image class="button-opertation-icon" mode="scaleToFill" src="../static/images/btn_multiply.png" style="width:50rpx;height:50rpx;"></image>
+            </view>
+            <view bindtap="onButtonTap" class="{{[operator==4?'button-opertation-selected':'button-opertation']}}" data-operate="4" id="btnOperator" style="margin-right:20rpx;">
+                <image class="button-opertation-icon" mode="scaleToFill" src="../static/images/btn_divide.png" style="width:58rpx;height:56rpx;"></image>
+            </view>
+        </view>
+        <view class="button-line" hidden="{{!!isShare}}" style="{{'margin-top: '+(isiPad?0:10)+'rpx;'}}">
+            <view bindtap="onButtonTap" class="button-bottom" id="btnAnswer" style="margin-left:20rpx;">
+                <text class="button-bottom-text">参考答案</text>
+            </view>
+            <button class="button-bottom" openType="share" style="margin-right:20rpx;width:310rpx;">
+                <text class="button-bottom-text">分享求助</text>
+            </button>
+        </view>
+    </view>
+    <view class="count" wx:if="{{endGame&&isWin}}">
+        <image class="end-game" mode="scaleToFill" src="../static/images/bg_succ.png"></image>
+        <image class="new-score" mode="scaleToFill" src="../static/images/new_score.png" style="{{'visibility: '+(isNewScore?'visible':'hidden')+';'}}"></image>
+        <text class="end-game-title">本次成绩</text>
+        <text class="end-game-score">{{''+countTime2+''}}</text>
+        <view class="bottom-button">
+            <view bindtap="onButtonTap" class="end-game-button" id="btnBack">
+                <text class="btn-ok-txt">回到首页</text>
+            </view>
+            <view bindtap="onButtonTap" class="end-game-button" id="btnOk" style="margin-left:30rpx;">
+                <text class="btn-ok-txt">再来一次</text>
+            </view>
+        </view>
+        <view class="{{[isiPad?'adcontainer-ipad':'adcontainer']}}" style="{{'bottom: '+(isiPhoneX?'68rpx':'0rpx')+';'}}">
+            <ad adIntervals="30" unitId="adunit-794daeb2b75e2d1c"></ad>
+        </view>
+    </view>
+    <view class="count" wx:if="{{endGame&&!isWin}}">
+        <view class="end-game-fail">
+            <text class="fail-title">本次挑战结束</text>
+            <text class="fail-subtitle">再试一次，继续挑战 24 点</text>
+        </view>
+        <view class="bottom-button">
+            <view bindtap="onButtonTap" class="end-game-button" id="btnBack">
+                <text class="btn-ok-txt">回到首页</text>
+            </view>
+            <view bindtap="onButtonTap" class="end-game-button" id="btnOk" style="margin-left:30rpx;">
+                <text class="btn-ok-txt">再来一次</text>
+            </view>
+        </view>
+        <view class="{{[isiPad?'adcontainer-ipad':'adcontainer']}}" style="{{'bottom: '+(isiPhoneX?'68rpx':'0rpx')+';'}}">
+            <ad adIntervals="30" unitId="adunit-debe6bb3497c88ec"></ad>
+        </view>
+    </view>
+    <view class="help" wx:if="{{showTips}}">
+        <view class="help-modal">
+            <scroll-view class="scrollview" scrollY="{{true}}">
+                <view class="scrollview-content">
+                    <text class="help-text-title">参考答案</text>
+                    <text class="help-text">{{answerTips}}</text>
+                </view>
+            </scroll-view>
+            <view class="bottom-help">
+                <view bindtap="onButtonTap" class="button-know" id="btnCancel">我知道了</view>
+            </view>
+        </view>
+        <view class="{{[isiPad?'adcontainer-ipad':'adcontainer']}}" style="{{'bottom: '+(isiPhoneX?'68rpx':'0rpx')+';'}}">
+            <ad adIntervals="30" unitId="adunit-debe6bb3497c88ec"></ad>
+        </view>
+    </view>
+    <view class="help" wx:if="{{showRewardAd}}">
+        <view class="ad-modal">
+            <text class="ad-tips">提示次数已用完 观看一段广告，获取参考答案？</text>
+            <view class="adbtn-views">
+                <view bindtap="onButtonTap" class="btn-close-tips" id="btnCancel">关闭</view>
+                <view bindtap="onButtonTap" class="btn-show-ad" id="btnShowAd">观看广告</view>
+            </view>
+        </view>
+        <image class="fail-icon" mode="scaleToFill" src="../static/images/fail_icon.png"></image>
+        <view class="{{[isiPad?'adcontainer-ipad':'adcontainer']}}" style="{{'bottom: '+(isiPhoneX?'68rpx':'0rpx')+';'}}">
+            <ad adIntervals="30" unitId="adunit-9327ed204192b781"></ad>
+        </view>
+    </view>
+</view>

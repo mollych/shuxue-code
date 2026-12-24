@@ -1,0 +1,16 @@
+<view class="stage-wrap">
+    <canvas bindtouchstart="onTouch" class="stage" id="stage" type="2d" wx:if="{{canvasOk}}"></canvas>
+    <view bindtap="toggleBgm" class="audio-toggle" wx:if="{{canvasOk}}">{{bgmEnabled?'🔊':'🔇'}}</view>
+    <view class="fallback" wx:if="{{!canvasOk}}">请更新微信后体验本游戏</view>
+    <view class="result-mask" wx:if="{{showResultModal}}">
+        <view class="result-card">
+            <view class="result-title">本局成绩</view>
+            <view class="result-content">{{resultContent}}</view>
+            <view class="result-actions">
+                <button bindtap="handleContinueChallenge" class="result-btn continue-btn">继续挑战</button>
+                <button bindtap="handleGiveUpChallenge" class="result-btn giveup-btn">放弃挑战</button>
+                <button bindtap="handleShareTap" class="result-btn share-btn" openType="share">分享成绩</button>
+            </view>
+        </view>
+    </view>
+</view>

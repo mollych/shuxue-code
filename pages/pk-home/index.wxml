@@ -1,0 +1,100 @@
+<view class="page">
+    <view class="hero">
+        <view class="hero-title">口算 PK</view>
+        <view class="hero-desc">按年级选题型，点卡片直接进入匹配</view>
+        <view bindtap="openSettings" class="user-card">
+            <preset-avatar class="avatar" preset="{{userInfo.avatarPreset}}"></preset-avatar>
+            <view class="user-meta">
+                <view class="nickname">{{userInfo.nickName||'口算小勇士'}}</view>
+                <view class="user-tip">{{userCardTip}}</view>
+            </view>
+            <view class="user-card-action">设置</view>
+        </view>
+    </view>
+    <view class="tabs-panel">
+        <scroll-view enableFlex scrollX class="grade-scroll" showScrollbar="{{false}}">
+            <view bindtap="switchGrade" class="grade-tab {{selectedGradeCode===item.gradeCode?'grade-tab-active':''}}" data-grade-code="{{item.gradeCode}}" wx:for="{{gradeTabs}}" wx:key="gradeCode">{{item.gradeName}}</view>
+        </scroll-view>
+    </view>
+    <view class="section">
+        <view class="section-title">选择题型</view>
+        <view class="section-desc">先选题型进入房间，再在房间里决定开始匹配或邀请好友</view>
+        <view class="type-grid" wx:if="{{currentTypes.length}}">
+            <view bindtap="enterRoom" class="type-card" data-type-id="{{item.id}}" wx:for="{{currentTypes}}" wx:key="id">
+                <view class="type-streak" wx:if="{{item.currentStreak>3}}">{{item.currentStreak}}连胜</view>
+                <view class="type-card-header">
+                    <view class="type-title">{{item.name}}</view>
+                </view>
+                <view class="type-rank-row">
+                    <view class="type-rank">{{item.rankLevel}} {{item.rankStar}}星</view>
+                    <view class="type-score">{{item.ratingScore}}分</view>
+                </view>
+            </view>
+        </view>
+        <view bindtap="retryLoad" class="empty-state" wx:else>
+            <view class="empty-title">{{loading?'加载中…':loadError?'题型加载失败':'该年级暂时还没有题型'}}</view>
+            <view class="empty-desc">{{loading?'正在加载当前年级':loadError?'点击重试':'可以先看看其他年级'}}</view>
+        </view>
+    </view>
+    <view bindtap="handleSettingsMaskTap" class="settings-popup-mask" wx:if="{{showSettingsPopup}}">
+        <view catchtap="noop" class="settings-popup">
+            <view class="settings-grabber"></view>
+            <view class="settings-header">
+                <view class="settings-header-copy">
+                    <view class="settings-badge">PROFILE</view>
+                </view>
+                <view bindtap="closeSettings" class="settings-close">×</view>
+            </view>
+            <view class="settings-section">
+                <view class="settings-label">个人信息</view>
+                <button bindtap="toggleAvatarPicker" class="avatar-choice-entry" disabled="{{savingAvatar}}">
+                    <preset-avatar class="selected-avatar" preset="{{userInfo.avatarPreset}}"></preset-avatar>
+                    <text>{{savingAvatar?'正在保存头像…':avatarPickerOpen?'收起头像选择':'选择头像'}}</text>
+                </button>
+                <view class="avatar-choices" wx:if="{{avatarPickerOpen}}">
+                    <button ariaLabel="{{item.name}}{{item.id===userInfo.avatarPreset?'，已选中':''}}" bindtap="selectPresetAvatar" class="avatar-choice {{item.id===userInfo.avatarPreset?'avatar-choice-selected':''}}" data-id="{{item.id}}" disabled="{{savingAvatar}}" wx:for="{{avatarPresets}}" wx:key="id">
+                        <preset-avatar class="choice-avatar" preset="{{item.id}}"></preset-avatar>
+                        <text>{{item.name}}</text>
+                        <text class="avatar-check" wx:if="{{item.id===userInfo.avatarPreset}}">✓</text>
+                    </button>
+                </view>
+                <view class="settings-field-row">
+                    <view class="settings-field-name">昵称：</view>
+                    <input bindblur="onNicknameBlur" bindchange="onNicknameChange" bindinput="onNicknameInput" class="settings-input" maxlength="20" placeholder="请输入昵称" type="nickname" value="{{draftNickName}}"></input>
+                </view>
+                <view class="settings-tip">支持手动输入，也支持微信昵称回填后自动保存</view>
+            </view>
+            <view class="settings-section">
+                <view class="settings-label">音效偏好</view>
+                <view class="settings-switch-row">
+                    <view class="settings-switch-copy">
+                        <view class="settings-switch-text">邀请音效</view>
+                        <view class="settings-switch-desc">等待好友加入时播放提示音</view>
+                    </view>
+                    <switch bindchange="handleAudioSwitchChange" checked="{{audioSettings.inviteSound}}" color="#4e7cff" data-key="inviteSound"></switch>
+                </view>
+                <view class="settings-switch-row">
+                    <view class="settings-switch-copy">
+                        <view class="settings-switch-text">倒计时音效</view>
+                        <view class="settings-switch-desc">开局倒计时阶段播放提示音</view>
+                    </view>
+                    <switch bindchange="handleAudioSwitchChange" checked="{{audioSettings.countdownSound}}" color="#4e7cff" data-key="countdownSound"></switch>
+                </view>
+                <view class="settings-switch-row">
+                    <view class="settings-switch-copy">
+                        <view class="settings-switch-text">游戏背景音</view>
+                        <view class="settings-switch-desc">对战进行中循环播放背景音乐</view>
+                    </view>
+                    <switch bindchange="handleAudioSwitchChange" checked="{{audioSettings.gameBgm}}" color="#4e7cff" data-key="gameBgm"></switch>
+                </view>
+                <view class="settings-switch-row settings-switch-row-last">
+                    <view class="settings-switch-copy">
+                        <view class="settings-switch-text">结束音效</view>
+                        <view class="settings-switch-desc">结算结果出现时播放结束提示</view>
+                    </view>
+                    <switch bindchange="handleAudioSwitchChange" checked="{{audioSettings.endSound}}" color="#4e7cff" data-key="endSound"></switch>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>

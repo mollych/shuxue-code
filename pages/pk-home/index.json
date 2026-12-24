@@ -1,0 +1,6 @@
+{
+    "navigationStyle": "custom",
+    "usingComponents": {
+        "preset-avatar": "/components/preset-avatar/index"
+    }
+}

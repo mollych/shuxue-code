@@ -1,0 +1,74 @@
+/* pages/ziyuan/ziyuan.wxss */
+body{background:#f4f8f6 linear-gradient(#dcf6e7,#e5f9ed 116px,#f4f8f6 262px) no-repeat;color:#19362f;min-height:100vh}
+.resource-page{margin:0 auto;max-width:1040px;padding:0 16px 24px}
+.shortcut-intro{display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;height:108px;-webkit-justify-content:center;justify-content:center;padding-left:4px;position:relative}
+.shortcut-title{color:#114936;font-size:25px;font-weight:800;letter-spacing:1px;line-height:1.4}
+.title-accent{background:linear-gradient(transparent 74%,#ffe18c 0,#ffe18c 95%,transparent 0)}
+.shortcut-subtitle{color:#497260;font-size:14px;margin-top:6px}
+.shortcut-art{bottom:0;height:100%;max-width:162px;position:absolute;right:-4px;width:39%}
+.guide-step,.list-heading,.resource-card,.shortcut-actions{-webkit-align-items:center;align-items:center;display:-webkit-flex;display:flex}
+.guide-close,.retry,.shortcut{background:#138557;border-radius:24px;color:#fff;font-size:15px;font-weight:600;line-height:44px;margin:0;padding:0}
+.shortcut{-webkit-align-items:center;align-items:center;box-shadow:0 4px 10px rgba(20,103,68,.09);display:-webkit-flex;display:flex;height:46px;-webkit-justify-content:center;justify-content:center;white-space:nowrap}
+.favorite{background:linear-gradient(105deg,#118459,#119568);-webkit-flex:1.32;flex:1.32}
+.desktop{background:#fff;color:#117952;-webkit-flex:1;flex:1;margin-left:12px}
+.shortcut-icon{height:21px;margin-right:6px;width:21px}
+.list-heading{font-size:18px;font-weight:700;line-height:26px;margin:19px 2px 7px}
+.heading-icon{height:20px;margin-right:8px;width:20px}
+.follow-account{-webkit-align-items:center;align-items:center;background:#fff;border-radius:18px;box-shadow:0 2px 8px rgba(20,103,68,.08);color:#117952;display:-webkit-flex;display:flex;font-size:14px;font-weight:600;height:36px;-webkit-justify-content:center;justify-content:center;line-height:36px;margin:0 0 0 auto;padding:0 13px;white-space:nowrap;width:auto}
+.account-icon{height:19px;margin-right:5px;width:19px}
+.list-status,.resource-list{background:#fff;border-radius:20px;box-shadow:0 4px 20px rgba(27,80,54,.045);overflow:hidden}
+.resource-card{box-sizing:border-box;min-height:76px;padding:12px 14px;position:relative}
+.resource-card + .resource-card::before{background-color:#edf2ef;content:"";height:1px;left:78px;position:absolute;right:16px;top:0}
+.resource-icon{background:#edf6f1;border-radius:15px;-webkit-flex:none;flex:none;height:52px;width:52px}
+.resource-copy{-webkit-flex:1;flex:1;margin:0 12px;min-width:0;overflow-wrap:break-word}
+.resource-title{font-size:16px;font-weight:600;line-height:23px}
+.resource-desc{color:#5e736b;font-size:13px;line-height:19px;margin-top:4px}
+.resource-open{background:#e7f8ef;border-radius:16px;color:#10774f;-webkit-flex:none;flex:none;font-size:14px;font-weight:600;line-height:30px;min-width:56px;text-align:center}
+.card-pressed{background:#f3fcf7}
+.pressed{opacity:.8;-webkit-transform:scale(.98);transform:scale(.98)}
+.list-status{color:#637970;font-size:15px;padding:40px 0;text-align:center}
+.retry{margin:18px auto 0;width:124px}
+.home-ad{display:block;margin:40px auto 0;max-width:720px;width:100%}
+.guide-mask{background:rgba(10,35,27,.48);bottom:0;left:0;position:fixed;right:0;top:0;z-index:10}
+.guide-panel{background:#fff;border-radius:20px;box-sizing:border-box;left:14px;margin-left:auto;max-width:390px;padding:22px;position:fixed;right:14px;top:12px;z-index:11}
+.guide-panel::before{background:#fff;content:"";height:16px;position:absolute;right:48px;top:-7px;-webkit-transform:rotate(45deg);transform:rotate(45deg);width:16px}
+.guide-panel.account-panel{margin:0 auto;max-height:calc(100vh - 24px);max-width:328px;overflow-y:auto;text-align:center;top:50%;-webkit-transform:translateY(-50%);transform:translateY(-50%)}
+.account-panel::before{display:none}
+.account-qr{display:block;height:212px;margin:0 auto;width:212px}
+.guide-title{font-size:19px;font-weight:700;margin-bottom:16px}
+.guide-step{font-size:15px;line-height:24px;margin-top:12px}
+.step-number{background:#e1f7eb;border-radius:50%;color:#12794f;-webkit-flex:none;flex:none;font-weight:600;margin-right:10px;text-align:center;width:24px}
+.menu-dots{background:#eef3f1;border-radius:14px;letter-spacing:2px;margin:0 6px;padding:0 8px}
+.guide-note{color:#5f726b;font-size:14px;line-height:1.6;margin-top:14px}
+.guide-close{margin-top:20px;width:100%!important}
+@media (max-width:359px){.list-heading{font-size:16px}
+.follow-account{font-size:13px;padding:0 10px}
+.resource-page{padding:0 12px 20px}
+.shortcut-title{font-size:22px}
+.shortcut-subtitle{font-size:12px}
+.shortcut{font-size:14px}
+.desktop{margin-left:8px}
+.shortcut-icon{height:18px;margin-right:4px;width:18px}
+.resource-card{padding:12px 10px}
+.resource-card + .resource-card::before{left:62px}
+.resource-icon{border-radius:13px;height:44px;width:44px}
+.resource-copy{margin:0 8px}
+.resource-open{min-width:48px}
+.resource-title{font-size:15px}
+.guide-panel{padding:16px}
+}@media (min-width:768px){.resource-page{padding:12px 24px 32px}
+.shortcut-header{padding:0 8px;position:relative}
+.shortcut-intro{height:96px;padding-left:0;position:static}
+.shortcut-art{height:154px;max-width:240px;right:6%}
+.shortcut-title{font-size:30px}
+.shortcut-subtitle{font-size:16px}
+.shortcut-actions{max-width:436px}
+.list-heading{font-size:20px;margin:32px 0 16px}
+.resource-list{background:transparent;box-shadow:none;display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.resource-card{background:#fff;border-radius:18px;min-height:104px;padding:18px}
+.resource-card + .resource-card::before{display:none}
+.resource-title{font-size:18px;line-height:26px}
+.resource-desc{font-size:14px;line-height:21px}
+.resource-icon{height:60px;width:60px}
+.card-pressed{background:#f3fcf7}
+}

@@ -1,0 +1,64 @@
+<view class="page responsive-page settings-page">
+    <view class="form">
+        <view class="form-control-area">
+            <view class="weui-panel__hd">
+                <view class="crumb"></view>
+                <label>{{headerTitleValue+(localPractice?' · 练习设置':'口算练习设置')}}</label>
+            </view>
+            <view class="cells-group cells-group-form">
+                <view class="cells">
+                    <view class="opt-cell">
+                        <text class="opt-label">题目数量</text>
+                        <view class="opt-pills opt-pills-num">
+                            <view bindtap="pickOpt" class="opt-pill {{numIndex==index?'on':''}}" data-i="{{index}}" data-type="num" wx:for="{{nums}}" wx:key="index">{{item.desc}}</view>
+                        </view>
+                    </view>
+                    <view class="opt-cell" wx:if="{{localPractice&&modes.length}}">
+                        <text class="opt-label">出题形式</text>
+                        <view class="opt-pills">
+                            <view bindtap="pickOpt" class="opt-pill opt-pill-mode {{modeIndex==index?'on':''}}" data-i="{{index}}" data-type="mode" wx:for="{{modes}}" wx:key="index">
+                                <text class="mode-name">{{item.name}}</text>
+                                <text class="mode-desc" wx:if="{{item.desc}}">{{item.desc}}</text>
+                            </view>
+                        </view>
+                    </view>
+                    <view class="opt-cell" wx:if="{{show}}">
+                        <text class="opt-label">得数位置</text>
+                        <view class="opt-pills">
+                            <view bindtap="pickOpt" class="opt-pill {{nanIndex==index?'on':''}}" data-i="{{index}}" data-type="nan" wx:for="{{easys}}" wx:key="index">{{item.desc}}</view>
+                        </view>
+                    </view>
+                    <view class="opt-cell">
+                        <text class="opt-label">自动确认</text>
+                        <view class="opt-pills">
+                            <view bindtap="pickOpt" class="opt-pill {{queRenIndex==index?'on':''}}" data-i="{{index}}" data-type="queren" wx:for="{{queRens}}" wx:key="index">{{item.desc}}</view>
+                        </view>
+                    </view>
+                    <view class="opt-cell">
+                        <text class="opt-label">是否发声</text>
+                        <view class="opt-pills">
+                            <view bindtap="pickOpt" class="opt-pill {{faShengIndex==index?'on':''}}" data-i="{{index}}" data-type="fasheng" wx:for="{{faShengs}}" wx:key="index">{{item.desc}}</view>
+                        </view>
+                    </view>
+                    <view class="opt-cell">
+                        <text class="opt-label">打印题目数量</text>
+                        <view class="opt-pills opt-pills-num">
+                            <view bindtap="pickOpt" class="opt-pill {{printNumIndex==index?'on':''}}" data-i="{{index}}" data-type="printnum" wx:for="{{printNums}}" wx:key="index">{{item.desc}}</view>
+                        </view>
+                    </view>
+                </view>
+                <view class="form-operation-area">
+                    <view bindtap="bindSubmitBtn" class="opr-area-but">
+                        <view class="btn btn-share">✏️ 开始练习</view>
+                    </view>
+                    <view bindtap="toLegacyPrint" class="opr-area-but" wx:if="{{!localPractice}}">
+                        <view class="btn btn-primary">🖨️ 下载打印</view>
+                    </view>
+                    <view bindtap="toPrint" class="opr-area-but" wx:else>
+                        <view class="btn btn-primary">🖨️ 下载打印</view>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>

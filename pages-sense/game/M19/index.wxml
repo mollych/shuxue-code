@@ -1,0 +1,67 @@
+<view class="m19-screen {{metric.landscape?'m19-landscape':''}} {{metric.padPortrait?'m19-pad':''}} {{metric.compact?'m19-compact':''}} {{metric.shortLandscape?'m19-short-landscape':''}} {{reduceMotion?'m19-reduced':''}}">
+    <image binderror="onArtError" bindload="onArtLoad" class="m19-painted" mode="scaleToFill" src="{{metric.background}}" style="left:{{metric.art.x}}px;top:{{metric.art.y}}px;width:{{metric.art.width}}px;height:{{metric.art.height}}px;"></image>
+    <view class="m19-art-notice" wx:if="{{artError}}">
+        <text>场景正在休息</text>
+        <button bindtap="onArtRetry">重试图片</button>
+    </view>
+    <view class="m19-nav" style="top:{{metric.top+4}}px;">
+        <button bindtap="onBack" class="m19-small">‹ 返回</button>
+        <button bindtap="onHome" class="m19-small">⌂ 小岛</button>
+    </view>
+    <view class="m19-title" style="left:{{metric.title.x}}px;top:{{metric.title.y}}px;width:{{metric.title.width}}px;height:{{metric.title.height}}px;">珠珠大变身</view>
+    <block wx:if="{{!view.finished}}">
+        <view class="m19-prompt" style="left:{{metric.prompt.x}}px;top:{{metric.prompt.y}}px;width:{{metric.prompt.width}}px;height:{{metric.prompt.height}}px;">
+            <text>{{view.task}}</text>
+            <button ariaLabel="重听任务" bindtap="onRepeat">♪</button>
+        </view>
+        <view class="m19-board" style="left:{{metric.board.x}}px;top:{{metric.board.y}}px;width:{{metric.board.width}}px;height:{{metric.board.height}}px;">
+            <view class="m19-progress">
+                <text>珠珠工坊</text>
+                <view class="m19-dots">
+                    <view class="m19-dot {{item.done?'m19-dot-done':item.active?'m19-dot-active':''}}" wx:for="{{view.rounds}}" wx:key="id"></view>
+                </view>
+                <text>{{view.round}} / 5</text>
+            </view>
+            <view class="m19-bead" style="left:{{item.x}}px;top:{{item.y}}px;width:{{item.size}}px;height:{{item.size}}px;" wx:for="{{view.beads}}" wx:key="id"></view>
+            <view class="m19-answer-panel">
+                <view class="m19-success" wx:if="{{view.done}}">
+                    <text>观察成功！</text>
+                    <button bindtap="onNext" class="m19-primary">{{view.round===5?'领取星星':'下一关'}} ➜</button>
+                </view>
+                <block wx:else>
+                    <button bindtap="onTransform" class="m19-transform">
+                        <text class="m19-hand" wx:if="{{guide&&!view.ready}}">☝</text>{{view.transformed?'换回原队形':'变队形'}}</button>
+                    <view class="m19-choices" wx:if="{{view.ready}}">
+                        <button bindtap="onAnswer" class="m19-choice m19-choice-{{item.value}}" data-value="{{item.value}}" wx:for="{{view.choices}}" wx:key="value">{{item.label}}</button>
+                    </view>
+                    <text class="m19-subtle" wx:else>看看这些珠子，再变一变</text>
+                </block>
+            </view>
+        </view>
+    </block>
+    <view class="m19-utils" style="bottom:{{metric.bottom+10}}px;">
+        <button bindtap="onHint" class="m19-small" wx:if="{{!view.finished}}">☝ 提示</button>
+        <button bindtap="onReset" class="m19-small" wx:if="{{!view.finished&&!view.done}}">↻ 重看</button>
+        <button bindtap="onSound" class="m19-small">{{sound?'♪ 声音':'♪ 静音'}}</button>
+        <button bindtap="onParent" class="m19-small">家长</button>
+    </view>
+    <text class="m19-storage" wx:if="{{storageNotice}}">{{storageNotice}}</text>
+    <view catchtouchmove="noop" class="m19-mask" wx:if="{{view.finished}}">
+        <view class="m19-modal">
+            <text class="m19-prize">🌟</text>
+            <text class="m19-modal-title">观察小能手！</text>
+            <text class="m19-modal-copy">五关完成，队形变了，数量没变！</text>
+            <button bindtap="onAgain" class="m19-primary">再玩一次</button>
+            <button bindtap="onHome" class="m19-secondary">回到小岛</button>
+        </view>
+    </view>
+    <view catchtouchmove="noop" class="m19-mask m19-parent" wx:if="{{parentOpen}}">
+        <view class="m19-modal">
+            <button bindtap="onParent" class="m19-close m19-small">关闭 ✕</button>
+            <text class="m19-modal-title">陪孩子发现数量守恒</text>
+            <text class="m19-modal-copy">引导孩子观察每颗珠子的移动。排得松一些或紧一些，只要没有加入或拿走，数量就一样多。可以换回原队形再看一次。</text>
+            <button bindtap="onVoice" class="m19-secondary">任务语音：{{voice?'开':'关'}}</button>
+            <button bindtap="onReduceMotion" class="m19-secondary">{{reduceMotion?'开启动画':'减少动画'}}</button>
+        </view>
+    </view>
+</view>

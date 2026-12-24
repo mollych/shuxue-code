@@ -1,0 +1,26 @@
+<view class="page">
+    <view class="summary">
+        <view class="item">
+            <view class="num">{{stats.totalGames}}</view>
+            <view class="label">总局数</view>
+        </view>
+        <view class="item">
+            <view class="num">{{stats.bestDigits}}</view>
+            <view class="label">最高位数</view>
+        </view>
+    </view>
+    <view class="actions">
+        <button bindtap="clearRecords" class="clear-btn">清空战绩</button>
+    </view>
+    <view class="list" wx:if="{{records.length}}">
+        <view class="record" wx:for="{{records}}" wx:key="id">
+            <view class="row">
+                <view class="title">{{item.difficultyName}} · 起始{{item.startDigits}}位</view>
+                <view class="time">{{item.showTime}}</view>
+            </view>
+            <view class="line">成绩：{{item.scoreDigits}}位 · 失败于{{item.failDigits}}位</view>
+            <view class="line">成功轮次：{{item.successRounds}} · 用时：{{item.durationSec}}秒</view>
+        </view>
+    </view>
+    <view class="empty" wx:else>暂无战绩，快去挑战一局吧～</view>
+</view>

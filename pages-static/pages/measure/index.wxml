@@ -1,0 +1,129 @@
+<view class="workshop workshop--{{s.mode}}" wx:if="{{s}}">
+    <view class="tools">
+        <view class="levels">
+            <button bindtap="level" class="level {{s.challenge?'':'selected'}}" data-level="0">试一试</button>
+            <button bindtap="level" class="level {{s.challenge?'selected':''}}" data-level="1">小挑战</button>
+        </view>
+        <button ariaLabel="{{voiceFailed?'语音加载失败，点此重试':'重听语音提示'}}" bindtap="listen" class="listen {{voiceState?'listen--active':''}}">
+            <image ariaHidden="true" class="sound-icon" src="./art/speaker.svg"></image>{{voiceFailed?'点我重试':voiceState==='loading'?'加载中':voiceState==='playing'?'播放中':'听提示'}}</button>
+    </view>
+    <view class="activity">
+        <view class="activity-head">
+            <view class="eyebrow">
+                <view class="mark-dot"></view>生活里的数学</view>
+            <view ariaLabel="第{{s.round}}题，共三题" class="round">
+                <view class="pip {{item<=s.round?'lit':''}}" wx:for="{{rounds}}" wx:key="*this"></view>{{s.round}} / 3</view>
+        </view>
+        <view class="question">{{s.question}}</view>
+        <view class="surface surface--{{s.mode}}">
+            <view class="compare-scene" wx:if="{{s.mode==='compare'}}">
+                <view class="guide compare-guide">
+                    <text>笔尾</text>
+                </view>
+                <view class="pencil-row" wx:for="{{s.pencils}}" wx:key="id">
+                    <view ariaLabel="{{item.label}}" ariaRole="button" bindtap="pencilTap" bindtouchcancel="dragCancel" bindtouchend="dragEnd" bindtouchstart="dragStart" catchtouchmove="dragMove" class="pencil-hit" data-i="{{index}}" style="left:{{item.left}}%;width:{{item.width}}%;">
+                        <view class="crayon crayon--{{item.color}}">
+                            <view class="wrapper-stripe"></view>
+                            <view class="crayon-band"></view>
+                        </view>
+                        <view class="rank" wx:if="{{item.rank}}">{{item.rank}}</view>
+                    </view>
+                </view>
+            </view>
+            <view class="block-scene" wx:elif="{{s.mode==='blocks'}}">
+                <view class="bed-assembly" style="width:{{s.bedWidth}}%;">
+                    <view class="bed">
+                        <view class="bed-post head-post"></view>
+                        <view class="pillow"></view>
+                        <view class="quilt"></view>
+                        <view class="bed-rail"></view>
+                        <view class="bed-post foot-post"></view>
+                    </view>
+                    <view class="dimension">
+                        <text>小熊的床</text>
+                    </view>
+                    <view ariaLabel="铺积木" class="tiles">
+                        <view ariaLabel="第{{index+1}}格，{{item.filled?'已放积木':'空位'}}" ariaRole="button" bindtap="putBlock" class="tile-hit" data-i="{{index}}" wx:for="{{s.slots}}" wx:key="id">
+                            <view class="tile {{item.filled?'tile--filled':''}} {{index===s.gap?'tile--gap':''}}">
+                                <text>{{item.filled?'':'＋'}}</text>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+                <view class="scene-foot">{{s.small?'小积木':'大积木'}} · 每一块都一样长</view>
+            </view>
+            <view class="ruler-scene" wx:elif="{{s.mode==='ruler'}}">
+                <view class="guide ruler-guide" style="left:{{s.pencilLeft}}%;">
+                    <text>笔尾</text>
+                </view>
+                <view class="pencil-object" style="left:{{s.pencilLeft}}%;width:{{s.pencilWidth}}%;">
+                    <view class="pencil-ferrule"></view>
+                </view>
+                <view ariaLabel="尺子" bindtouchcancel="dragCancel" bindtouchend="dragEnd" bindtouchstart="dragStart" catchtouchmove="dragMove" class="ruler-touch" style="left:{{s.rulerLeft}}%;">
+                    <view class="ruler-body {{s.challenge?'cut':''}}"></view>
+                    <view class="ticks">
+                        <view class="tick {{item===0?'zero':''}}" style="left:{{index*12.5}}%;" wx:for="{{s.ticks}}" wx:key="*this">
+                            <text>{{item}}</text>
+                        </view>
+                    </view>
+                    <view class="unit">厘米</view>
+                </view>
+                <view class="segments" style="left:{{s.rulerLeft}}%;" wx:if="{{s.challenge}}">
+                    <view ariaLabel="{{s.ticks[index]}}到{{s.ticks[index+1]}}的一格" ariaRole="button" bindtap="mark" class="segment {{item.marked?'counted':''}}" data-i="{{index}}" wx:for="{{s.segments}}" wx:key="id">{{item.marked?'●':'·'}}</view>
+                </view>
+            </view>
+            <view class="scale-scene" wx:else>
+                <view class="scale-stand"></view>
+                <view class="scale-base"></view>
+                <view class="beam" style="transform:rotate({{s.tilt}}deg);">
+                    <view class="pan-anchor pan-left">
+                        <view class="hanger" style="transform:rotate({{-s.tilt}}deg);">
+                            <view class="sling"></view>
+                            <view class="package parcel-a" wx:if="{{s.loaded}}">
+                                <view class="tape"></view>
+                            </view>
+                            <view class="pan"></view>
+                        </view>
+                    </view>
+                    <view class="pan-anchor pan-right">
+                        <view class="hanger" style="transform:rotate({{-s.tilt}}deg);">
+                            <view class="sling"></view>
+                            <view class="package parcel-b" wx:if="{{s.loaded&&!s.challenge}}">
+                                <view class="tape"></view>
+                            </view>
+                            <view class="weight-pile" wx:if="{{s.challenge}}">
+                                <view class="iron" wx:for="{{s.weights}}" wx:key="*this"></view>
+                            </view>
+                            <view class="pan"></view>
+                        </view>
+                    </view>
+                </view>
+                <view class="pivot"></view>
+                <view class="pan-labels">
+                    <text>左盘</text>
+                    <text>右盘</text>
+                </view>
+            </view>
+        </view>
+        <view class="bench-tools" wx:if="{{!s.done&&( (s.mode==='compare'||s.mode==='ruler')&&!s.aligned||s.mode==='scale'&&(!s.loaded||s.challenge) )}}">
+            <button bindtap="align" class="tool-btn" wx:if="{{s.mode==='compare'||s.mode==='ruler'}}">{{s.mode==='compare'?'对齐笔尾':'对准零刻线'}}</button>
+            <button bindtap="weigh" class="tool-btn" wx:elif="{{!s.loaded}}">把包裹放上天平</button>
+            <block wx:else>
+                <button ariaLabel="拿走一枚砝码" bindtap="weight" class="adjust" data-delta="-1" disabled="{{s.rightMass===0}}">−</button>
+                <text class="weight-count">{{s.rightMass}} 枚砝码</text>
+                <button ariaLabel="放一枚砝码" bindtap="weight" class="adjust" data-delta="1" disabled="{{s.rightMass===7}}">＋</button>
+            </block>
+        </view>
+    </view>
+    <view ariaLive="polite" class="hint {{s.done?'hint--done':s.warn?'hint--try':''}}">
+        <view class="hint-icon">{{s.done?'✓':s.warn?'↺':'✧'}}</view>
+        <view>
+            <view class="hint-title">{{s.done?'发现啦':s.warn?'再试一试':'动手小提示'}}</view>
+            <text>{{s.hint}}</text>
+        </view>
+    </view>
+    <view class="answers" wx:if="{{!s.done&&s.choices.length}}">
+        <button bindtap="choose" class="answer answer--{{item.tone}}" data-value="{{item.value}}" wx:for="{{s.choices}}" wx:key="value">{{item.label}}</button>
+    </view>
+    <button bindtap="next" class="next" wx:if="{{s.done}}">{{s.round===3?'再玩一组':'下一题'}}　→</button>
+</view>

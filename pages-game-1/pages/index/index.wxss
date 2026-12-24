@@ -1,0 +1,6 @@
+/* pages-game-1/pages/index/index.wxss */
+body{height:100%;width:100%}
+.game-page,body{background:#05071d;overflow:hidden}
+.game-page{height:100vh;width:100vw}
+.scene-canvas{display:block;height:100%;width:100%}
+

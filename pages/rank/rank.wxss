@@ -1,0 +1,4 @@
+/* pages/rank/rank.wxss */
+.legacy-entry{color:#666;padding:40px 20px;text-align:center}
+.legacy-entry wx-navigator{color:#39984b;margin-top:16px}
+

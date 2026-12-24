@@ -1,0 +1,93 @@
+<view class="prod-screen {{metric.compact?'compact':''}} {{metric.landscape?'landscape':''}} theme-{{game.stage}}">
+    <image binderror="onArtError" bindload="onArtLoad" class="prod-art" mode="scaleToFill" src="{{metric.background}}" style="left:{{metric.art.x}}px;top:{{metric.art.y}}px;width:{{metric.art.width}}px;height:{{metric.art.height}}px"></image>
+    <view class="prod-nav" style="top:{{metric.top+4}}px">
+        <button ariaLabel="返回小岛" bindtap="onHome">⌂</button>
+        <button ariaLabel="家长帮助" bindtap="onParent">ⓘ</button>
+    </view>
+    <view class="prod-title" style="left:{{metric.title.x}}px;top:{{metric.title.y}}px;width:{{metric.title.width}}px;height:{{metric.title.height}}px">{{game.title}}</view>
+    <view class="prod-subtitle" style="left:{{metric.prompt.x}}px;top:{{metric.prompt.y}}px;width:{{metric.prompt.width}}px;height:{{metric.prompt.height}}px">{{game.subtitle}}</view>
+    <view class="prod-board" style="left:{{metric.board.x}}px;top:{{metric.board.y}}px;width:{{metric.board.width}}px;height:{{metric.board.height}}px">
+        <view class="prod-heading">
+            <text class="prod-round">{{view.round}} / {{view.rounds}}</text>
+            <text class="prod-task">{{view.task}}</text>
+            <button ariaLabel="重听任务" bindtap="onRepeat">♪</button>
+        </view>
+        <scroll-view class="prod-scroll kind-{{view.kind}}" scrollWithAnimation="false" scrollY="{{!drag}}">
+            <view class="prod-result" wx:if="{{view.finished}}">
+                <text class="prod-star">🌟</text>
+                <text>探索完成！</text>
+                <text class="prod-guide">这次又有新发现啦</text>
+                <button bindtap="onAgain" class="prod-primary">再玩一次</button>
+                <button bindtap="onHome">返回小岛</button>
+            </view>
+            <block wx:elif="{{phase==='error'}}">
+                <text class="prod-guide">声音还没准备好</text>
+                <button bindtap="onRepeat">重试声音</button>
+                <button bindtap="onSilent">静音继续</button>
+            </block>
+            <view class="prod-wait" wx:elif="{{(phase==='guide'||phase==='loading'||parentOpen)&&!view.done}}">
+                <text>☝</text>
+                <text>先听任务，再看示范</text>
+            </view>
+            <block wx:else>
+                <text class="prod-guide">{{view.guide}}</text>
+                <view bindtap="onAction" class="prod-row prod-{{row.kind}} {{row.actionKey?'prod-drop prod-zone':''}}" data-key="{{row.actionKey}}" wx:for="{{view.rows}}" wx:for-item="row" wx:key="id">
+                    <view class="prod-row-label">
+                        <text>{{row.label}}</text>
+                        <text wx:if="{{row.actionKey}}">{{row.kind==='array'?'☝ 点亮这一行':'☝ 放这里'}}</text>
+                    </view>
+                    <text class="prod-guide" wx:if="{{!row.items.length}}">空盘 · 一个也没有</text>
+                    <scroll-view class="prod-row-scroll" scrollX="{{row.kind==='line'&&!drag}}">
+                        <view class="prod-items" style="grid-template-columns:repeat({{row.columns}},minmax(0,1fr))">
+                            <view class="prod-array-cell {{item.selected?'selected':''}} {{item.dim?'dim':''}}" wx:if="{{row.kind==='array'}}" wx:for="{{row.items}}" wx:key="id">{{item.symbol}}</view>
+                            <button ariaLabel="{{item.text||(item.hasNumber?item.number:item.symbol)}}" bindtouchcancel="onItemCancel" bindtouchend="onItemEnd" bindtouchmove="onItemMove" bindtouchstart="onItemStart" catchtap="onAction" class="prod-item {{item.actionKey?'prod-drop':''}} {{item.selected?'selected':''}} {{item.dim?'dim':''}} kind-{{item.kind}}" data-draggable="{{item.draggable||item.action&&item.action.type==='select'}}" data-key="{{item.actionKey}}" disabled="{{!item.actionKey||view.done}}" wx:if="{{row.kind!=='array'}}" wx:for="{{row.items}}" wx:key="id">
+                                <text class="prod-number" wx:if="{{item.hasNumber}}">{{item.number}}</text>
+                                <text class="prod-symbol" wx:if="{{item.symbol}}">{{item.symbol}}</text>
+                                <view class="prod-dots" style="grid-template-columns:repeat({{item.dotColumns||5}},1fr)" wx:if="{{item.dots.length}}">
+                                    <view class="prod-dot {{item.dotSymbol?'prod-dot-symbol':''}}" wx:for="{{item.dots}}" wx:for-item="dot" wx:key="*this">{{item.dotSymbol}}</view>
+                                </view>
+                                <text class="prod-item-text" wx:if="{{item.text}}">{{item.text}}</text>
+                            </button>
+                        </view>
+                    </scroll-view>
+                </view>
+                <view class="prod-feedback {{view.wrong?'wrong':''}}">{{view.feedback}}</view>
+            </block>
+        </scroll-view>
+        <view class="prod-answer" wx:if="{{!view.finished}}">
+            <button bindtap="onNext" class="prod-primary prod-next" wx:if="{{view.done}}">{{view.round===view.rounds?'领取星星':'下一关'}} ➜</button>
+            <block wx:elif="{{phase!=='loading'&&phase!=='guide'&&phase!=='error'}}">
+                <view class="prod-destinations" wx:if="{{view.destinations.length}}">
+                    <button bindtap="onAction" class="prod-drop prod-destination" data-key="{{item.actionKey}}" disabled="{{!item.actionKey}}" wx:for="{{view.destinations}}" wx:key="id">{{item.label}} · {{item.count}}</button>
+                </view>
+                <view class="prod-choices">
+                    <button bindtap="onAction" class="prod-choice {{item.selected?'selected':''}}" data-key="{{item.actionKey}}" disabled="{{item.disabled}}" wx:for="{{view.choices}}" wx:key="id">{{item.symbol}} {{item.label}}</button>
+                </view>
+                <scroll-view class="prod-controls-scroll" scrollX="{{!drag}}">
+                    <view class="prod-controls">
+                        <button bindtap="onAction" class="prod-control {{item.primary?'prod-primary':''}}" data-key="{{item.actionKey}}" disabled="{{item.disabled}}" wx:for="{{view.controls}}" wx:key="id">{{item.symbol}} {{item.label}}</button>
+                    </view>
+                </scroll-view>
+            </block>
+        </view>
+    </view>
+    <view class="prod-tools" style="bottom:{{metric.bottom+6}}px">
+        <button bindtap="onHint">☝ 提示</button>
+        <button bindtap="onUndo" disabled="{{!view.canUndo||view.done}}">↶ 撤销</button>
+        <button bindtap="onReset">↻ 重来</button>
+        <button bindtap="onSound">{{sound?'♪ 声音':'♪ 静音'}}</button>
+    </view>
+    <view bindtap="onArtRetry" class="prod-art-error" wx:if="{{artError}}">场景未加载 · 点此重试</view>
+    <text class="prod-storage" wx:if="{{storageNotice}}">{{storageNotice}}</text>
+    <view class="prod-drag" style="left:{{drag.x}}px;top:{{drag.y}}px" wx:if="{{drag}}">☝</view>
+    <view catchtouchmove="noop" class="prod-mask" wx:if="{{parentOpen}}">
+        <view class="prod-modal">
+            <text class="prod-modal-title">{{game.title}}</text>
+            <text>{{game.subtitle}}</text>
+            <text>{{view.guide}}</text>
+            <text>可先点物体，再点目标位置。长内容可在画框里滑动。</text>
+            <button bindtap="onVoice">任务语音：{{voice?'开':'关'}}</button>
+            <button bindtap="onParent" class="prod-primary">继续玩</button>
+        </view>
+    </view>
+</view>

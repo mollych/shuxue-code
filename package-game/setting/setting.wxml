@@ -1,0 +1,36 @@
+<view class="container">
+    <view class="hdBar">
+        <text class="title">性能优化</text>
+        <image bindtap="showTip1Fun" src="../static/images/tip.png"></image>
+        <text class="tip" wx:if="{{showTip1}}">关闭动画，建议部分安卓机开启</text>
+        <view class="right">
+            <switch bindchange="changeOptimization" checked="{{optimizationChecked}}" color="#69B86B"></switch>
+        </view>
+    </view>
+    <view class="hdBar">
+        <text class="title">遮挡比例</text>
+        <image bindtap="showTip2Fun" src="../static/images/tip.png"></image>
+        <text class="tip" wx:if="{{showTip2}}">需要填入数字的空白格子比例。比例越高，难度越大</text>
+    </view>
+    <view class="bd">
+        <slider activeColor="#69B86B" bindchange="slider2change" class="slider" showValue="{{true}}" value="{{setDegree}}"></slider>
+    </view>
+    <view class="table">
+        <view class="thead">
+            <text>范围</text>
+            <text>程度</text>
+        </view>
+        <view class="{{[item.selected?'tbody selected':'tbody']}}" wx:for="{{degree}}" wx:key="index">
+            <text>{{item.range}}</text>
+            <text>{{item.title}}</text>
+        </view>
+    </view>
+    <view class="hdBar">
+        <text class="title">清除数据</text>
+        <image bindtap="showTip3Fun" src="../static/images/tip.png"></image>
+        <text class="tip" wx:if="{{showTip3}}">清除您本地所有数据</text>
+        <view class="right">
+            <button bindtap="clearStorage" size="mini" type="warn">清除</button>
+        </view>
+    </view>
+</view>

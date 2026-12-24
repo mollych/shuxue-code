@@ -1,0 +1,44 @@
+<view class="money-game">
+    <view class="money-question-area">
+        <view class="radius shadow bg-white padding-sm margin-sm text-xxl text-lai">
+            <text class="text-orange">目标金额：</text>
+            <text wx:if="{{result_yuan>0}}">{{result_yuan}} 元 </text>
+            <text wx:if="{{result_jiao>0}}">{{result_jiao}} 角 </text>
+            <text wx:if="{{result_fen>0}}">{{result_fen}} 分</text>
+        </view>
+        <view class="bg-green light padding-sm  margin-sm radius shadow">
+            <view class="text-grey text-sm margin-bottom-sm">需要<text class="text-red text-bold">{{res_need_PicNum}}</text>个面值的纸币/硬币，<text class="text-green  text-bold">{{inptutLen}} / {{res_need_PicNum}}</text>
+            </view>
+            <view class="text-grey text-sm margin-bottom-sm">点击图片即可移除</view>
+            <view class="money-pictures money-pictures--picked">
+                <view class="money-slot">
+                    <image bindtap="deletePic" class="timage" data-id="0" mode="aspectFit" src="../../../image/rmb/{{answerShow[0].img}}" wx:if="{{answerShow[0]}}"></image>
+                </view>
+                <view class="money-slot">
+                    <image bindtap="deletePic" class="timage" data-id="1" mode="aspectFit" src="../../../image/rmb/{{answerShow[1].img}}" wx:if="{{answerShow[1]}}"></image>
+                </view>
+                <view class="money-slot">
+                    <image bindtap="deletePic" class="timage" data-id="2" mode="aspectFit" src="../../../image/rmb/{{answerShow[2].img}}" wx:if="{{answerShow[2]}}"></image>
+                </view>
+                <view class="money-slot" wx:if="{{res_need_PicNum==4}}">
+                    <image bindtap="deletePic" class="timage" data-id="3" mode="aspectFit" src="../../../image/rmb/{{answerShow[3].img}}" wx:if="{{answerShow[3]}}"></image>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="money-controls radius shadow bg-white  margin-sm">
+        <view class="margin-lr">
+            <scroll-view scrollX class="bg-white nav text-center">
+                <view bindtap="tabSelect" class="cu-item {{index==TabCur?'text-orange cur':''}}" data-id="{{index}}" wx:for="{{caidanList}}" wx:key="index">{{item}}</view>
+            </scroll-view>
+        </view>
+        <view class="money-pictures">
+            <view bindtap="getClickPic" data-id="{{index}}" wx:for="{{ansImageList}}" wx:key="index">
+                <image class="timage" mode="aspectFit" src="../../../image/rmb/{{item.img}}"></image>
+            </view>
+        </view>
+    </view>
+    <view class="money-footer padding flex flex-direction">
+        <button class="bg-orange margin-top-sm lg" openType="share" style="width:60%;">推荐给好朋友</button>
+    </view>
+</view>

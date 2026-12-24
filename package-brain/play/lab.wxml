@@ -1,0 +1,98 @@
+<template name="lab">
+    <view class="lab lab-{{kind}}">
+        <block wx:if="{{kind==='fill'}}">
+            <view class="lab-paper">
+                <view class="lab-outlines" wx:if="{{work.boxes}}">
+                    <view class="lab-outline {{item.shape}}" style="left:{{item.x}}%;top:{{item.y}}%;width:{{item.scale}}%;height:{{item.shape==='rect'?item.scale*0.6:item.scale}}%;transform:translate(-50%,-50%) rotate({{item.spin}}deg)" wx:for="{{work.boxes}}" wx:key="index"></view>
+                </view>
+                <view class="lab-fruits" style="grid-template-columns:repeat({{work.items.length>12?5:work.items.length>6?4:3}},1fr)" wx:elif="{{work.items}}">
+                    <image class="lab-icon" mode="aspectFit" src="{{item.src}}" wx:for="{{work.items}}" wx:key="index"></image>
+                </view>
+                <block wx:elif="{{work.shelves}}">
+                    <view class="lab-shelf" wx:for="{{work.shelves}}" wx:key="index">
+                        <view class="lab-owner">
+                            <template is="lab-art" data="{{tile:item}}"></template>
+                        </view>
+                        <view class="lab-stock">
+                            <image class="lab-icon" mode="aspectFit" src="{{item.src}}" wx:for="{{item.fruit}}" wx:key="index"></image>
+                        </view>
+                    </view>
+                </block>
+                <view class="lab-series" wx:elif="{{work.cells}}">
+                    <view class="lab-cell" wx:for="{{work.cells}}" wx:key="index">
+                        <template is="lab-blank" data="{{work:work,i:item.field}}" wx:if="{{item.field>=0}}"></template>
+                        <text wx:else>{{item.number}}</text>
+                        <text class="lab-arrow {{item.arrow==='↓'?'lab-down':item.arrow==='←'?'lab-left':''}}">{{item.arrow}}</text>
+                    </view>
+                </view>
+                <view class="lab-fields {{work.ranked?'lab-ranked':work.fields.length>1?'lab-inventory':''}}" wx:if="{{!work.cells}}">
+                    <view bindtap="workTap" class="lab-field {{work.active===index&&item.src?'lab-current':''}}" data-i="{{index}}" data-op="field" wx:for="{{work.fields}}" wx:key="index">
+                        <view class="lab-tower" wx:if="{{item.step}}">
+                            <view class="lab-brick" wx:for="{{item.blocks}}" wx:key="index"></view>
+                        </view>
+                        <view class="lab-size" wx:elif="{{item.src}}">
+                            <image mode="aspectFit" src="{{item.src}}" style="width:{{item.size||88}}%;height:{{item.size||88}}%"></image>
+                        </view>
+                        <template is="lab-blank" data="{{work:work,i:index}}"></template>
+                    </view>
+                    <text>{{work.unit}}</text>
+                </view>
+            </view>
+            <view class="lab-keys">
+                <view bindtap="workTap" class="lab-key" data-i="{{item}}" data-op="digit" hoverClass="lab-press" role="button" wx:for="{{work.digits}}" wx:key="*this">{{item}}</view>
+            </view>
+        </block>
+        <block wx:elif="{{kind==='missing'}}">
+            <view class="lab-grid" style="grid-template-columns:repeat({{work.cols}},1fr);grid-template-rows:repeat({{work.cols===2?1:3}},1fr)">
+                <view class="lab-bit {{item.hole?'drop-zone lab-gap':''}}" wx:for="{{work.grid}}" wx:key="index">
+                    <text wx:if="{{item.hole}}">?</text>
+                    <template is="lab-art" data="{{tile:item}}" wx:else></template>
+                </view>
+            </view>
+            <view class="lab-note">拖到问号处，或直接点选</view>
+            <view class="lab-choices">
+                <view bindtap="workTap" bindtouchcancel="workCancel" bindtouchend="workEnd" bindtouchstart="workStart" catchtouchmove="workMove" class="lab-bit lab-choice {{work.cols===2?'lab-half':''}} {{work.selected===index?'lab-picked':''}}" data-i="{{index}}" data-op="choice" role="button" wx:for="{{work.options}}" wx:key="key">
+                    <template is="lab-art" data="{{tile:item}}"></template>
+                </view>
+            </view>
+        </block>
+        <block wx:elif="{{kind==='bins'}}">
+            <view class="lab-cards" style="grid-template-columns:repeat({{work.items.length>4?3:2}},1fr)">
+                <view bindtap="workTap" bindtouchcancel="workCancel" bindtouchend="workEnd" bindtouchstart="workStart" catchtouchmove="workMove" class="lab-card {{work.selected===index?'lab-picked':''}} {{work.hits[index]?'lab-used':''}}" data-i="{{index}}" data-op="item" role="button" wx:for="{{work.items}}" wx:key="index">
+                    <template is="lab-art" data="{{tile:item}}"></template>
+                </view>
+            </view>
+            <view class="lab-note">拖到篮子里，或先点卡片再点篮子</view>
+            <view class="lab-baskets">
+                <view bindtap="workTap" class="lab-basket drop-zone" data-i="{{index}}" data-op="basket" role="button" wx:for="{{work.baskets}}" wx:key="index">
+                    <template is="lab-art" data="{{tile:item}}"></template>
+                    <text class="lab-count">{{work.counts[index]}}</text>
+                </view>
+            </view>
+        </block>
+        <block wx:elif="{{kind==='spot'}}">
+            <view class="lab-park" style="grid-template-columns:repeat({{work.cols}},minmax(0,1fr));grid-template-rows:repeat({{row.length/work.cols}},minmax(0,1fr))" wx:for="{{[work.before,work.after]}}" wx:for-index="panel" wx:for-item="row" wx:key="index">
+                <view bindtap="workTap" class="lab-object {{panel&&work.hits[index]?'lab-found':''}}" data-i="{{index}}" data-op="{{panel?'spot':'sample'}}" wx:for="{{row}}" wx:key="index">
+                    <image class="lab-icon" mode="aspectFit" src="{{item.src}}"></image>
+                </view>
+            </view>
+        </block>
+        <view bindtouchcancel="workCancel" bindtouchend="workEnd" bindtouchstart="workStart" catchtouchmove="workMove" class="draw-board" wx:elif="{{kind==='stroke'}}">
+            <view class="lab-point {{index<work.earned?'lab-traced':''}} {{index===work.earned?'lab-next':''}} {{index===0?'lab-origin':''}}" style="left:{{item.x}}%;top:{{item.y}}%" wx:for="{{work.points}}" wx:key="index"></view>
+            <view class="lab-flag" style="left:{{work.points[63].x}}%;top:{{work.points[63].y}}%">⚑</view>
+        </view>
+        <view class="lab-note" wx:if="{{kind==='stroke'}}">松手后可以从亮点接着画</view>
+        <view class="lab-floating" style="left:{{dragging.x}}px;top:{{dragging.y}}px" wx:if="{{dragging}}">
+            <template is="lab-art" data="{{tile:dragging.tile}}"></template>
+        </view>
+    </view>
+</template>
+<template name="lab-blank">
+    <view bindtap="workTap" class="lab-blank {{work.active===i?'lab-focus':''}} {{work.values[i]!==''?'lab-ok':''}}" data-i="{{i}}" data-op="field" role="button">{{work.values[i]===''?'?':work.values[i]}}</view>
+</template>
+<template name="lab-art">
+    <view class="lab-shape {{tile.shape}}" style="background:{{tile.color}}" wx:if="{{tile.shape}}"></view>
+    <image class="lab-crop" mode="scaleToFill" src="{{tile.src}}" style="width:{{tile.w}}%;height:{{tile.h}}%;top:{{tile.top}}%;left:{{tile.left}}%;" wx:elif="{{tile.w}}"></image>
+    <image class="lab-icon" mode="aspectFit" src="{{tile.src}}" wx:elif="{{tile.src}}"></image>
+    <text wx:else>{{tile.label}}</text>
+</template>

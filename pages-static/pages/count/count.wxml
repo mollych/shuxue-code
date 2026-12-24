@@ -1,0 +1,45 @@
+<view class="count-game">
+    <view class="hero">
+        <view class="hero-copy">
+            <text class="eyebrow">数数有几个</text>
+            <text class="title">{{questionText}}</text>
+            <text class="subtitle">用下方数字键输入总数。</text>
+        </view>
+        <view class="hero-actions">
+            <button class="share-button share-button--top" openType="share">分享</button>
+            <view class="answer-card answer-card--{{feedbackTone}}">
+                <text class="answer-label">答案</text>
+                <text class="answer-value">{{answer||'?'}}</text>
+            </view>
+        </view>
+    </view>
+    <view class="game-board">
+        <view class="stage stage--{{feedbackTone}}">
+            <view class="stage-glow"></view>
+            <view class="animal-grid" style="--board-side:{{activeLevel.columns}};">
+                <view class="animal-cell" style="grid-row:{{item.row}};grid-column:{{item.column}};" wx:if="{{item.visible}}" wx:for="{{items}}" wx:key="id">
+                    <image class="animal" mode="aspectFit" src="{{item.src}}" style="animation-delay:{{item.delay}};"></image>
+                </view>
+            </view>
+        </view>
+        <view class="control-panel">
+            <view class="level-tabs">
+                <view bindtap="tabSelect" class="level-tab {{index==activeLevelIndex?'level-tab--active':''}}" data-id="{{index}}" wx:for="{{levels}}" wx:key="index">{{item.label}}</view>
+            </view>
+            <view class="number-pad number-pad--twelve">
+                <view bindtap="getClickNum" class="number-key" data-num="{{item}}" wx:for="{{digitKeys}}" wx:key="*this">
+                    <text>{{item}}</text>
+                </view>
+                <view bindtap="getClickNum" class="number-key number-key--ghost" data-num="clear">
+                    <text>清除</text>
+                </view>
+                <view bindtap="getClickNum" class="number-key number-key--zero" data-num="0">
+                    <text>0</text>
+                </view>
+                <view bindtap="confirmAnswer" class="number-key number-key--confirm">
+                    <text>确定</text>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>

@@ -1,0 +1,13 @@
+<view class="tabletInput">
+    <view bindtap="chlickNum" class="tabletKey text-lai" data-num="1" hoverClass="hovers" hoverStayTime="100">1</view>
+    <view bindtap="chlickNum" class="tabletKey text-lai" data-num="2" hoverClass="hovers" hoverStayTime="100">2</view>
+    <view bindtap="chlickNum" class="tabletKey text-lai" data-num="3" hoverClass="hovers" hoverStayTime="100">3</view>
+    <view bindtap="chlickNum" class="tabletKey text-lai" data-num="4" hoverClass="hovers" hoverStayTime="100">4</view>
+    <view bindtap="chlickNum" class="tabletKey text-lai" data-num="5" hoverClass="hovers" hoverStayTime="100">5</view>
+    <view bindtap="chlickNum" class="tabletKey text-lai" data-num="6" hoverClass="hovers" hoverStayTime="100">6</view>
+    <view bindtap="chlickNum" class="tabletKey text-lai" data-num="7" hoverClass="hovers" hoverStayTime="100">7</view>
+    <view bindtap="chlickNum" class="tabletKey text-lai" data-num="8" hoverClass="hovers" hoverStayTime="100">8</view>
+    <view bindtap="chlickNum" class="tabletKey text-lai" data-num="9" hoverClass="hovers" hoverStayTime="100">9</view>
+    <view bindtap="chlickNum" class="tabletKey text-lai" data-num="0" hoverClass="hovers" hoverStayTime="100">0</view>
+    <view bindtap="chlickNum" class="tabletKey text-lai clearbotton" data-num="11" hoverClass="hovers" hoverStayTime="100">清空</view>
+</view>

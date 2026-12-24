@@ -1,0 +1,17 @@
+/* package-game/shuerte/record.wxss */
+.page{background:linear-gradient(180deg,#69b86b,#f3faf3 40%,#f7fbff);min-height:100vh;padding:10px}
+.header{-webkit-align-items:center;align-items:center;color:#fff;display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;margin-bottom:7px}
+.title{font-size:19px;font-weight:700}
+.clear-btn{background:hsla(0,0%,100%,.2);border-radius:6px;color:#fff;font-size:12px;height:30px;line-height:30px;padding:0 12px}
+.card{background:#fff;border-radius:8px;margin-bottom:6px;padding:9px}
+.line{color:#607d8b;font-size:13px;line-height:1.7}
+.line wx-text{color:#3f5f6a}
+.empty{color:#fff;font-size:14px;margin-top:60px;text-align:center}
+@media (min-width:768px) and (min-height:500px){.page{box-sizing:border-box;margin:0 auto;max-width:960px;padding:28px}
+.header{margin-bottom:20px}
+.title{font-size:28px}
+.clear-btn{font-size:17px;height:48px;line-height:48px;padding:0 24px}
+.card{border-radius:18px;margin-bottom:16px;padding:20px}
+.line{font-size:18px}
+.empty{font-size:20px}
+}

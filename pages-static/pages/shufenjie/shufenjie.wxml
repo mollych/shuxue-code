@@ -1,0 +1,69 @@
+<view class="arithmetic-game">
+    <view class="hero">
+        <view class="hero-copy">
+            <text class="eyebrow">{{eyebrow}}</text>
+            <text class="title">{{title}}</text>
+            <text class="subtitle">{{subtitle}}</text>
+        </view>
+        <view class="hero-actions">
+            <button class="share-button share-button--top" openType="share">分享</button>
+            <view class="answer-card answer-card--{{feedbackTone}}">
+                <text class="answer-label">答案</text>
+                <text class="answer-value">{{answer||'?'}}</text>
+            </view>
+        </view>
+    </view>
+    <view class="game-board">
+        <view class="stage stage--{{feedbackTone}}">
+            <view class="stage-glow"></view>
+            <view class="bond-hint-toggle">
+                <text>提示</text>
+                <switch bindchange="toggleHints" checked="{{showHints}}" color="#69B86B"></switch>
+            </view>
+            <view class="bond-hints bond-hints--split" wx:if="{{showHints}}">
+                <view class="bond-animal-group bond-animal-group--left">
+                    <image class="bond-animal bond-animal--left" mode="aspectFit" src="{{item.src}}" style="animation-delay:{{item.delay}};" wx:for="{{leftAnimals}}" wx:key="id"></image>
+                </view>
+                <view class="bond-animal-group bond-animal-group--right">
+                    <image class="bond-animal bond-animal--right" mode="aspectFit" src="{{item.src}}" style="animation-delay:{{item.delay}};" wx:for="{{rightAnimals}}" wx:key="id"></image>
+                </view>
+            </view>
+            <view class="bond-board">
+                <view class="bond-node bond-node--whole">
+                    <text>{{currentTopic.whole}}</text>
+                </view>
+                <view class="bond-lines">
+                    <view></view>
+                    <view></view>
+                </view>
+                <view class="bond-parts">
+                    <view class="bond-node {{currentTopic.missing=='left'?'bond-node--active':''}}">
+                        <text>{{currentTopic.missing=='left'?answer||'?':currentTopic.left}}</text>
+                    </view>
+                    <view class="bond-node {{currentTopic.missing=='right'?'bond-node--active':''}}">
+                        <text>{{currentTopic.missing=='right'?answer||'?':currentTopic.right}}</text>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="control-panel">
+            <view class="range-tabs">
+                <view bindtap="tabSelect" class="range-tab {{index==activeRangeIndex?'range-tab--active':''}}" data-id="{{index}}" wx:for="{{ranges}}" wx:key="value">{{item.label}}</view>
+            </view>
+            <view class="number-pad number-pad--twelve">
+                <view bindtap="getClickNum" class="number-key" data-num="{{item}}" wx:for="{{digitKeys}}" wx:key="*this">
+                    <text>{{item}}</text>
+                </view>
+                <view bindtap="getClickNum" class="number-key number-key--ghost" data-num="clear">
+                    <text>清除</text>
+                </view>
+                <view bindtap="getClickNum" class="number-key number-key--zero" data-num="0">
+                    <text>0</text>
+                </view>
+                <view bindtap="confirmAnswer" class="number-key number-key--confirm">
+                    <text>确定</text>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>

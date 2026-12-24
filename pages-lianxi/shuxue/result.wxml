@@ -1,0 +1,137 @@
+<view class="result-container">
+    <view wx:if="{{resultError}}">{{resultError}}</view>
+    <view class="stat-card">
+        <view class="card-title">{{headerTitle}} 成绩单</view>
+        <view class="score-section">
+            <view class="avatar-container">
+                <preset-avatar class="user-avatar" preset="{{isFromShare&&sharedUserInfo?sharedUserInfo.avatarPreset:localUserInfo.avatarPreset}}"></preset-avatar>
+            </view>
+            <view class="main-score">
+                <view class="name-container">
+                    <text class="score-label">姓名：</text>
+                    <text class="user-name" wx:if="{{isFromShare&&sharedUserInfo&&sharedUserInfo.nickName}}">{{sharedUserInfo.nickName}}</text>
+                    <text bindtap="updateNickname" class="user-name" wx:elif="{{localUserInfo&&localUserInfo.nickName}}">{{localUserInfo.nickName}}</text>
+                    <view bindtap="updateNickname" class="get-user-info-btn" wx:else>
+                        <text wx:if="{{userInfoStatus==='none'}}">点击设置昵称</text>
+                        <text wx:elif="{{userInfoStatus==='loading'}}">获取中...</text>
+                        <text wx:elif="{{userInfoStatus==='fail'}}">获取失败，点击重试</text>
+                    </view>
+                    <view class="edit-name-icon" wx:if="{{!isFromShare&&localUserInfo&&localUserInfo.nickName}}">
+                        <image bindtap="updateNickname" mode="aspectFit" src="/pages-lianxi/assets/icons/edit.png"></image>
+                    </view>
+                </view>
+                <view class="score-container">
+                    <text class="score-label">得分：</text>
+                    <text class="score-number">{{calculatedScore}}</text>
+                </view>
+            </view>
+        </view>
+        <view class="card-content">
+            <view class="stat-row">
+                <view class="stat-item half-width">
+                    <view class="stat-icon">
+                        <image mode="aspectFit" src="/pages-lianxi/assets/icons/gou.png"></image>
+                    </view>
+                    <view class="stat-text correct">正确: {{rightNum}}题</view>
+                </view>
+                <view class="stat-item half-width">
+                    <view class="stat-icon">
+                        <image mode="aspectFit" src="/pages-lianxi/assets/icons/cha.png"></image>
+                    </view>
+                    <view class="stat-text wrong">错误: {{num-rightNum}}题</view>
+                </view>
+            </view>
+            <view class="stat-row">
+                <view class="stat-item half-width">
+                    <view class="stat-icon">
+                        <image mode="aspectFit" src="/pages-lianxi/assets/icons/time.png"></image>
+                    </view>
+                    <view class="stat-text">用时: {{time}}</view>
+                </view>
+                <view class="stat-item half-width">
+                    <view class="stat-icon">
+                        <image mode="aspectFit" src="/pages-lianxi/assets/icons/total.png"></image>
+                    </view>
+                    <view class="stat-text">总题数: {{num}}题</view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <navigator class="share-card" url="/package-jz/jz/jz?title={{headerTitle}}" wx:if="{{!isFromShare&&calculatedScore>=100}}">
+        <view class="share-icon">🏆</view>
+        <view class="share-text">满分通关，点击查看奖状，分享到朋友圈！</view>
+    </navigator>
+    <view class="action-bar">
+        <button bindtap="again" class="again-btn">
+            <text wx:if="{{isFromShare}}">我也试试</text>
+            <text wx:else>再练一次</text>
+        </button>
+        <button bindtap="redoSame" class="again-btn">重做本套</button>
+        <button class="again-btn share-btn" openType="share">分享同题</button>
+    </view>
+    <view class="share-info" wx:if="{{isFromShare}}">
+        <view class="friend-message">👆 这是{{sharedUserInfo.nickName}}的成绩单，挑战一下吧</view>
+    </view>
+    <view class="question-list-title">做题详情 ({{num}}题)</view>
+    <view class="shushi-tip" wx:if="{{!unifiedResult&&!isFromShare&&pageType!=='kousuan2'}}">
+        <view class="tip-icon">💡</view>
+        <text class="tip-text">点击答案内容可以查看竖式</text>
+    </view>
+    <view class="question-list">
+        <view class="question-item {{question.myresult=='1'?'correct-item':'wrong-item'}}" wx:for="{{questionList}}" wx:for-item="question" wx:key="index">
+            <view class="question-number">{{index+1}}</view>
+            <view class="question-content">
+                <block wx:if="{{unifiedResult}}">
+                    <text class="question-text">{{question.reviewMine}}</text>
+                    <view class="question-result">
+                        <image class="result-icon" mode="aspectFit" src="/pages-lianxi/assets/icons/{{question.myresult==1?'gou':'cha'}}.png"></image>
+                        <text class="answer-text" wx:if="{{question.myresult==0}}">答案：{{question.reviewRight}}</text>
+                    </view>
+                    <view bindtap="showReviewFace" class="review-face-link" data-index="{{index}}" wx:if="{{question.face}}">查看题目图形</view>
+                </block>
+                <block wx:else>
+                    <block wx:for="{{question.items}}" wx:for-index="index1" wx:key="index1">
+                        <text class="question-text" wx:if="{{item!=''}}">{{item}}</text>
+                        <view class="answer-box {{question.myresult=='0'?'wrong':'correct'}}" wx:else>
+                            <text wx:if="{{question.myresult=='1'}}">{{question.myanswer}}</text>
+                            <text wx:else>{{question.myanswer}}</text>
+                        </view>
+                    </block>
+                    <view bindtap="{{pageType!=='kousuan2'?'showShushiModal':''}}" class="question-result" data-index="{{index}}" data-question="{{question}}">
+                        <image class="result-icon" mode="aspectFit" src="/pages-lianxi/assets/icons/{{question.myresult==1?'gou':'cha'}}.png"></image>
+                        <text class="answer-text" wx:if="{{question.myresult=='0'}}">答案: {{question.answer}}</text>
+                    </view>
+                </block>
+            </view>
+        </view>
+        <view class="no-data-tip" wx:if="{{!questionList||questionList.length===0}}">
+            <text>加载题目详情中...</text>
+        </view>
+    </view>
+    <view bindtap="hideReviewFace" class="shushi-modal-mask" wx:if="{{reviewFaceVisible}}">
+        <view catchtap="stopPropagation" class="shushi-modal">
+            <view class="modal-header">
+                <text>题目回看</text>
+                <text bindtap="hideReviewFace">关闭</text>
+            </view>
+            <canvas id="review-face" style="width:100%;height:300px" type="2d"></canvas>
+        </view>
+    </view>
+    <view bindtap="hideShushiModal" class="shushi-modal-mask" wx:if="{{showShushiModal}}">
+        <view bindtap="stopPropagation" class="shushi-modal">
+            <view class="modal-header">
+                <text class="modal-title">竖式计算过程</text>
+                <text bindtap="hideShushiModal" class="close-btn">×</text>
+            </view>
+            <view class="modal-content">
+                <image class="shushi-image" mode="aspectFit" showMenuByLongpress="{{true}}" src="{{shushiImagePath}}" wx:if="{{shushiImagePath}}"></image>
+                <view class="loading-container" wx:else>
+                    <text class="loading-text">生成竖式中...</text>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="hidden-canvas">
+        <shushi-canvas bind:shushiError="onShushiError" bind:shushiGenerated="onShushiGenerated" expression="{{currentExpression}}" fontSize="32" gapSize="25" height="600" id="shushiCanvas" width="600"></shushi-canvas>
+    </view>
+</view>

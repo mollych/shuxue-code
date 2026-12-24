@@ -1,0 +1,156 @@
+<import src="../practice/ui/frame.wxml"></import>
+<view class="page responsive-page practice-page practice-sample standard-pad input-{{keyboard}} {{finish==1?'practice-complete':''}}">
+    <template is="practice-header" data="{{currentNum:currentNum,totalNum:totalNum,time:time,faSheng:faSheng}}"></template>
+    <view class="loading" wx:if="{{loading}}">出题中…</view>
+    <view wx:elif="{{status==='error'}}">{{errorText}}<button bindtap="loadQuestions">重试</button>
+    </view>
+    <view class="q-card" wx:if="{{!loading&&status!=='error'&&finish!=1&&questionList.length}}">
+        <view class="q-title">{{questionList[currentNum].title}}</view>
+        <view class="face-wrap face-{{questionList[currentNum].face.kind}}" wx:if="{{questionList[currentNum].face}}">
+            <canvas class="face-canvas" id="face-canvas" type="2d"></canvas>
+        </view>
+        <view class="v-box" wx:if="{{questionList[currentNum].v}}">
+            <block wx:if="{{questionList[currentNum].v.steps}}">
+                <view class="v-text" wx:if="{{questionList[currentNum].v.showText}}">{{questionList[currentNum].v.text}} =</view>
+                <view class="v-segs {{questionList[currentNum].v.twoCol?'twocol':''}}">
+                    <view class="v-step" wx:for="{{questionList[currentNum].v.steps}}" wx:for-item="st" wx:key="index">
+                        <view class="v-row" wx:for="{{st.rows}}" wx:for-item="row" wx:key="index">
+                            <view class="v-op">{{row.op}}</view>
+                            <block wx:if="{{row.e}}">
+                                <view class="v-cell v-echo" wx:for="{{row.cells}}" wx:for-item="ec" wx:key="index">{{ec.t==='b'?questionList[currentNum].inputs[ec.bi]:ec.ch}}</view>
+                            </block>
+                            <block wx:elif="{{row.b}}">
+                                <block wx:for="{{row.cells}}" wx:for-item="bc" wx:key="index">
+                                    <view bindtap="focusBlank" class="v-cell v-blank {{blankIdx===bc.bi?'active':''}}" data-b="{{bc.bi}}" wx:if="{{bc.t==='b'}}">{{questionList[currentNum].inputs[bc.bi]}}</view>
+                                    <view class="v-cell" wx:else>{{bc.ch}}</view>
+                                </block>
+                            </block>
+                            <block wx:else>
+                                <view class="v-cell" wx:for="{{row.chars}}" wx:for-item="ch" wx:key="index">{{ch}}</view>
+                            </block>
+                        </view>
+                        <view class="v-hr"></view>
+                        <view class="v-row">
+                            <view class="v-op"></view>
+                            <block wx:for="{{st.cells}}" wx:for-item="c" wx:key="index">
+                                <view bindtap="focusBlank" class="v-cell v-blank {{blankIdx===c.bi?'active':''}}" data-b="{{c.bi}}" wx:if="{{c.t==='b'}}">{{questionList[currentNum].inputs[c.bi]}}</view>
+                                <view class="v-cell" wx:else>{{c.ch}}</view>
+                            </block>
+                        </view>
+                    </view>
+                </view>
+            </block>
+            <block wx:else>
+                <view class="v-row" wx:for="{{questionList[currentNum].v.rows}}" wx:for-item="row" wx:key="index">
+                    <view class="v-op">{{row.op}}</view>
+                    <view class="v-cell" wx:for="{{row.chars}}" wx:for-item="ch" wx:key="index">{{ch}}</view>
+                </view>
+                <view class="v-hr"></view>
+                <view class="v-row">
+                    <view class="v-op"></view>
+                    <block wx:for="{{questionList[currentNum].v.cells}}" wx:for-item="c" wx:key="index">
+                        <view bindtap="focusBlank" class="v-cell v-blank {{blankIdx===c.bi?'active':''}}" data-b="{{c.bi}}" wx:if="{{c.t==='b'}}">{{questionList[currentNum].inputs[c.bi]}}</view>
+                        <view class="v-cell" wx:else>{{c.ch}}</view>
+                    </block>
+                </view>
+            </block>
+        </view>
+        <view class="q-line {{questionList[currentNum].face?'compact':''}} {{questionList[currentNum].form==='expr'?'lined':''}}" wx:elif="{{questionList[currentNum].tokens.length}}">
+            <block wx:for="{{questionList[currentNum].tokens}}" wx:for-item="tk" wx:key="index">
+                <text class="q-txt" wx:if="{{tk.t==='txt'}}">{{tk.s}}</text>
+                <text class="q-txt q-eqpad" wx:elif="{{tk.t==='eqpad'}}">= </text>
+                <view class="q-br" wx:elif="{{tk.t==='br'}}"></view>
+                <view class="q-frac" wx:elif="{{tk.t==='frac'}}">
+                    <text class="q-frac-n">{{tk.n}}</text>
+                    <text class="q-frac-d">{{tk.d}}</text>
+                </view>
+                <view bindtap="focusBlank" class="q-blank {{blankIdx===tk.bi?'active':''}}" data-b="{{tk.bi}}" wx:elif="{{tk.t==='blank'}}">{{questionList[currentNum].inputs[tk.bi]}}</view>
+                <view bindtap="focusBlank" class="q-circle {{blankIdx===tk.bi?'active':''}}" data-b="{{tk.bi}}" wx:elif="{{tk.t==='circle'}}">{{questionList[currentNum].inputs[tk.bi]}}</view>
+                <view class="q-fracgrp" wx:elif="{{tk.t==='fracblank'}}">
+                    <view bindtap="focusBlank" class="q-blank sm {{blankIdx===tk.wbi?'active':''}}" data-b="{{tk.wbi}}" wx:if="{{tk.hasW}}">
+                        <text wx:if="{{questionList[currentNum].inputs[tk.wbi]!==''}}">{{questionList[currentNum].inputs[tk.wbi]}}</text>
+                        <text class="q-blank-hint" wx:else>整数</text>
+                    </view>
+                    <view class="q-frac q-frac-answer">
+                        <view bindtap="focusBlank" class="q-blank sm {{blankIdx===tk.nbi?'active':''}}" data-b="{{tk.nbi}}">
+                            <text wx:if="{{questionList[currentNum].inputs[tk.nbi]!==''}}">{{questionList[currentNum].inputs[tk.nbi]}}</text>
+                            <text class="q-blank-hint" wx:else>分子</text>
+                        </view>
+                        <view class="q-frac-bar"></view>
+                        <view bindtap="focusBlank" class="q-blank sm {{blankIdx===tk.dbi?'active':''}}" data-b="{{tk.dbi}}">
+                            <text wx:if="{{questionList[currentNum].inputs[tk.dbi]!==''}}">{{questionList[currentNum].inputs[tk.dbi]}}</text>
+                            <text class="q-blank-hint" wx:else>分母</text>
+                        </view>
+                    </view>
+                </view>
+            </block>
+        </view>
+        <view class="practice-feedback">
+            <image class="bt-img" src="/pages-lianxi/assets/icons/{{rightAndWrong}}.png" wx:if="{{rightAndWrong!==''}}"></image>
+            <view class="fb-empty" wx:else></view>
+        </view>
+        <view class="q-nav">
+            <view bindtap="goPrevQuestion" class="q-nav-btn">上一题</view>
+            <view bindtap="goNextQuestion" class="q-nav-btn">下一题</view>
+        </view>
+    </view>
+    <template is="practice-finish" data="{{rightNum:rightNum,totalNum:totalNum,score:score}}" wx:if="{{finish==1}}"></template>
+    <view bindtap="hideAnswerCard" class="answer-card-mask" wx:if="{{answerCardVisible}}"></view>
+    <view class="answer-card" wx:if="{{answerCardVisible}}">
+        <view class="answer-card-title">答题卡</view>
+        <view class="answer-card-content">
+            <view bindtap="jumpToQuestion" class="answer-card-item {{currentNum==index?'current':''}} {{item.myresult=='gou'?'correct':item.myresult=='cha'?'wrong':''}}" data-index="{{index}}" wx:for="{{questionList}}" wx:key="index">{{index+1}}</view>
+        </view>
+        <view class="answer-card-buttons">
+            <view bindtap="hideAnswerCard" class="answer-card-close">关闭</view>
+            <view bindtap="submitAllQuestions" class="answer-card-submit">提交全部</view>
+        </view>
+    </view>
+    <view class="keyboard-container" wx:if="{{finish!=1&&!loading&&questionList.length}}">
+        <view class="tip-bar">
+            <view class="tip-text">{{keyboard==='choice'?'点击选项作答，删除可重选':'点击空格可切换作答位置'}}</view>
+            <view class="tip-buttons">
+                <view bindtap="canvasswitch" class="tip-btn">草稿纸</view>
+                <view bindtap="onKeyDel" class="tip-btn tip-btn-close">删 除</view>
+            </view>
+        </view>
+        <view class="keyboard-new" wx:if="{{keyboard==='num'}}">
+            <view class="key-row">
+                <view bindtap="onKey" class="key-item" data-key="1">1</view>
+                <view bindtap="onKey" class="key-item" data-key="2">2</view>
+                <view bindtap="onKey" class="key-item" data-key="3">3</view>
+            </view>
+            <view class="key-row">
+                <view bindtap="onKey" class="key-item" data-key="4">4</view>
+                <view bindtap="onKey" class="key-item" data-key="5">5</view>
+                <view bindtap="onKey" class="key-item" data-key="6">6</view>
+            </view>
+            <view class="key-row">
+                <view bindtap="onKey" class="key-item" data-key="7">7</view>
+                <view bindtap="onKey" class="key-item" data-key="8">8</view>
+                <view bindtap="onKey" class="key-item" data-key="9">9</view>
+            </view>
+            <view class="key-row">
+                <view bindtap="onKey" class="key-item" data-key=".">.</view>
+                <view bindtap="onKey" class="key-item" data-key="0">0</view>
+                <view bindtap="onKey" class="key-item" data-key="%">%</view>
+                <view bindtap="onConfirm" class="key-item key-confirm">确认</view>
+            </view>
+        </view>
+        <view class="keyboard-sym" wx:elif="{{keyboard==='sign'}}">
+            <view bindtap="onSymbol" class="sym-key" data-key=">">＞</view>
+            <view bindtap="onSymbol" class="sym-key" data-key="<">＜</view>
+            <view bindtap="onSymbol" class="sym-key" data-key="=">=</view>
+        </view>
+        <view class="keyboard-sym" wx:elif="{{keyboard==='op'}}">
+            <view bindtap="onSymbol" class="sym-key" data-key="+">+</view>
+            <view bindtap="onSymbol" class="sym-key" data-key="-">−</view>
+            <view bindtap="onSymbol" class="sym-key" data-key="×">×</view>
+            <view bindtap="onSymbol" class="sym-key" data-key="÷">÷</view>
+        </view>
+        <view class="choice-panel" wx:elif="{{keyboard==='choice'}}">
+            <view bindtap="onChoice" class="choice-key {{questionList[currentNum].inputs[blankIdx]===item?'picked':''}}" data-key="{{item}}" wx:for="{{questionList[currentNum].choices[blankIdx]}}" wx:key="index">{{item}}</view>
+        </view>
+    </view>
+    <caogao-canvas bind:close="delCanvas" isNightMode="{{false}}" show="{{canvasshow==1}}"></caogao-canvas>
+</view>

@@ -1,0 +1,213 @@
+<view class="clock-game">
+    <view class="hero">
+        <view class="hero-copy">
+            <text class="eyebrow">时间练习</text>
+            <text class="title">看钟面，读时间</text>
+            <text class="subtitle">观察时针和分针，输入钟面上的时间。</text>
+        </view>
+        <view class="answer-card answer-card--{{feedbackTone}}">
+            <text class="answer-label">你的答案</text>
+            <view class="answer-time">
+                <text>{{answerH||'?'}}</text>
+                <text class="answer-colon">:</text>
+                <text>{{answerM||'??'}}</text>
+            </view>
+        </view>
+    </view>
+    <view class="game-board">
+        <view class="stage stage--{{feedbackTone}}">
+            <view class="stage-glow"></view>
+            <view class="clock-tools">
+                <view class="hint-toggle">
+                    <text>时</text>
+                    <switch bindchange="switchChangeH" checked="{{showShi}}" class="clock-switch"></switch>
+                </view>
+                <view class="hint-toggle">
+                    <text>分</text>
+                    <switch bindchange="switchChangeM" checked="{{showFen}}" class="clock-switch"></switch>
+                </view>
+            </view>
+            <view class="clock-shell">
+                <view class="clock text-lai">
+                    <view class="dotH dotH1">
+                        <view></view>
+                    </view>
+                    <view class="dotH dotH2">
+                        <view></view>
+                    </view>
+                    <view class="dotH dotH3">
+                        <view></view>
+                    </view>
+                    <view class="dotH dotH4">
+                        <view></view>
+                    </view>
+                    <view class="dotH dotH5">
+                        <view></view>
+                    </view>
+                    <view class="dotH dotH6">
+                        <view></view>
+                    </view>
+                    <view class="dotM dotM1">
+                        <view></view>
+                    </view>
+                    <view class="dotM dotM2">
+                        <view></view>
+                    </view>
+                    <view class="dotM dotM3">
+                        <view></view>
+                    </view>
+                    <view class="dotM dotM4">
+                        <view></view>
+                    </view>
+                    <view class="dotM dotM5">
+                        <view></view>
+                    </view>
+                    <view class="dotM dotM6">
+                        <view></view>
+                    </view>
+                    <view class="dotM dotM7">
+                        <view></view>
+                    </view>
+                    <view class="dotM dotM8">
+                        <view></view>
+                    </view>
+                    <view class="dotM dotM9">
+                        <view></view>
+                    </view>
+                    <view class="dotM dotM10">
+                        <view></view>
+                    </view>
+                    <view class="dotM dotM11">
+                        <view></view>
+                    </view>
+                    <view class="dotM dotM12">
+                        <view></view>
+                    </view>
+                    <view class="dotM dotM13">
+                        <view></view>
+                    </view>
+                    <view class="dotM dotM14">
+                        <view></view>
+                    </view>
+                    <view class="dotM dotM15">
+                        <view></view>
+                    </view>
+                    <view class="dotM dotM16">
+                        <view></view>
+                    </view>
+                    <view class="dotM dotM17">
+                        <view></view>
+                    </view>
+                    <view class="dotM dotM18">
+                        <view></view>
+                    </view>
+                    <view class="dotM dotM19">
+                        <view></view>
+                    </view>
+                    <view class="dotM dotM20">
+                        <view></view>
+                    </view>
+                    <view class="dotM dotM21">
+                        <view></view>
+                    </view>
+                    <view class="dotM dotM22">
+                        <view></view>
+                    </view>
+                    <view class="dotM dotM23">
+                        <view></view>
+                    </view>
+                    <view class="dotM dotM24">
+                        <view></view>
+                    </view>
+                    <view class="num num3_9">
+                        <view>3</view>
+                        <view>9</view>
+                    </view>
+                    <view class="num num6_12">
+                        <view>6</view>
+                        <view>12</view>
+                    </view>
+                    <block wx:if="{{showShi}}">
+                        <view class="num num1_7">
+                            <view>1</view>
+                            <view>7</view>
+                        </view>
+                        <view class="num num2_8">
+                            <view>2</view>
+                            <view>8</view>
+                        </view>
+                        <view class="num num4_10">
+                            <view>4</view>
+                            <view>10</view>
+                        </view>
+                        <view class="num num5_11">
+                            <view>5</view>
+                            <view>11</view>
+                        </view>
+                    </block>
+                    <block wx:if="{{showFen}}">
+                        <view class="numf numf1_7">
+                            <view>5</view>
+                            <view>35</view>
+                        </view>
+                        <view class="numf numf2_8">
+                            <view>10</view>
+                            <view>40</view>
+                        </view>
+                        <view class="numf numf3_9">
+                            <view>15</view>
+                            <view>45</view>
+                        </view>
+                        <view class="numf numf4_10">
+                            <view>20</view>
+                            <view>50</view>
+                        </view>
+                        <view class="numf numf5_11">
+                            <view>25</view>
+                            <view>55</view>
+                        </view>
+                        <view class="numf numf6_12">
+                            <view>30</view>
+                            <view>60</view>
+                        </view>
+                    </block>
+                    <view class="circle">
+                        <view></view>
+                    </view>
+                    <view class="line line-h" id="lineH" style="transform:rotate({{rotateH}}deg)">
+                        <view></view>
+                    </view>
+                    <view class="line line-m" id="lineM" style="transform:rotate({{rotateM}}deg)">
+                        <view></view>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="control-panel">
+            <view class="time-answer">
+                <view class="time-slot {{answerIdx==1?'time-slot--active':''}}">
+                    <text>{{answerH||'?'}}</text>
+                </view>
+                <text class="time-unit">时</text>
+                <view class="time-slot {{answerIdx==2?'time-slot--active':''}}">
+                    <text>{{answerM||'?'}}</text>
+                </view>
+                <text class="time-unit">分</text>
+            </view>
+            <view class="number-pad">
+                <view bindtap="getClickNum" class="number-key" data-num="{{item}}" wx:for="{{digitKeys}}" wx:key="*this">
+                    <text>{{item}}</text>
+                </view>
+                <view bindtap="getClickNum" class="number-key number-key--ghost" data-num="clear">
+                    <text>清除</text>
+                </view>
+                <view bindtap="getClickNum" class="number-key number-key--zero" data-num="0">
+                    <text>0</text>
+                </view>
+                <button class="number-key number-key--share" openType="share">
+                    <text>分享</text>
+                </button>
+            </view>
+        </view>
+    </view>
+</view>

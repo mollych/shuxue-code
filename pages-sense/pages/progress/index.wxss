@@ -1,0 +1,21 @@
+/* pages-sense/pages/progress/index.wxss */
+body{background:#f7f8f0;color:#546c57;font-family:-apple-system,PingFang SC,Microsoft YaHei,sans-serif}
+.ns-record{margin:0 auto;max-width:860px;padding:24px 20px 45px}
+.ns-record-title{display:block;font-size:27px;font-weight:600}
+.ns-record-intro{color:#9ca28e;display:block;font-size:12px;line-height:1.9;margin-top:12px}
+.ns-stats{background:#ebf0df;border-radius:22px;-webkit-justify-content:space-between;justify-content:space-between;margin:25px 0;padding:22px 12px}
+.ns-stats,.ns-stats wx-view{display:-webkit-flex;display:flex}
+.ns-stats wx-view{color:#8fa085;-webkit-flex:1;flex:1;-webkit-flex-direction:column;flex-direction:column;font-size:10px;gap:9px;text-align:center}
+.ns-stat-number{color:#648366;font-size:27px;font-weight:600}
+.ns-setting{-webkit-align-items:center;align-items:center;border-bottom:1px solid #e5e9db;display:-webkit-flex;display:flex;font-size:15px;-webkit-justify-content:space-between;justify-content:space-between;padding:19px 2px}
+.ns-caption{color:#a1aa94;display:block;font-size:11px;line-height:1.7;margin-top:6px}
+.ns-record-heading{display:block;font-size:20px;font-weight:600;margin:30px 0 15px}
+.ns-record-row{-webkit-align-items:center;align-items:center;background:#fffff7;border:1px solid #e2e8d8;border-radius:16px;display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;margin:10px 0;padding:18px}
+.ns-record-game{font-size:15px;font-weight:600}
+.ns-record-replay{color:#8f9e83;font-size:11px}
+.ns-record-actions{display:-webkit-flex;display:flex;gap:10px;margin:28px 0 15px}
+.ns-record .ns-record-actions wx-button{background:#ebeede;border:0;border-radius:13px;color:#859478;-webkit-flex:1;flex:1;font-size:11px;line-height:1.4;margin:0;padding:13px 6px}
+.ns-record-actions wx-button::after{border:0}
+.ns-privacy-note{color:#a5ac99;font-size:11px;line-height:1.9}
+.ns-empty-record{background:#f0f3e5;border-radius:18px;color:#a3ad96;font-size:13px;line-height:1.8;padding:24px}
+

@@ -1,0 +1,9 @@
+/* pages-lianxi/practice/ui/frame.wxss */
+.unified-header{-webkit-align-items:center;align-items:center;display:-webkit-flex;display:flex;gap:5px;-webkit-justify-content:space-between;justify-content:space-between;padding:10px 12px}
+.unified-header .hd-chip{background:#fff;border-radius:16px;box-shadow:0 1px 4px rgba(0,0,0,.05);color:#4a5545;-webkit-flex:0 0 auto;flex:0 0 auto;font-size:12px;padding:5px 9px;white-space:nowrap}
+.finish-summary{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;gap:8px;-webkit-justify-content:center;justify-content:center;margin:16px 12px}
+.finish-summary .stat-chip{-webkit-align-items:center;align-items:center;background:#fff;border-radius:12px;display:-webkit-flex;display:flex;font-size:14px;padding:7px 10px}
+.finish-summary wx-image{height:18px;margin-right:4px;width:18px}
+.finish-actions{display:-webkit-flex;display:flex;-webkit-justify-content:center;justify-content:center;margin:12px}
+.finish-actions .btn{background:#69b86b;border-radius:20px;color:#fff;padding:10px 30px;text-align:center}
+

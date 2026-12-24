@@ -1,0 +1,71 @@
+<view class="zj-page">
+    <lianxi-modules></lianxi-modules>
+    <scroll-view class="cat-bar" enhanced="{{true}}" scrollX="{{true}}" showScrollbar="{{false}}">
+        <view bindtap="onCategory" class="cat-item {{curCatKey===item.key?'on':''}}" data-key="{{item.key}}" wx:for="{{categories}}" wx:key="key">{{item.name}}</view>
+    </scroll-view>
+    <view class="zj-body">
+        <scroll-view class="grade-nav" scrollY="{{true}}">
+            <view bindtap="onGrade" class="grade-item {{curGradeIndex===index?'on':''}}" data-index="{{index}}" wx:for="{{curGrades}}" wx:key="key">{{item.name}}</view>
+            <view style="height:40rpx;"></view>
+        </scroll-view>
+        <scroll-view class="exam-list" scrollY="{{true}}">
+            <view bindtap="onExam" class="exam-card {{item.gen?'':'off'}} {{item.pickedCount?'sel':''}}" data-id="{{item.id}}" wx:for="{{curExams}}" wx:key="id">
+                <view class="exam-main">
+                    <view class="exam-name">{{item.name}}</view>
+                    <view class="exam-eg" wx:if="{{item.desc}}">{{item.desc}}</view>
+                </view>
+                <view class="exam-pick na" wx:if="{{!item.gen}}">暂不支持</view>
+                <view class="exam-pick {{item.pickedCount?'on':''}}" wx:else>{{item.pickedCount?'✓ '+item.pickedLabel:'选择'}}</view>
+            </view>
+            <view class="empty-tip" wx:if="{{curExams.length===0}}">{{curGradeTip}}</view>
+            <view style="height:180rpx;"></view>
+        </scroll-view>
+    </view>
+    <view bindtap="closePopup" class="mask" wx:if="{{showFormPopup}}">
+        <view catchtap="noop" class="sheet">
+            <view class="sheet-head">
+                <text class="sheet-title">{{popupExamName}}</text>
+                <text class="sheet-sub">选择出题形式 · 可多选</text>
+            </view>
+            <scroll-view class="sheet-body" scrollY="{{true}}">
+                <view class="mode-wrap">
+                    <block wx:for="{{popupModes}}" wx:key="k">
+                        <view class="mode-grp" wx:if="{{item.isHeader}}">{{item.group}}</view>
+                        <view class="mode-break" wx:elif="{{item.isBreak}}"></view>
+                        <view bindtap="onPickMode" class="mode-chip {{item.picked?'on':''}}" data-i="{{index}}" wx:else>
+                            <text class="mode-name">{{item.name}}</text>
+                            <text wx:if="{{item.disabled}}">（不可用：{{item.reason}}）</text>
+                            <text class="mode-desc" wx:if="{{item.desc}}">{{item.desc}}</text>
+                        </view>
+                    </block>
+                </view>
+            </scroll-view>
+            <view bindtap="confirmMode" class="sheet-ok">加入已选</view>
+        </view>
+    </view>
+    <view bindtap="toggleSelList" class="sel-pop-mask" wx:if="{{showSelList}}">
+        <view catchtap="noop" class="sel-pop">
+            <view class="sel-pop-title">
+                <text>已选 {{checkList.length}} 种题型</text>
+                <text catchtap="clearAll" class="sel-clear">清空</text>
+            </view>
+            <scroll-view class="sel-pop-body" scrollY="{{true}}">
+                <view class="sel-row" wx:for="{{checkList}}" wx:key="key">
+                    <view class="sel-row-main">
+                        <text class="sel-row-name">{{item.name}}</text>
+                        <text class="sel-row-mode">{{item.modeName}}{{item.modeDesc?' · '+item.modeDesc:''}}</text>
+                    </view>
+                    <text catchtap="removeSel" class="sel-del" data-key="{{item.key}}">删除</text>
+                </view>
+            </scroll-view>
+        </view>
+    </view>
+    <view class="selbar">
+        <view bindtap="toggleSelList" class="selbar-left">
+            <text class="selbar-count">{{checkList.length}}/{{maxPick}}</text>
+            <text>已选题型</text>
+            <text class="selbar-arrow">{{showSelList?'▼':'▲'}}</text>
+        </view>
+        <view bindtap="confirm" class="selbar-ok {{checkList.length?'':'disabled'}}">下一步</view>
+    </view>
+</view>

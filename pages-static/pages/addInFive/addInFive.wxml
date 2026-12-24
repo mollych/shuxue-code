@@ -1,0 +1,50 @@
+<view class="arithmetic-game">
+    <view class="hero">
+        <view class="hero-copy">
+            <text class="eyebrow">{{eyebrow}}</text>
+            <text class="title">{{title}}</text>
+            <text class="subtitle">{{subtitle}}</text>
+        </view>
+        <view class="hero-actions">
+            <button class="share-button share-button--top" openType="share">分享</button>
+            <view class="answer-card answer-card--{{feedbackTone}}">
+                <text class="answer-label">答案</text>
+                <text class="answer-value">{{answer||'?'}}</text>
+            </view>
+        </view>
+    </view>
+    <view class="game-board">
+        <view class="stage stage--{{feedbackTone}}">
+            <view class="stage-glow"></view>
+            <view class="visual-grid visual-grid--{{maxTotal}}">
+                <view class="visual-slot visual-slot--{{item.state}}" wx:for="{{visualItems}}" wx:key="id">
+                    <image class="object object--{{item.state}}" mode="aspectFit" src="{{item.src}}" style="animation-delay:{{item.delay}};" wx:if="{{item.visible}}"></image>
+                    <image class="object object--removed-mark" mode="aspectFit" src="{{item.altSrc}}" wx:if="{{item.state=='removed'}}"></image>
+                </view>
+            </view>
+        </view>
+        <view class="formula-card">
+            <text class="formula-number formula-number--base">{{currentTopic.firstnum}}</text>
+            <text class="formula-symbol">{{currentTopic.symbol}}</text>
+            <text class="formula-number formula-number--added">{{currentTopic.secondnum}}</text>
+            <text class="formula-symbol">=</text>
+            <text class="formula-answer">{{answer||'?'}}</text>
+        </view>
+        <view class="control-panel control-panel--keypad-only">
+            <view class="number-pad number-pad--twelve">
+                <view bindtap="getClickNum" class="number-key" data-num="{{item}}" wx:for="{{digitKeys}}" wx:key="*this">
+                    <text>{{item}}</text>
+                </view>
+                <view bindtap="getClickNum" class="number-key number-key--ghost" data-num="clear">
+                    <text>清除</text>
+                </view>
+                <view bindtap="getClickNum" class="number-key number-key--zero" data-num="0">
+                    <text>0</text>
+                </view>
+                <view bindtap="confirmAnswer" class="number-key number-key--confirm">
+                    <text>确定</text>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>

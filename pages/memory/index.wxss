@@ -1,0 +1,15 @@
+/* pages/memory/index.wxss */
+.page{background:linear-gradient(180deg,#69b86b,#f3faf3 45%,#f8fbff);min-height:100vh;padding-bottom:15px}
+.banner{color:#fff;padding:18px 14px}
+.title{font-size:26px;font-weight:700}
+.sub-title{font-size:13px;line-height:1.7;margin-top:5px}
+.content{padding:0 10px 8px}
+.card{-webkit-align-items:center;align-items:center;background:#fff;border-radius:12px;box-shadow:0 6px 12px rgba(0,0,0,.08);display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;padding:11px}
+.card + .card{margin-top:8px}
+.left{width:68%}
+.card-title{color:#3f5f6a;font-size:22px;font-weight:700}
+.card-desc{color:#607d8b;font-size:13px;margin-top:5px}
+.card-tip{color:#69b86b;font-size:12px;margin-top:4px}
+.thumb{height:70px;width:70px}
+.notice{background:#f5faf6;border-radius:9px;color:#607d8b;font-size:13px;line-height:1.6;margin-top:12px;padding:11px}
+

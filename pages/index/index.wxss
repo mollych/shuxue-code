@@ -1,0 +1,51 @@
+/* pages/index/index.wxss */
+.subject-switcher{box-sizing:border-box;margin:0 auto;max-width:720px;padding:12px 20px 4px}
+.subject-track{gap:12px;margin:0 1%;padding:4px 0 6px}
+.subject-tab,.subject-track{-webkit-align-items:center;align-items:center;display:-webkit-flex;display:flex}
+.subject-tab{-webkit-animation:subject-float 3.6s ease-in-out infinite;animation:subject-float 3.6s ease-in-out infinite;border:2px solid transparent;border-radius:14px;box-sizing:border-box;color:#fff;-webkit-flex:1;flex:1;font-size:18px;font-weight:600;height:46px;-webkit-justify-content:center;justify-content:center;letter-spacing:2px;line-height:1.4;margin:0!important;min-width:0;padding:0;width:0!important}
+.subject-tab::after{border:0}
+.subject-chinese{background:#52aa60;box-shadow:0 4px 0 #378542,0 6px 10px #37854224}
+.subject-math{-webkit-animation-delay:.6s;animation-delay:.6s;background:#ee9a32;box-shadow:0 4px 0 #cb771b,0 6px 10px #cb771b24}
+.subject-english{-webkit-animation-delay:1.2s;animation-delay:1.2s;background:#459de0;box-shadow:0 4px 0 #2a7bb9,0 6px 10px #2a7bb924}
+.subject-tab.subject-current{border-color:#fff;font-weight:700;outline:2px solid #cb771b;outline-offset:1px}
+.subject-tab.subject-pressed{-webkit-animation:none;animation:none;box-shadow:0 1px 0 #0002;-webkit-transform:translateY(3px) scale(.97);transform:translateY(3px) scale(.97)}
+@-webkit-keyframes subject-float{0%,100%,65%{-webkit-transform:translateY(0);transform:translateY(0)}
+30%{-webkit-transform:translateY(-3px);transform:translateY(-3px)}
+}@keyframes subject-float{0%,100%,65%{-webkit-transform:translateY(0);transform:translateY(0)}
+30%{-webkit-transform:translateY(-3px);transform:translateY(-3px)}
+}@media (prefers-reduced-motion:reduce){.subject-tab{-webkit-animation:none;animation:none}
+}@media (min-width:600px){.subject-switcher{max-width:960px;padding:12px 24px 0}
+.subject-tab{font-size:20px;height:48px}
+}body{background:#f1f1f1}
+.content{overflow:hidden;padding:0px 20px 20px}
+.col{height:130px;-webkit-justify-content:space-between;justify-content:space-between}
+.col,.item-a,.item-b{-webkit-align-items:center;align-items:center;display:-webkit-flex;display:flex}
+.item-a,.item-b{border:0;border-radius:13px;box-shadow:5px 5px 5px #aeb1b3;color:#fff;font-size:20px;height:100px;-webkit-justify-content:center;justify-content:center;text-align:center;width:46%}
+.item-b{width:100%}
+.smb{background-color:#32aad1;overflow:hidden;position:relative}
+.kepd{background-color:#f5c92c}
+.bg-image{position:absolute}
+.sm-bg{height:100px;width:135px}
+.ym-bg{height:100px;width:173px}
+.small-txt{display:block;font-size:13px;text-align:left}
+.leftText{margin-left:-50px;margin-top:-30px}
+.home-responsive{padding-bottom:env(safe-area-inset-bottom);width:100%}
+.home-responsive .content{box-sizing:border-box;margin:0 auto;max-width:720px;padding:6px 20px 20px;width:100%}
+.home-responsive .col{-webkit-align-items:stretch;align-items:stretch;gap:2.040816%;height:auto;margin:0 1% 14px}
+.home-responsive .item-a,.home-responsive .item-b{border-radius:14px;box-shadow:5px 5px 5px #aeb1b3;box-sizing:border-box;font-size:20px;line-height:1.4;min-width:0}
+.home-responsive .item-a{-webkit-align-items:flex-start;align-items:flex-start;-webkit-flex:1 1 0;flex:1 1 0;height:auto;-webkit-justify-content:flex-start;justify-content:flex-start;min-height:100px;padding:14px;text-align:left;width:0}
+.home-responsive .item-b{height:auto;min-height:104px;padding:20px 16px;width:100%}
+.home-responsive .leftText{margin:0;max-width:100%;position:relative;z-index:1}
+.home-responsive .small-txt{font-size:13px;line-height:1.5;margin-top:5px;overflow-wrap:break-word}
+.home-responsive .item-a .bg-image{bottom:0;height:79px;pointer-events:none;right:0;width:136px}
+.home-responsive .home-ad{display:block;margin:40px auto 0;max-width:720px;width:calc(100% - 20px)}
+@media (max-width:360px){.home-responsive .item-a{padding:14px 12px}
+.home-responsive .practice-name{font-size:5.4vw}
+}@media (min-width:600px){.home-responsive .content{max-width:960px;padding:12px 24px 24px}
+.home-responsive .col{margin-bottom:14px}
+.home-responsive .item-a,.home-responsive .item-b{border-radius:16px;box-shadow:6px 6px 6px #aeb1b3;font-size:24px}
+.home-responsive .item-a{min-height:156px;padding:22px}
+.home-responsive .item-b{min-height:120px;padding:24px}
+.home-responsive .small-txt{font-size:16px;margin-top:6px}
+.home-responsive .item-a .bg-image{height:123px;width:212px}
+}

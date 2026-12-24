@@ -1,0 +1,82 @@
+<view class="arithmetic-game strategy-game strategy-game--{{method}}">
+    <view class="hero">
+        <view class="hero-copy">
+            <text class="eyebrow">{{eyebrow}}</text>
+            <text class="title">{{title}}</text>
+            <text class="subtitle">{{subtitle}}</text>
+        </view>
+        <view class="hero-actions">
+            <button class="share-button share-button--top" openType="share">分享</button>
+            <view class="answer-card answer-card--{{feedbackTone}}">
+                <text class="answer-label">进度</text>
+                <text class="answer-value">{{progressText}}</text>
+            </view>
+        </view>
+    </view>
+    <view class="game-board">
+        <view class="strategy-stage">
+            <view class="stage-glow"></view>
+            <view class="strategy-diagram strategy-diagram--{{splitAnchor}}">
+                <view class="map-line map-fork map-fork--first"></view>
+                <view class="map-line map-fork map-fork--second"></view>
+                <view class="map-line map-mother-v1"></view>
+                <view class="map-line map-mother-h"></view>
+                <view class="map-line map-mother-v2"></view>
+                <view class="map-line map-feed"></view>
+                <view class="map-line map-hook-v"></view>
+                <view class="map-line map-hook-h"></view>
+                <view class="map-ring map-ring--1"></view>
+                <view class="map-ring map-ring--2"></view>
+                <view class="map-ring map-ring--3"></view>
+                <view class="map-ring map-ring--4"></view>
+                <view class="diagram-box diagram-box--a">
+                    <text>{{displayLeft}}</text>
+                </view>
+                <view class="diagram-op diagram-op--sym">
+                    <text>{{symbol}}</text>
+                </view>
+                <view class="diagram-box diagram-box--b">
+                    <text>{{displayRight}}</text>
+                </view>
+                <view class="diagram-op diagram-op--eq">
+                    <text>=</text>
+                </view>
+                <view class="diagram-box diagram-box--ans {{phase=='result'?'diagram-box--active':''}}">
+                    <text>{{resultAnswer||'?'}}</text>
+                </view>
+                <view class="split-box split-box--first {{phase=='split'?'split-box--active':''}}">
+                    <text>{{splitAnswers[0]||'?'}}</text>
+                </view>
+                <view class="split-box split-box--second {{phase=='split'?'split-box--active':''}}">
+                    <text>{{splitAnswers[1]||'?'}}</text>
+                </view>
+                <view class="map-sign map-sign--merge">
+                    <text>{{symbol}}</text>
+                </view>
+                <view class="map-sign map-sign--hook">
+                    <text>{{method=='ping'?'-':'+'}}</text>
+                </view>
+                <view class="bridge-bubble">
+                    <text>{{bridgeValue}}</text>
+                </view>
+                <view class="split-hint">
+                    <text>{{splitTitle}}</text>
+                </view>
+            </view>
+            <view class="strategy-caption">
+                <text>{{caption}}</text>
+            </view>
+        </view>
+        <view class="control-panel strategy-panel">
+            <view class="strategy-options">
+                <view bindtap="chooseOption" class="strategy-option strategy-option--{{item.kind}}" data-index="{{index}}" wx:for="{{options}}" wx:key="id">
+                    <view class="option-pair" wx:if="{{item.kind=='split'}}">
+                        <text>{{item.values[0]}}</text>
+                        <text>{{item.values[1]}}</text>
+                    </view>
+                    <text class="option-result" wx:else>{{item.value}}</text>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>

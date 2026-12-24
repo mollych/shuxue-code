@@ -1,0 +1,59 @@
+<template name="workshop">
+    <view class="ws-root ws-{{kind}}">
+        <block wx:if="{{kind==='jigsaw'}}">
+            <view class="ws-bar">
+                <text>{{work.preview?'记住图案的位置':work.selected>=0?'再点一块交换位置':'拖动或点两块交换'}}</text>
+                <view bindtap="workTap" class="ws-btn" data-op="preview" role="button">
+                    <view class="ws-mini">
+                        <image mode="widthFix" src="{{work.src}}"></image>
+                    </view>{{work.preview?'继续拼图':'看原图'}}</view>
+            </view>
+            <view bindtouchcancel="workCancel" bindtouchend="workEnd" bindtouchstart="workStart" catchtouchmove="workMove" class="ws-board" style="grid-template-columns:repeat({{work.n}},minmax(0,1fr));grid-template-rows:repeat({{work.n}},minmax(0,1fr))">
+                <view ariaLabel="第{{index+1}}块{{index===item?'，已归位':''}}" bindtap="workTap" class="ws-fragment {{index===work.selected?'ws-selected':''}} {{index===work.hover?'ws-drop':''}}" data-i="{{index}}" data-op="cell" role="button" wx:for="{{work.order}}" wx:key="index">
+                    <image mode="widthFix" src="{{work.src}}" style="width:{{work.n*100}}%;left:-{{item%work.n*100}}%;top:-{{(item-item%work.n)/work.n*100}}%"></image>
+                    <view class="ws-check" wx:if="{{index===item&&work.earned<work.total}}">✓</view>
+                </view>
+                <view ariaLabel="返回拼图" bindtap="workTap" class="ws-preview" data-op="preview" role="button" wx:if="{{work.preview||work.earned===work.total}}">
+                    <image mode="widthFix" src="{{work.src}}"></image>
+                </view>
+            </view>
+        </block>
+        <block wx:elif="{{kind==='maze'}}">
+            <view class="ws-bar">
+                <text>沿空格滑动或一步步点</text>
+                <view bindtap="workTap" class="ws-btn {{work.path.length===1?'ws-faded':''}}" data-op="undo" role="button">↶ 退一步</view>
+            </view>
+            <view bindtouchcancel="workCancel" bindtouchend="workEnd" bindtouchstart="workStart" catchtouchmove="workMove" class="ws-board" style="grid-template-columns:repeat({{work.n}},minmax(0,1fr));grid-template-rows:repeat({{work.n}},minmax(0,1fr))">
+                <view ariaLabel="{{item?'小树':index===work.pos?'当前位置':index===work.goal?'终点':'小路'}}" bindtap="workTap" class="ws-step" data-i="{{index}}" data-op="cell" role="button" wx:for="{{work.walls}}" wx:key="index">
+                    <view class="ws-land {{item?'ws-tree':work.links[index]||index===work.pos?'ws-walked':index===work.goal?'ws-goal':''}}">
+                        <image mode="aspectFit" src="{{work.tree}}" wx:if="{{item}}"></image>
+                        <view class="ws-dot" wx:elif="{{!work.links[index]&&index!==work.pos&&index!==work.goal}}"></view>
+                    </view>
+                    <view class="ws-road ws-{{work.links[index]}}" wx:if="{{work.links[index]}}"></view>
+                    <image class="ws-actor" mode="aspectFit" src="{{work.actor}}" wx:if="{{index===work.pos}}"></image>
+                    <image class="ws-actor" mode="aspectFit" src="{{work.target}}" wx:elif="{{index===work.goal}}"></image>
+                </view>
+            </view>
+        </block>
+        <block wx:else>
+            <view class="ws-bar">
+                <text>{{work.selected>=0?'给选中的格子挑个颜色':work.brush>=0?'点空格涂上'+work.palette[work.brush].name+'色':'选颜色，给空格涂色'}}</text>
+                <text class="ws-axis-name">{{work.vertical?'左右对称':'上下对称'}}</text>
+            </view>
+            <view class="ws-board" style="grid-template-columns:repeat({{work.n}},minmax(0,1fr));grid-template-rows:repeat({{work.n}},minmax(0,1fr))">
+                <view ariaLabel="{{item<0?'待补色':work.palette[item].name+'色'}}{{work.errors[index]?'，请修改':''}}" bindtap="workTap" class="ws-square" data-i="{{index}}" data-op="cell" role="button" wx:for="{{work.fills}}" wx:key="index">
+                    <view class="ws-glass {{item<0?'ws-empty':''}} {{work.selected===index?'ws-focus':''}} {{work.errors[index]?'ws-error':''}}" style="background-color:{{item<0?'#FBF7EA':work.palette[item].hex}}">
+                        <text>{{item<0?'?':work.errors[index]?'×':work.palette[item].mark}}</text>
+                    </view>
+                </view>
+                <view class="ws-axis {{work.vertical?'ws-v':'ws-h'}}"></view>
+            </view>
+            <view class="ws-palette">
+                <view ariaLabel="{{item.name}}色" bindtap="workTap" class="ws-color {{work.brush===index?'ws-active':''}}" data-i="{{index}}" data-op="color" role="button" wx:for="{{work.palette}}" wx:key="name">
+                    <view class="ws-well" style="background-color:{{item.hex}}">{{work.brush===index?'✓':item.mark}}</view>
+                    <text>{{item.name}}</text>
+                </view>
+            </view>
+        </block>
+    </view>
+</template>

@@ -1,0 +1,69 @@
+<view>
+    <view class="wrapper">
+        <scroll-view class="scroll-view" enableBackToTop="{{true}}" scrollY="{{true}}">
+            <view class="buttons" style="padding-bottom:60rpx;">
+                <navigator class="button button-bg-css" url="/pages-game-1/pages/index/index">
+                    <view class="button-color" style="background:#a678ff;"></view>
+                    <view class="button-content">
+                        <view class="button-text">
+                            <text class="button-title">乘法流星</text>
+                            <text class="button-tips">九九乘法表 · 流星挑战</text>
+                        </view>
+                        <image class="button-icon" src="../static/images/button2_icon.png"></image>
+                    </view>
+                </navigator>
+                <navigator class="button button-bg-css margin-top" url="/package-game/shuerte/index">
+                    <view class="button-color" style="background:#72a0fe;"></view>
+                    <view class="button-content">
+                        <view class="button-text">
+                            <text class="button-title">舒尔特</text>
+                            <text class="button-tips">锻炼专注力的数字游戏</text>
+                        </view>
+                        <image class="button-icon" src="../static/images/button1_icon.png"></image>
+                    </view>
+                </navigator>
+                <navigator class="button button-bg-css margin-top" url="/package-game/24/24">
+                    <view class="button-color" style="background:#fdad48;"></view>
+                    <view class="button-content">
+                        <view class="button-text">
+                            <text class="button-title">24点</text>
+                            <text class="button-tips">锻炼逻辑思维能力的数字游戏</text>
+                        </view>
+                        <image class="button-icon" src="../static/images/button3_icon.png"></image>
+                    </view>
+                </navigator>
+                <navigator class="button button-bg-css margin-top" url="/package-game/shudu/shudu">
+                    <view class="button-color" style="background:#5fddff;"></view>
+                    <view class="button-content">
+                        <view class="button-text">
+                            <text class="button-title">数独</text>
+                            <text class="button-tips">锻炼逻辑思维能力的数字游戏</text>
+                        </view>
+                        <image class="button-icon" src="../static/images/button2_icon.png"></image>
+                    </view>
+                </navigator>
+                <navigator class="button button-bg-css margin-top" url="/package-memory/number/index">
+                    <view class="button-color" style="background:#8ec5ff;"></view>
+                    <view class="button-content">
+                        <view class="button-text">
+                            <text class="button-title">记数训练</text>
+                            <text class="button-tips">提升记忆广度与瞬时记忆容量</text>
+                        </view>
+                        <image class="button-icon" src="../static/images/number-7.png"></image>
+                    </view>
+                </navigator>
+                <navigator class="button button-bg-css margin-top" url="/package-memory/nback/index">
+                    <view class="button-color" style="background:#c9a7ff;"></view>
+                    <view class="button-content">
+                        <view class="button-text">
+                            <text class="button-title">N-back</text>
+                            <text class="button-tips">强化记忆刷新能力和注意力控制</text>
+                        </view>
+                        <image class="button-icon" src="../static/images/number-8.png"></image>
+                    </view>
+                </navigator>
+            </view>
+        </scroll-view>
+        <image class="index-bg" src="../static/images/index_bg.jpg"></image>
+    </view>
+</view>

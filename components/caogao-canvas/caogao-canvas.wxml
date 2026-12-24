@@ -1,0 +1,56 @@
+<view class="tuya" wx:if="{{show}}">
+    <canvas bindtouchend="touchEnd" bindtouchmove="touchMove" bindtouchstart="touchStart" canvasId="myCanvas" class="myCanvas" disableScroll="true"></canvas>
+    <view class="bottom_tools">
+        <view bindtap="selectPen" class="tool_button">
+            <text class="tool_icon">✏️</text>
+            <text>线条</text>
+        </view>
+        <view bindtap="colorMenu" class="tool_button">
+            <text class="tool_icon">🎨</text>
+            <text>颜色</text>
+        </view>
+        <view bindtap="undo" class="tool_button">
+            <text class="tool_icon">↩️</text>
+            <text>撤回</text>
+        </view>
+        <view bindtap="clearAll" class="tool_button">
+            <text class="tool_icon">🗑️</text>
+            <text>清空</text>
+        </view>
+        <view bindtap="close" class="tool_button">
+            <text class="tool_icon">❌</text>
+            <text>关闭</text>
+        </view>
+    </view>
+    <view class="line_panel" wx:if="{{isLineSelect}}">
+        <view class="line_options">
+            <view bindtap="selectLineWidth" class="line_item {{lineWidth===2?'active':''}}" data-width="2">
+                <view class="line_preview" style="height:2rpx;"></view>
+                <text>细</text>
+            </view>
+            <view bindtap="selectLineWidth" class="line_item {{lineWidth===4?'active':''}}" data-width="4">
+                <view class="line_preview" style="height:4rpx;"></view>
+                <text>中</text>
+            </view>
+            <view bindtap="selectLineWidth" class="line_item {{lineWidth===6?'active':''}}" data-width="6">
+                <view class="line_preview" style="height:6rpx;"></view>
+                <text>粗</text>
+            </view>
+            <view bindtap="selectLineWidth" class="line_item {{lineWidth===8?'active':''}}" data-width="8">
+                <view class="line_preview" style="height:8rpx;"></view>
+                <text>特粗</text>
+            </view>
+        </view>
+    </view>
+    <view class="color_panel" wx:if="{{isColorSelect}}">
+        <view class="color_options">
+            <view bindtap="hidecolor" class="color_item white {{penColor==='white'?'active':''}}" data-param="white"></view>
+            <view bindtap="hidecolor" class="color_item red {{penColor==='red'?'active':''}}" data-param="red"></view>
+            <view bindtap="hidecolor" class="color_item blue {{penColor==='blue'?'active':''}}" data-param="blue"></view>
+            <view bindtap="hidecolor" class="color_item green {{penColor==='green'?'active':''}}" data-param="green"></view>
+            <view bindtap="hidecolor" class="color_item yellow {{penColor==='yellow'?'active':''}}" data-param="yellow"></view>
+            <view bindtap="hidecolor" class="color_item purple {{penColor==='purple'?'active':''}}" data-param="purple"></view>
+            <view bindtap="hidecolor" class="color_item black {{penColor==='black'?'active':''}}" data-param="black"></view>
+        </view>
+    </view>
+</view>

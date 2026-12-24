@@ -1,0 +1,73 @@
+<view class="p36-screen {{metric.landscape?'p36-landscape':''}} {{metric.padPortrait?'p36-pad':''}} {{metric.compact?'p36-compact':''}} {{metric.shortLandscape?'p36-short-landscape':''}} {{reduceMotion?'p36-reduced':''}}">
+    <image binderror="onArtError" bindload="onArtLoad" class="p36-painted" mode="scaleToFill" src="{{metric.background}}" style="left:{{metric.art.x}}px;top:{{metric.art.y}}px;width:{{metric.art.width}}px;height:{{metric.art.height}}px;"></image>
+    <view class="p36-art-notice" wx:if="{{artError}}">
+        <text>场景正在休息</text>
+        <button bindtap="onArtRetry">重试图片</button>
+    </view>
+    <view class="p36-nav" style="top:{{metric.top+4}}px;">
+        <button bindtap="onBack" class="p36-small">‹ 返回</button>
+        <button bindtap="onHome" class="p36-small">⌂ 小岛</button>
+    </view>
+    <view class="p36-title" style="left:{{metric.title.x}}px;top:{{metric.title.y}}px;width:{{metric.title.width}}px;height:{{metric.title.height}}px;">跨十搭桥</view>
+    <block wx:if="{{!view.finished}}">
+        <view class="p36-prompt" style="left:{{metric.prompt.x}}px;top:{{metric.prompt.y}}px;width:{{metric.prompt.width}}px;height:{{metric.prompt.height}}px;">
+            <text>{{view.task}}</text>
+            <button ariaLabel="重听任务" bindtap="onRepeat">♪</button>
+        </view>
+        <view class="p36-board" style="left:{{metric.board.x}}px;top:{{metric.board.y}}px;width:{{metric.board.width}}px;height:{{metric.board.height}}px;">
+            <view class="p36-progress">
+                <text>{{view.equation}}<text wx:if="{{view.base}}"> · 已收好 {{view.base}} 颗</text>
+                </text>
+                <text>{{view.round}} / 6</text>
+            </view>
+            <view ariaLabel="{{item.id===0?'十格':'散珠盘'}}" bindtap="onZoneTap" class="p36-zone" data-zone="{{item.id}}" role="button" style="left:{{item.x}}px;top:{{item.y}}px;width:{{item.width}}px;height:{{item.height}}px;" wx:for="{{view.zones}}" wx:key="id">
+                <text class="p36-zone-label">{{item.id===0?'凑成十':'散珠盘'}}</text>
+            </view>
+            <view bindtap="onZoneTap" class="p36-cell" data-zone="0" style="left:{{item.x}}px;top:{{item.y}}px;width:{{item.width}}px;height:{{item.height}}px;" wx:for="{{view.cells}}" wx:key="id"></view>
+            <view ariaLabel="{{item.movable?'可移动散珠':'原有珠子'}}" bindtouchcancel="onTouchCancel" bindtouchend="onBeadEnd" bindtouchstart="onBeadStart" catchtouchmove="onBeadMove" class="p36-bead {{item.movable?'p36-movable':''}} {{selected===item.id?'p36-selected':''}} {{drag&&drag.id===item.id?'p36-drag-source':''}}" data-id="{{item.id}}" role="button" style="left:{{item.x}}px;top:{{item.y}}px;width:{{item.width}}px;height:{{item.height}}px;" wx:for="{{view.beads}}" wx:key="id">
+                <view></view>
+            </view>
+            <view class="p36-bead p36-movable p36-drag-ghost" style="left:{{drag.x}}px;top:{{drag.y}}px;width:{{drag.size}}px;height:{{drag.size}}px;" wx:if="{{drag}}">
+                <view></view>
+            </view>
+            <view class="p36-hand" style="left:{{view.hand.x}}px;top:{{view.hand.y}}px;--hand-x:{{view.hand.dx}}px;--hand-y:{{view.hand.dy}}px;" wx:if="{{guide&&!view.ready&&!view.done}}">☝</view>
+            <view class="p36-answer-panel" style="top:{{view.answerY}}px;">
+                <view class="p36-success" wx:if="{{view.done}}">
+                    <text>{{view.ten}} + {{view.ones}} = {{view.sum}}</text>
+                    <button bindtap="onNext" class="p36-primary">{{view.round===6?'领取星星':'下一关'}} ➜</button>
+                </view>
+                <view class="p36-choices" wx:elif="{{view.ready}}">
+                    <button bindtap="onAnswer" class="p36-choice" data-value="{{item.value}}" wx:for="{{view.choices}}" wx:key="value">{{item.label}}</button>
+                </view>
+                <view class="p36-direction" wx:else>
+                    <text>{{selected>=0?'点十格 → 放进去':'点散珠 → 点十格'}}</text>
+                </view>
+            </view>
+        </view>
+    </block>
+    <view class="p36-utils" style="bottom:{{metric.bottom+10}}px;">
+        <button bindtap="onHint" class="p36-small" wx:if="{{!view.finished}}">☝ 提示</button>
+        <button bindtap="onReset" class="p36-small" wx:if="{{!view.finished&&!view.done}}">↻ 重摆</button>
+        <button bindtap="onSound" class="p36-small">{{sound?'♪ 声音':'♪ 静音'}}</button>
+        <button bindtap="onParent" class="p36-small">家长</button>
+    </view>
+    <text class="p36-storage" wx:if="{{storageNotice}}">{{storageNotice}}</text>
+    <view catchtouchmove="noop" class="p36-mask" wx:if="{{view.finished}}">
+        <view class="p36-modal">
+            <text class="p36-prize">🌟</text>
+            <text class="p36-modal-title">凑十小能手！</text>
+            <text class="p36-modal-copy">六关完成，水獭谢谢你！</text>
+            <button bindtap="onAgain" class="p36-primary">再玩一次</button>
+            <button bindtap="onHome" class="p36-secondary">回到小岛</button>
+        </view>
+    </view>
+    <view catchtouchmove="noop" class="p36-mask p36-parent" wx:if="{{parentOpen}}">
+        <view class="p36-modal">
+            <button bindtap="onParent" class="p36-close p36-small">关闭 ✕</button>
+            <text class="p36-modal-title">陪孩子跨十搭桥</text>
+            <text class="p36-modal-copy">已有的整十数量已收好；把散珠移进当前十格，满十后连同收好的数量一起数。珠子移动前后，总数不变。点珠子再点目标区，或拖动；原有珠子不能移动。</text>
+            <button bindtap="onVoice" class="p36-secondary">任务语音：{{voice?'开':'关'}}</button>
+            <button bindtap="onReduceMotion" class="p36-secondary">{{reduceMotion?'开启动画':'减少动画'}}</button>
+        </view>
+    </view>
+</view>

@@ -1,0 +1,65 @@
+<view class="compare-game">
+    <view class="hero">
+        <view class="hero-copy">
+            <text class="eyebrow">比比谁更多</text>
+            <text class="title">哪边更多？</text>
+            <text class="subtitle">观察左右数量，选择正确的比较符号。</text>
+        </view>
+        <view class="hero-actions">
+            <button class="share-button share-button--top" openType="share">分享</button>
+            <view class="symbol-card symbol-card--{{feedbackTone}}">
+                <text class="symbol-label">你的选择</text>
+                <text class="symbol-value">{{selectedSymbol||'?'}}</text>
+            </view>
+        </view>
+    </view>
+    <view class="game-board">
+        <view class="stage stage--{{feedbackTone}}">
+            <view class="compare-lane">
+                <view class="side-card">
+                    <view class="side-head">
+                        <text>左边</text>
+                        <text>{{leftCount}}</text>
+                    </view>
+                    <view class="animal-grid">
+                        <image class="animal" mode="aspectFit" src="{{item.src}}" style="animation-delay:{{item.delay}};" wx:for="{{leftItems}}" wx:key="id"></image>
+                    </view>
+                </view>
+                <view class="compare-symbol {{selectedSymbol?'compare-symbol--active':''}}">
+                    <text>{{selectedSymbol||'?'}}</text>
+                </view>
+                <view class="side-card">
+                    <view class="side-head">
+                        <text>右边</text>
+                        <text>{{rightCount}}</text>
+                    </view>
+                    <view class="animal-grid" wx:if="{{rightMode=='objects'}}">
+                        <image class="animal" mode="aspectFit" src="{{item.src}}" style="animation-delay:{{item.delay}};" wx:for="{{rightItems}}" wx:key="id"></image>
+                    </view>
+                    <view class="number-side" wx:else>
+                        <text>{{rightCount}}</text>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="control-panel">
+            <view class="level-tabs">
+                <view bindtap="tabSelect" class="level-tab {{index==activeLevelIndex?'level-tab--active':''}}" data-id="{{index}}" wx:for="{{levels}}" wx:key="index">{{item.label}}</view>
+            </view>
+            <view class="symbol-pad">
+                <view bindtap="getSymbol" class="symbol-key" data-sym="<">
+                    <text class="symbol-key-sign">{{'<'}}</text>
+                    <text>小于</text>
+                </view>
+                <view bindtap="getSymbol" class="symbol-key" data-sym="=">
+                    <text class="symbol-key-sign">=</text>
+                    <text>等于</text>
+                </view>
+                <view bindtap="getSymbol" class="symbol-key" data-sym=">">
+                    <text class="symbol-key-sign">{{'>'}}</text>
+                    <text>大于</text>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>

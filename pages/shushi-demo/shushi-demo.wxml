@@ -1,0 +1,35 @@
+<view class="container">
+    <view class="banner">
+        <view class="title">竖式计算演示</view>
+        <view class="subtitle">支持加减乘除与混合算式，输入后可直接生成标准竖式</view>
+    </view>
+    <view class="input-group expression-group">
+        <view class="section-title">算式输入</view>
+        <view class="input-item">
+            <text class="label">算式:</text>
+            <input bindinput="onInputChange" class="input" data-field="expression" placeholder="如：12+34 或 56-78 或 12*45 或 90/5" type="text" value="{{expression}}"></input>
+        </view>
+        <view class="button-group">
+            <button bindtap="addEqualSign" class="btn">{{hasEqualSign?'移除等号':'添加等号'}}</button>
+            <button bindtap="parseAndGenerateShushi" class="btn btn-primary">计算算式</button>
+            <button bindtap="clearExpression" class="btn">清空算式</button>
+        </view>
+        <view class="random-buttons">
+            <text class="random-title">随机算式生成：</text>
+            <view class="random-btn-group">
+                <button bindtap="generateRandomExpression" class="random-btn addition" data-type="addition">加法</button>
+                <button bindtap="generateRandomExpression" class="random-btn subtraction" data-type="subtraction">减法</button>
+                <button bindtap="generateRandomExpression" class="random-btn multiplication" data-type="multiplication">乘法</button>
+                <button bindtap="generateRandomExpression" class="random-btn division" data-type="division">除法</button>
+                <button bindtap="generateRandomExpression" class="random-btn mixed" data-type="mixed">混合</button>
+            </view>
+        </view>
+    </view>
+    <view class="canvas-panel">
+        <view class="section-title">竖式预览</view>
+        <shushi-canvas bind:canvasReady="onCanvasReady" bind:previewError="onPreviewError" bind:previewSuccess="onPreviewSuccess" bind:saveError="onSaveError" bind:saveSuccess="onSaveSuccess" bind:shushiError="onShushiError" bind:shushiGenerated="onShushiGenerated" expression="{{currentExpression}}" fontSize="36" gapSize="{{gapSize}}" height="{{canvasHeight}}" showActions="{{true}}" width="{{canvasWidth}}"></shushi-canvas>
+    </view>
+    <view class="footer">
+        <text>竖式计算库演示 - 支持加减乘除四则运算</text>
+    </view>
+</view>

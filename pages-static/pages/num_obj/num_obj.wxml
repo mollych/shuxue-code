@@ -1,0 +1,52 @@
+<view class="num-game">
+    <view class="hero">
+        <view class="hero-copy">
+            <text class="eyebrow">数字和数量</text>
+            <text class="title">点数字，动物来排队</text>
+            <text class="subtitle">听读音，看数量，建立数字和实物的一一对应。</text>
+        </view>
+        <view class="hero-actions">
+            <button class="share-button share-button--top" openType="share">分享</button>
+            <view class="progress-box">
+                <view class="progress-head">
+                    <text>探索进度</text>
+                    <text>{{progressText}}</text>
+                </view>
+                <view class="progress-track">
+                    <view class="progress-fill" style="width:{{progressPercent}}%;"></view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="game-board">
+        <view class="stage stage--{{feedbackTone}}">
+            <view class="stage-glow"></view>
+            <view class="animal-grid" wx:if="{{selectedNumber>0}}">
+                <image class="animal" mode="aspectFit" src="{{item.src}}" style="animation-delay:{{item.delay}};" wx:for="{{objects}}" wx:key="id"></image>
+                <view class="animal-slot" wx:for="{{emptySlots}}" wx:key="id"></view>
+            </view>
+            <block wx:else>
+                <view class="number-orb">?</view>
+                <view class="empty-stage">
+                    <view class="empty-dot"></view>
+                    <text>先点一个数字</text>
+                </view>
+            </block>
+            <view class="spark" style="left:{{item.left}};top:{{item.top}};animation-delay:{{item.delay}};" wx:for="{{particles}}" wx:key="id"></view>
+        </view>
+        <view class="control-panel">
+            <view class="range-tabs">
+                <view bindtap="tabSelect" class="range-tab {{index==activeRangeIndex?'range-tab--active':''}}" data-id="{{item.index}}" wx:for="{{ranges}}" wx:key="index">{{item.label}}</view>
+            </view>
+            <view class="number-pad">
+                <view bindtap="getnum" class="number-key {{item==selectedNumber?'number-key--active':''}}" data-t="{{item}}" wx:for="{{activeNumbers}}" wx:key="*this">
+                    <text class="key-number">{{item}}</text>
+                    <text class="key-caption">点我</text>
+                </view>
+            </view>
+            <view class="guide">
+                <text>每个数字第一次点亮都会增加探索进度；重复点击可以再听一遍读音。</text>
+            </view>
+        </view>
+    </view>
+</view>

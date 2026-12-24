@@ -1,0 +1,24 @@
+<view class="home-responsive">
+    <my-top-tip></my-top-tip>
+    <view ariaLabel="学科入口" class="subject-switcher">
+        <view class="subject-track">
+            <button ariaLabel="{{item.title}}{{item.current?'，当前已选中':'，打开小程序'}}" bindtap="openSubject" class="subject-tab subject-{{item.id}} {{item.current?'subject-current':''}}" data-index="{{index}}" hoverClass="subject-pressed" hoverStayTime="180" wx:for="{{subjects}}" wx:key="id">{{item.title}}</button>
+        </view>
+    </view>
+    <view class="content">
+        <view class="col" wx:for="{{menuRows}}" wx:for-item="row" wx:key="index">
+            <block wx:for="{{row}}" wx:for-item="entry" wx:key="id">
+                <navigator appId="{{entry.appId}}" class="item-b kepd smBg" openType="navigate" path="{{entry.path}}" style="background:{{entry.background}};" target="miniProgram" wx:if="{{entry.kind==='external'}}">
+                    <view>{{entry.name}}<text class="small-txt">{{entry.subtitle}}</text>
+                    </view>
+                </navigator>
+                <navigator class="{{entry.wide?'item-b kepd smBg':'item-a smb'}}" style="background:{{entry.background}};" url="{{entry.url}}" wx:else>
+                    <image class="bg-image {{index%2?'ym-bg':'sm-bg'}}" src="{{entry.image}}" wx:if="{{entry.image}}"></image>
+                    <view class="{{entry.wide?'':'leftText'}} {{entry.id==='brain-practice'?'practice-name':''}}">{{entry.name}}<text class="small-txt">{{entry.subtitle}}</text>
+                    </view>
+                </navigator>
+            </block>
+        </view>
+    </view>
+    <ad adTheme="white" adType="video" class="home-ad" unitId="adunit-9327ed204192b781" wx:if="{{showHomeAd}}"></ad>
+</view>

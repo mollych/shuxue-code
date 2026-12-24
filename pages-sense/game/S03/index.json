@@ -1,0 +1,7 @@
+{
+    "navigationStyle": "custom",
+    "navigationBarTitleText": "一人一座",
+    "backgroundColor": "#e4edcd",
+    "disableScroll": true,
+    "pageOrientation": "auto"
+}

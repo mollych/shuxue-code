@@ -1,0 +1,74 @@
+<view class="l21-screen {{metric.landscape?'l21-landscape':''}} {{metric.padPortrait?'l21-pad':''}} {{metric.compact?'l21-compact':''}} {{metric.shortLandscape?'l21-short-landscape':''}} {{reduceMotion?'l21-reduced':''}}">
+    <image binderror="onArtError" bindload="onArtLoad" class="l21-painted" mode="scaleToFill" src="{{metric.background}}" style="left:{{metric.art.x}}px;top:{{metric.art.y}}px;width:{{metric.art.width}}px;height:{{metric.art.height}}px;"></image>
+    <view class="l21-art-notice" wx:if="{{artError}}">
+        <text>场景正在休息</text>
+        <button bindtap="onArtRetry">重试图片</button>
+    </view>
+    <view class="l21-nav" style="top:{{metric.top+4}}px;">
+        <button bindtap="onBack" class="l21-small">‹ 返回</button>
+        <button bindtap="onHome" class="l21-small">⌂ 小岛</button>
+    </view>
+    <view class="l21-title" style="left:{{metric.title.x}}px;top:{{metric.title.y}}px;width:{{metric.title.width}}px;height:{{metric.title.height}}px;">十格补给站</view>
+    <block wx:if="{{!view.finished}}">
+        <view class="l21-prompt" style="left:{{metric.prompt.x}}px;top:{{metric.prompt.y}}px;width:{{metric.prompt.width}}px;height:{{metric.prompt.height}}px;">
+            <text>{{view.task}}</text>
+            <button ariaLabel="重听任务" bindtap="onRepeat">♪</button>
+        </view>
+        <view class="l21-board" style="left:{{metric.board.x}}px;top:{{metric.board.y}}px;width:{{metric.board.width}}px;height:{{metric.board.height}}px;">
+            <view class="l21-progress">
+                <text>十格补给站</text>
+                <view class="l21-dots">
+                    <view class="l21-dot {{item.done?'l21-dot-done':item.active?'l21-dot-active':''}}" wx:for="{{view.rounds}}" wx:key="id"></view>
+                </view>
+                <text>{{view.round}} / 6</text>
+            </view>
+            <view class="l21-legend">
+                <text wx:if="{{view.base}}">已收好 {{view.base}} 朵 ＋</text>
+                <text class="l21-blue">✿ 原来的</text>
+                <text class="l21-pink">✿ 新放的</text>
+            </view>
+            <button ariaLabel="{{item.filled?item.original?'原来的花':'新放的花':'空格，点击放花'}}" bindtap="onCellTap" class="l21-cell {{item.original?'l21-original':item.filled?'l21-added':'l21-empty'}}" data-id="{{item.id}}" style="left:{{item.x}}px;top:{{item.y}}px;width:{{item.width}}px;height:{{item.height}}px;" wx:for="{{view.cells}}" wx:key="id">
+                <text>{{item.filled?'✿':'＋'}}</text>
+            </button>
+            <view class="l21-hand" style="left:{{view.hand.x}}px;top:{{view.hand.y}}px;" wx:if="{{guide&&!view.ready&&!view.done}}">☝</view>
+            <view class="l21-answer-panel">
+                <view class="l21-success" wx:if="{{view.done}}">
+                    <text>补给成功！</text>
+                    <button bindtap="onNext" class="l21-primary">{{view.round===6?'领取星星':'下一关'}} ➜</button>
+                </view>
+                <view class="l21-choices" wx:elif="{{view.ready}}">
+                    <button bindtap="onAnswer" class="l21-choice" data-value="{{item.value}}" wx:for="{{view.choices}}" wx:key="value">{{item.label}}</button>
+                </view>
+                <view class="l21-direction" wx:else>
+                    <text>点空格，放一朵花</text>
+                    <text class="l21-subtle">补满后，只数粉色的新花</text>
+                </view>
+            </view>
+        </view>
+    </block>
+    <view class="l21-utils" style="bottom:{{metric.bottom+10}}px;">
+        <button bindtap="onHint" class="l21-small" wx:if="{{!view.finished}}">☝ 提示</button>
+        <button bindtap="onReset" class="l21-small" wx:if="{{!view.finished&&!view.done}}">↻ 重摆</button>
+        <button bindtap="onSound" class="l21-small">{{sound?'♪ 声音':'♪ 静音'}}</button>
+        <button bindtap="onParent" class="l21-small">家长</button>
+    </view>
+    <text class="l21-storage" wx:if="{{storageNotice}}">{{storageNotice}}</text>
+    <view catchtouchmove="noop" class="l21-mask" wx:if="{{view.finished}}">
+        <view class="l21-modal">
+            <text class="l21-prize">🌟</text>
+            <text class="l21-modal-title">补给小能手！</text>
+            <text class="l21-modal-copy">六关完成，花园谢谢你！</text>
+            <button bindtap="onAgain" class="l21-primary">再玩一次</button>
+            <button bindtap="onHome" class="l21-secondary">回到小岛</button>
+        </view>
+    </view>
+    <view catchtouchmove="noop" class="l21-mask l21-parent" wx:if="{{parentOpen}}">
+        <view class="l21-modal">
+            <button bindtap="onParent" class="l21-close l21-small">关闭 ✕</button>
+            <text class="l21-modal-title">陪孩子认识十的分合</text>
+            <text class="l21-modal-copy">蓝色花是原有的，粉色花是新加的。每格一朵，补满十格后，只数新加的粉色花。原来满十格时，新加的就是零。三档总量上限分别为20、50、100；整十的花已收好，当前十格一格一朵。</text>
+            <button bindtap="onVoice" class="l21-secondary">任务语音：{{voice?'开':'关'}}</button>
+            <button bindtap="onReduceMotion" class="l21-secondary">{{reduceMotion?'开启动画':'减少动画'}}</button>
+        </view>
+    </view>
+</view>

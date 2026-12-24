@@ -1,0 +1,6 @@
+{
+    "navigationBarTitleText": "竖式计算演示",
+    "usingComponents": {
+        "shushi-canvas": "../../components/shushi-canvas/shushi-canvas"
+    }
+}

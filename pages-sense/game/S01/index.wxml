@@ -1,0 +1,78 @@
+<view class="s01-screen {{metric.landscape?'s01-pad-landscape':''}} {{metric.padPortrait?'s01-pad-portrait':''}} {{metric.compact?'s01-compact':''}} {{reduceMotion?'s01-reduced':''}}">
+    <image binderror="onArtError" bindload="onArtLoad" class="s01-painted" mode="scaleToFill" src="{{metric.background}}" style="left:{{metric.art.x}}px;top:{{metric.art.y}}px;width:{{metric.art.width}}px;height:{{metric.art.height}}px;"></image>
+    <view class="s01-art-notice" wx:if="{{artError}}">
+        <text>背景暂时没加载出来</text>
+        <button bindtap="onArtRetry">重试 ↻</button>
+    </view>
+    <view class="s01-nav" style="top:{{metric.top+4}}px;left:{{metric.safeLeft+12}}px;">
+        <button bindtap="onBack" class="s01-back s01-small">‹ 返回</button>
+    </view>
+    <button bindtap="onHome" class="s01-home s01-small" style="top:{{metric.top+54}}px;left:{{metric.safeLeft+12}}px;">⌂ 小岛</button>
+    <block wx:if="{{!view.showSummary}}">
+        <view class="s01-bubble" style="left:{{metric.prompt.x}}px;top:{{metric.prompt.y}}px;width:{{metric.prompt.width}}px;height:{{metric.prompt.height}}px;">
+            <view class="s01-task">
+                <block wx:if="{{speechChars.length}}">
+                    <text class="s01-spoken-char {{index===speechIndex?'s01-speaking':''}}" wx:for="{{speechChars}}" wx:key="index">{{item}}</text>
+                </block>
+                <text wx:else>{{view.task}}</text>
+            </view>
+            <button ariaLabel="听一听任务" bindtap="onRepeat" class="s01-voice">♪</button>
+        </view>
+        <view class="s01-board" style="left:{{metric.board.x}}px;top:{{metric.board.y}}px;width:{{metric.board.width}}px;height:{{metric.board.height}}px;">
+            <view class="s01-progress">
+                <text>第 {{view.round}} 关</text>
+                <view class="s01-progress-dots">
+                    <view class="s01-progress-dot {{item.className}}" wx:for="{{view.progressCards}}" wx:key="id"></view>
+                </view>
+            </view>
+            <view class="s01-scene">
+                <canvas bindtouchcancel="onTouchCancel" bindtouchend="onTouchEnd" bindtouchstart="onTouchStart" catchtouchmove="onTouchMove" class="s01-canvas" disableScroll="true" id="starCanvas" type="2d"></canvas>
+                <view class="s01-loading" wx:if="{{!loaded&&!error}}">星星来啦…</view>
+                <view class="s01-canvas-error" wx:if="{{error}}">
+                    <text>再试一次吧</text>
+                    <button bindtap="onRetry" class="s01-retry">重新打开</button>
+                </view>
+            </view>
+            <view class="s01-answer-panel">
+                <view class="s01-tapping" wx:if="{{view.phase==='TAPPING'}}">
+                    <text class="s01-count">已点亮 <text class="s01-number">{{view.litCount}}</text> 颗</text>
+                    <text class="s01-support">跟着小手，点一点、数一数</text>
+                </view>
+                <view class="s01-choice" wx:elif="{{view.showOptions}}">
+                    <text class="s01-question-label">选一选，一共有几颗？</text>
+                    <view class="s01-answer-cards">
+                        <button bindtap="onAnswer" class="s01-card s01-card-{{item.style}}" data-value="{{item.value}}" wx:for="{{view.answerCards}}" wx:key="value">{{item.value}}</button>
+                    </view>
+                </view>
+                <view class="s01-success" wx:elif="{{view.showNext}}">
+                    <text class="s01-success-label">真棒！你数对了</text>
+                    <button bindtap="onNext" class="s01-next">{{view.round===4?'领取星星':'下一关'}} ➜</button>
+                </view>
+            </view>
+        </view>
+    </block>
+    <view class="s01-util-row" style="bottom:{{metric.bottom+10}}px;">
+        <button bindtap="onHint" class="s01-small">☝ 提示</button>
+        <button bindtap="onReset" class="s01-small" wx:if="{{view.phase==='TAPPING'||view.phase==='CHOOSE'}}">↻ 重数</button>
+        <button bindtap="onSound" class="s01-small">{{sound?'♪ 声音':'♪ 静音'}}</button>
+        <button bindtap="onParent" class="s01-small">家长</button>
+    </view>
+    <view catchtouchmove="onTouchMove" class="s01-modal-mask" wx:if="{{view.showSummary}}">
+        <view class="s01-modal">
+            <text class="s01-prize">🌟</text>
+            <text class="s01-modal-title">你是数星星小能手！</text>
+            <text class="s01-modal-desc">四关完成，收下你的小星星吧</text>
+            <button bindtap="onAgain" class="s01-next">再玩一次</button>
+            <button bindtap="onHome" class="s01-secondary">回到小岛</button>
+        </view>
+    </view>
+    <view catchtouchmove="onTouchMove" class="s01-parent-mask" wx:if="{{parentOpen}}">
+        <view class="s01-modal">
+            <button bindtap="onParent" class="s01-parent-close s01-small">关闭 ✕</button>
+            <text class="s01-modal-title">陪孩子数星星</text>
+            <text class="s01-modal-desc">先逐颗点亮星星，再选出数量。每颗星星只数一次。点“提示”可听语音、跟着小手重数；不认识文字，也能听着玩。</text>
+            <button bindtap="onVoice" class="s01-secondary">任务语音：{{voice?'开':'关'}}</button>
+            <button bindtap="onReduceMotion" class="s01-secondary">{{reduceMotion?'开启动画':'减少动画'}}</button>
+        </view>
+    </view>
+</view>

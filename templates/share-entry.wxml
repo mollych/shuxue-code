@@ -1,0 +1,7 @@
+<template name="share-entry">
+    <view style="padding:80rpx 40rpx;background:#f8faf6;min-height:70vh;color:#25402b;">
+        <view style="font-size:44rpx;font-weight:bold;margin-bottom:32rpx;">{{shareEntryTitle}}</view>
+        <view style="font-size:30rpx;line-height:1.8;">{{shareEntryDescription}}</view>
+        <view style="margin-top:48rpx;font-size:28rpx;line-height:1.8;color:#526557;">{{singlePageShare?'请点击微信提供的「前往小程序」，继续使用。':'正在进入小程序…'}}</view>
+    </view>
+</template>

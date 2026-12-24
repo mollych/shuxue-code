@@ -1,0 +1,3 @@
+<view class="game-page">
+    <canvas bindtouchstart="onCanvasTouch" class="scene-canvas" id="battleCanvas" type="2d"></canvas>
+</view>

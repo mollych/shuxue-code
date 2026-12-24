@@ -1,0 +1,90 @@
+<view class="s03-screen {{metric.landscape?'s03-landscape':''}} {{metric.padPortrait?'s03-pad':''}} {{metric.compact?'s03-compact':''}} {{metric.shortLandscape?'s03-short-landscape':''}} {{reduceMotion?'s03-reduced':''}}">
+    <image binderror="onArtError" bindload="onArtLoad" class="s03-painted" mode="scaleToFill" src="{{metric.background}}" style="left:{{metric.art.x}}px;top:{{metric.art.y}}px;width:{{metric.art.width}}px;height:{{metric.art.height}}px;"></image>
+    <view class="s03-art-notice" wx:if="{{artError}}">
+        <text>场景正在休息</text>
+        <button bindtap="onArtRetry">重试图片</button>
+    </view>
+    <view class="s03-nav" style="top:{{metric.top+4}}px;">
+        <button bindtap="onBack" class="s03-small">‹ 返回</button>
+        <button bindtap="onHome" class="s03-small">⌂ 小岛</button>
+    </view>
+    <block wx:if="{{!view.finished}}">
+        <view class="s03-prompt" style="left:{{metric.prompt.x}}px;top:{{metric.prompt.y}}px;width:{{metric.prompt.width}}px;height:{{metric.prompt.height}}px;">
+            <text>{{view.task}}</text>
+            <button ariaLabel="重听任务" bindtap="onRepeat">♪</button>
+        </view>
+        <view class="s03-board" style="left:{{metric.board.x}}px;top:{{metric.board.y}}px;width:{{metric.board.width}}px;height:{{metric.board.height}}px;">
+            <view class="s03-progress">
+                <text>森林小剧场</text>
+                <view class="s03-dots">
+                    <view class="s03-dot {{item.done?'s03-dot-done':item.active?'s03-dot-active':''}}" wx:for="{{view.rounds}}" wx:key="id"></view>
+                </view>
+                <text>{{view.round}} / 4</text>
+            </view>
+            <scroll-view bindscroll="onSceneScroll" scrollY="{{!drag}}" style="position:absolute;top:0;width:100%;height:{{metric.board.height-78}}px;">
+                <view style="position:relative;height:{{view.sceneHeight}}px;">
+                    <text style="position:absolute;top:{{view.emptyAnimals?30:100}}px;left:12px;" wx:if="{{view.emptyAnimals||view.emptyChairs}}">{{view.emptyAnimals?'小动物：0 只':''}} {{view.emptyChairs?'座位：0 个':''}}</text>
+                    <view ariaLabel="{{item.occupied?'已有动物的座位':'空座位'}}" bindtap="onChairTap" class="s03-chair {{selected>=0&&!item.occupied?'s03-chair-open':''}}" data-id="{{item.id}}" role="button" style="left:{{item.x}}px;top:{{item.y}}px;width:{{item.width}}px;height:{{item.height}}px;" wx:for="{{view.chairs}}" wx:key="id">
+                        <image binderror="onSpriteError" mode="aspectFit" src="{{view.chair}}" wx:if="{{view.chair&&!spriteError}}"></image>
+                        <text class="s03-fallback-chair" wx:else>🪑</text>
+                    </view>
+                    <view ariaLabel="{{item.id+1}}号小动物{{item.seated?'，已入座':''}}" bindtouchcancel="onTouchCancel" bindtouchend="onAnimalEnd" bindtouchstart="onAnimalStart" catchtouchmove="onAnimalMove" class="s03-animal {{selected===item.id?'s03-selected':''}} {{item.seated?'s03-seated':''}} {{drag&&drag.id===item.id?'s03-drag-source':''}}" data-id="{{item.id}}" role="button" style="left:{{item.x}}px;top:{{item.y}}px;width:{{item.width}}px;height:{{item.height}}px;" wx:for="{{view.animals}}" wx:key="id">
+                        <image binderror="onSpriteError" mode="aspectFit" src="{{view.animal}}" wx:if="{{view.animal&&!spriteError}}"></image>
+                        <text class="s03-fallback-animal" wx:else>🐰</text>
+                        <text class="s03-badge s03-badge-{{item.id}}">{{item.id+1}}</text>
+                    </view>
+                    <view class="s03-drag-ghost" style="left:{{drag.x}}px;top:{{drag.y}}px;width:{{drag.size}}px;height:{{drag.size}}px;" wx:if="{{drag}}">
+                        <image mode="aspectFit" src="{{view.animal}}" wx:if="{{view.animal&&!spriteError}}"></image>
+                        <text class="s03-fallback-animal" wx:else>🐰</text>
+                    </view>
+                    <view class="s03-hand" style="left:{{view.hand.x}}px;top:{{view.hand.y}}px;--hand-x:{{view.hand.dx}}px;--hand-y:{{view.hand.dy}}px;" wx:if="{{guide&&!view.ready&&!view.done}}">☝</view>
+                </view>
+            </scroll-view>
+            <view class="s03-answer-panel">
+                <view class="s03-success" wx:if="{{view.done}}">
+                    <text>配对成功！</text>
+                    <button bindtap="onNext" class="s03-primary">{{view.round===4?'领取星星':'下一关'}} ➜</button>
+                </view>
+                <view class="s03-choices" wx:elif="{{view.ready}}">
+                    <button bindtap="onAnswer" class="s03-choice s03-choice-{{item.value}}" data-value="{{item.value}}" wx:for="{{view.choices}}" wx:key="value">
+                        <view class="s03-choice-picture">
+                            <image class="s03-choice-chair" mode="aspectFit" src="{{view.chair}}" wx:if="{{item.value!=='less'&&!spriteError}}"></image>
+                            <image class="s03-choice-animal" mode="aspectFit" src="{{view.animal}}" wx:if="{{item.value!=='more'&&!spriteError}}"></image>
+                            <text wx:if="{{spriteError}}">{{item.value==='more'?'🪑':item.value==='less'?'🐰':'✓'}}</text>
+                        </view>
+                        <text>{{item.label}}</text>
+                    </button>
+                </view>
+                <view class="s03-direction" wx:else>
+                    <text>{{selected>=0?'点空座，请它坐下':'点动物 → 点空座'}}</text>
+                    <text class="s03-subtle">也可以把动物拖到椅子上</text>
+                </view>
+            </view>
+        </view>
+    </block>
+    <view class="s03-utils" style="bottom:{{metric.bottom+10}}px;">
+        <button bindtap="onHint" class="s03-small" wx:if="{{!view.finished}}">☝ 提示</button>
+        <button bindtap="onReset" class="s03-small" wx:if="{{!view.finished&&!view.done}}">↻ 重摆</button>
+        <button bindtap="onSound" class="s03-small">{{sound?'♪ 声音':'♪ 静音'}}</button>
+        <button bindtap="onParent" class="s03-small">家长</button>
+    </view>
+    <text class="s03-storage" wx:if="{{storageNotice}}">{{storageNotice}}</text>
+    <view catchtouchmove="noop" class="s03-mask" wx:if="{{view.finished}}">
+        <view class="s03-modal">
+            <text class="s03-prize">🌟</text>
+            <text class="s03-modal-title">配对小能手！</text>
+            <text class="s03-modal-copy">四关完成，小动物都谢谢你！</text>
+            <button bindtap="onAgain" class="s03-primary">再玩一次</button>
+            <button bindtap="onHome" class="s03-secondary">回到小岛</button>
+        </view>
+    </view>
+    <view catchtouchmove="noop" class="s03-mask s03-parent" wx:if="{{parentOpen}}">
+        <view class="s03-modal">
+            <button bindtap="onParent" class="s03-close s03-small">关闭 ✕</button>
+            <text class="s03-modal-title">陪孩子一一配对</text>
+            <text class="s03-modal-copy">一个座位坐一只小动物。先把能坐下的动物安排好，再观察：刚刚好、有空座，还是不够坐？点已入座的动物，也能换到空座。</text>
+            <button bindtap="onVoice" class="s03-secondary">任务语音：{{voice?'开':'关'}}</button>
+            <button bindtap="onReduceMotion" class="s03-secondary">{{reduceMotion?'开启动画':'减少动画'}}</button>
+        </view>
+    </view>
+</view>

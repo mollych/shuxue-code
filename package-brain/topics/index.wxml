@@ -1,0 +1,44 @@
+<scroll-view scrollY class="topics orchard">
+    <view class="orchard-content">
+        <view class="orchard-header">
+            <text class="orchard-title">{{mode==='whole'?'选一关，试试看':mode==='single'?'点星星，选一关':'选一项本领'}}</text>
+            <view ariaLabel="已点亮 {{lit}} 颗星，共 {{total}} 颗" class="orchard-progress" wx:if="{{mode==='single'||mode==='whole'}}">
+                <image mode="aspectFit" src="{{litStar}}"></image>
+                <text>{{lit}} / {{total}}</text>
+            </view>
+            <text class="round-size" wx:else>{{mode==='potential'?'每 4 题难一点':'每次练 20 题'}}</text>
+        </view>
+        <view class="orchard-grid" wx:if="{{mode==='whole'}}">
+            <view ariaLabel="{{item.name}}{{item.passed?' 已通过':''}}" bindtap="start" class="world" data-level="{{item.level}}" hoverClass="press" role="button" wx:for="{{worlds}}" wx:key="level">
+                <image class="portrait" mode="aspectFill" src="{{item.image}}"></image>
+                <view class="card-label">
+                    <image mode="aspectFit" src="{{item.passed?litStar:unlitStar}}"></image>
+                    <text>{{item.name}}</text>
+                </view>
+            </view>
+        </view>
+        <view class="sheet {{mode==='single'?'challenge':''}}" wx:else>
+            <view class="columns">
+                <view class="heading" wx:for="{{groups}}" wx:key="*this">
+                    <text>{{item}}</text>
+                </view>
+            </view>
+            <view class="row" wx:for="{{rows}}" wx:for-item="row" wx:key="id">
+                <view class="cell" wx:for="{{row.cells}}" wx:for-item="skill" wx:key="id">
+                    <view ariaLabel="{{skill.name}}{{mode==='single'?' 第一关':''}}" bindtap="start" class="skill" data-id="{{skill.id}}" hoverClass="skill-press" role="button">
+                        <image class="medal" mode="aspectFit" src="{{skill.iconUrl}}"></image>
+                        <text>{{skill.name}}</text>
+                        <view class="chevron" wx:if="{{mode!=='single'}}"></view>
+                    </view>
+                    <view class="stars" wx:if="{{mode==='single'}}">
+                        <view ariaLabel="{{skill.name}} {{item.name}}{{item.passed?' 已通过':''}}" bindtap="start" class="level" data-id="{{skill.id}}" data-level="{{item.level}}" hoverClass="level-press" role="button" wx:for="{{skill.stars}}" wx:key="level">
+                            <image class="star" mode="aspectFit" src="{{item.passed?litStar:unlitStar}}"></image>
+                            <text>{{item.level}}</text>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="tip" wx:if="{{mode==='single'}}">每关 20 题，全部一次答对就能点亮星星。</view>
+    </view>
+</scroll-view>

@@ -1,0 +1,153 @@
+<view class="workshop" wx:if="{{s}}">
+    <view class="tools">
+        <view class="levels">
+            <button bindtap="level" class="level {{!s.challenge?'selected':''}}" data-value="0">试一试</button>
+            <button bindtap="level" class="level {{s.challenge?'selected':''}}" data-value="1">小挑战</button>
+        </view>
+        <button ariaLabel="{{voiceFailed?'语音加载失败，点此重试':'重听语音提示'}}" bindtap="listen" class="listen {{voiceState?'listen--active':''}}">
+            <image class="sound-icon" src="../art/speaker.svg"></image>{{voiceFailed?'点我重试':voiceState==='loading'?'加载中':voiceState==='playing'?'播放中':'听提示'}}</button>
+    </view>
+    <view class="activity">
+        <view class="activity-head">
+            <view class="eyebrow">
+                <view class="mark-dot"></view>身边的数学</view>
+            <view ariaLabel="第{{s.round}}题，共三题" class="round">
+                <view class="pip {{item<=s.round?'lit':''}}" wx:for="{{rounds}}" wx:key="*this"></view>{{s.round}} / 3</view>
+        </view>
+        <view class="question">{{s.question}}</view>
+        <view class="surface life-board board--{{s.mode}}">
+            <block wx:if="{{s.mode==='capacity'}}">
+                <view class="bench-caption">
+                    <view class="little-cup"></view>每次用同一只小杯<text class="prediction" wx:if="{{s.guessLabel}}">我猜{{s.guessLabel}}</text>
+                </view>
+                <view class="jug-row">
+                    <button ariaLabel="{{jug.name}}，{{s.phase==='guess'?'先猜哪把壶装得多':jug.filled===jug.capacity?'已经倒满':'点一下倒入一杯'}}" bindtap="interact" class="jug-button" data-action="pour" data-value="{{index}}" wx:for="{{s.jars}}" wx:for-item="jug" wx:key="name">
+                        <view class="jug-pad">
+                            <view class="jug" style="height:{{jug.height}}px;width:{{jug.width}}px;">
+                                <view class="jug-handle"></view>
+                                <view class="jug-inner">
+                                    <view class="water" style="height:{{jug.percent}}%;"></view>
+                                    <view class="glass-shine"></view>
+                                </view>
+                            </view>
+                        </view>
+                        <view class="jug-label">{{jug.name}}<text class="pour-add" wx:if="{{s.phase==='pour'&&jug.filled<jug.capacity}}">＋</text>
+                        </view>
+                        <view class="drop-row">
+                            <view class="drop" wx:for="{{jug.drops}}" wx:for-item="drop" wx:key="*this"></view>
+                        </view>
+                    </button>
+                </view>
+                <view class="scene-caption">{{s.phase==='guess'?'先猜一猜，等会儿动手验证':s.phase==='pour'?'点水壶，加一小杯':'每滴水代表倒过的一小杯'}}</view>
+            </block>
+            <block wx:elif="{{s.mode==='shape'}}">
+                <view class="cottage" wx:if="{{!s.challenge}}">
+                    <view class="roof"></view>
+                    <view class="cottage-wall">
+                        <view class="window-shape piece-{{s.shape}} {{s.done?'installed':''}}" style="transform:rotate({{s.windowAngle}}deg);">
+                            <view class="window-core piece-{{s.shape}}"></view>
+                        </view>
+                        <view class="door"></view>
+                    </view>
+                    <view class="lawn"></view>
+                </view>
+                <view class="puzzle-pair" wx:else>
+                    <view class="piece-station">
+                        <view class="quilt-square">
+                            <view class="patch fixed" style="transform:rotate({{s.fixed*90}}deg);"></view>
+                            <view class="patch {{s.done?'joined':'overlap'}}" style="transform:rotate({{s.turn*90}}deg);" wx:if="{{s.preview}}"></view>
+                        </view>
+                        <text>要拼的{{s.pieceName}}</text>
+                    </view>
+                    <view class="piece-station">
+                        <view class="loose-square">
+                            <view class="patch loose" style="transform:rotate({{s.turn*90}}deg);"></view>
+                        </view>
+                        <text>可以转动的拼片</text>
+                    </view>
+                </view>
+                <view class="scene-caption">{{s.challenge?'让两条斜边贴在一起':'看看窗框的边和角'}}</view>
+            </block>
+            <block wx:elif="{{s.mode==='clock'}}">
+                <view class="time-scene">
+                    <view ariaLabel="模拟钟面" class="dial">
+                        <text class="dial-number" style="left:{{item.x}}%;top:{{item.y}}%;" wx:for="{{clockNumbers}}" wx:key="n">{{item.n}}</text>
+                        <view class="arm" style="transform:rotate({{s.hourAngle}}deg);">
+                            <view class="short-hand"></view>
+                        </view>
+                        <view class="arm" style="transform:rotate({{s.minuteAngle}}deg);">
+                            <view class="long-hand"></view>
+                        </view>
+                        <view class="pin"></view>
+                    </view>
+                    <view class="time-ticket">
+                        <text class="ticket-tag">小熊的日程</text>
+                        <image class="schedule-pic" mode="aspectFit" src="../art/{{s.art}}.svg"></image>
+                        <text class="ticket-name">{{s.sceneName}}</text>
+                        <text class="time-text" wx:if="{{s.challenge}}">{{s.targetLabel}}</text>
+                    </view>
+                </view>
+                <view class="scene-caption">
+                    <text class="key-short"></text>短针看小时　<text class="key-long"></text>长针看分钟</view>
+            </block>
+            <block wx:else>
+                <view class="awning"></view>
+                <view class="market-counter">
+                    <image class="product" mode="aspectFit" src="../art/{{s.scene}}.svg"></image>
+                    <view class="price-tag">
+                        <text class="product-name">{{s.sceneName}}</text>
+                        <view>
+                            <text class="price">{{s.price}}</text>元</view>
+                    </view>
+                    <view class="customer-note" wx:if="{{s.challenge}}">
+                        <text>顾客给了</text>
+                        <text>10 元</text>
+                    </view>
+                </view>
+                <view class="tray">
+                    <view class="tray-head">
+                        <text>{{s.challenge?'找零托盘':'付款托盘'}}</text>
+                        <text>共 {{s.total}} 元</text>
+                    </view>
+                    <view class="tray-money">
+                        <text class="empty-tray" wx:if="{{!s.money.length}}">从下方钱包取钱</text>
+                        <view class="tender tender-{{item.value}}" wx:for="{{s.money}}" wx:key="id">{{item.value}}元</view>
+                    </view>
+                </view>
+            </block>
+        </view>
+        <view class="bench-tools" wx:if="{{!s.done&&s.mode==='shape'&&s.challenge}}">
+            <button bindtap="interact" class="tool-btn rotate" data-action="turn">↻　转一下</button>
+        </view>
+        <view class="bench-tools clock-tools" wx:if="{{!s.done&&s.mode==='clock'&&s.challenge}}">
+            <button bindtap="interact" class="tool-btn" data-action="advance" data-value="-1">退半小时</button>
+            <button bindtap="interact" class="tool-btn" data-action="advance" data-value="1">进半小时</button>
+            <button bindtap="interact" class="tool-btn" data-action="advance" data-value="2">进一小时</button>
+        </view>
+        <view class="wallet" wx:if="{{s.mode==='shop'&&!s.done}}">
+            <button bindtap="interact" class="wallet-btn" data-action="coin" data-value="1">
+                <view class="tender tender-1">1元</view>
+                <text>放一枚</text>
+            </button>
+            <button bindtap="interact" class="wallet-btn" data-action="coin" data-value="5">
+                <view class="tender tender-5">5元</view>
+                <text>放一张</text>
+            </button>
+            <button bindtap="interact" class="undo" data-action="undo" disabled="{{!s.money.length}}">↶ 撤回</button>
+        </view>
+    </view>
+    <view ariaLive="polite" class="hint {{s.done?'hint--done':s.warn?'hint--try':''}}">
+        <view class="hint-icon">{{s.done?'✓':s.warn?'↺':'✧'}}</view>
+        <view>
+            <view class="hint-title">{{s.done?'发现啦':s.warn?'再试一试':'动手小提示'}}</view>
+            <text>{{s.hint}}</text>
+        </view>
+    </view>
+    <view class="answers" wx:if="{{!s.done&&s.choices.length&&(s.mode!=='capacity'||s.phase!=='pour')}}">
+        <button bindtap="interact" class="answer" data-action="answer" data-value="{{item.value}}" wx:for="{{s.choices}}" wx:key="value">
+            <view class="answer-shape piece-{{item.value}}" wx:if="{{s.mode==='shape'}}"></view>{{item.label}}</button>
+    </view>
+    <button bindtap="interact" class="next" data-action="join" wx:elif="{{!s.done&&s.mode==='shape'&&s.challenge}}">拼上去</button>
+    <button bindtap="interact" class="next" data-action="check" wx:elif="{{!s.done&&(s.mode==='shop'||s.mode==='clock'&&s.challenge)}}">{{s.mode==='clock'?'拨好了':s.challenge?'找好了':'付好了'}}</button>
+    <button bindtap="next" class="next" wx:if="{{s.done}}">{{s.round===3?'再玩一组':'下一题'}}　→</button>
+</view>

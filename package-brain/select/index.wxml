@@ -1,0 +1,36 @@
+<scroll-view scrollY class="paper">
+    <view class="sheet">
+        <view class="lead">
+            <view class="grow">
+                <view class="title">{{mode==='whole'?'沿着山路去灯塔':'选一个小站'}}</view>
+                <view class="sub">{{choice.tip}}</view>
+            </view>
+            <image class="art" mode="aspectFit" src="{{post[choice.art]}}"></image>
+        </view>
+        <view class="trail" wx:if="{{mode==='whole'}}">
+            <view bindtap="start" class="world" data-level="{{item.level}}" role="button" wx:for="{{worlds}}" wx:key="level">
+                <view class="num {{item.passed?'red':''}}">{{item.passed?'✓':item.level}}</view>
+                <view class="grow">{{item.name}}</view>
+                <text class="state">{{item.passed?'已集章':'20 封信'}}</text>
+                <text class="more">›</text>
+            </view>
+        </view>
+        <block wx:else>
+            <view class="tabs">
+                <view bindtap="switchArea" class="tab {{active===index?'active':''}}" data-index="{{index}}" role="button" wx:for="{{districts}}" wx:key="*this">{{item}}</view>
+            </view>
+            <view class="station" wx:for="{{rows[active].cells}}" wx:for-item="station" wx:key="id">
+                <view bindtap="open" class="skill" data-id="{{station.id}}" role="button">
+                    <view class="num">{{station.id+1}}</view>
+                    <view class="grow">{{station.name}}<view class="sub">{{station.skill}}</view>
+                    </view>
+                    <text class="state" wx:if="{{mode==='single'}}">{{station.count}} / 6 枚</text>
+                    <text class="more">{{mode==='single'?expanded===station.id?'−':'+':'›'}}</text>
+                </view>
+                <view class="levels" wx:if="{{mode==='single'&&expanded===station.id}}">
+                    <view ariaLabel="第{{item.level}}关 {{item.passed?'已集章':''}}" bindtap="start" class="level {{item.passed?'red':''}}" data-id="{{station.id}}" data-level="{{item.level}}" role="button" wx:for="{{station.stops}}" wx:key="level">{{item.level}}</view>
+                </view>
+            </view>
+        </block>
+    </view>
+</scroll-view>

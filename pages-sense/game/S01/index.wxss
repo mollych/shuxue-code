@@ -1,0 +1,67 @@
+/* pages-sense/game/S01/index.wxss */
+body{background:#d1e8b6;color:#634221;font-family:-apple-system,BlinkMacSystemFont,PingFang SC,Microsoft YaHei,sans-serif;height:100%;overflow:hidden}
+.s01-screen,.s01-screen wx-button,.s01-screen wx-canvas,.s01-screen wx-image,.s01-screen wx-view{box-sizing:border-box}
+.s01-screen{height:100%;inset:0;overflow:hidden;position:fixed;width:100%}
+.s01-pad-portrait .s01-count,.s01-pad-portrait .s01-task{font-size:22px}
+.s01-pad-portrait .s01-support{font-size:15px}
+.s01-painted{display:block;position:absolute}
+.s01-screen wx-button{-webkit-align-items:center;align-items:center;border:0;display:-webkit-flex;display:flex;font-size:15px;font-weight:700;-webkit-justify-content:center;justify-content:center;line-height:1.2;margin:0;min-height:44px;min-width:44px;padding:0 12px}
+.s01-screen wx-button::after{border:0}
+.s01-home,.s01-nav{position:absolute;z-index:8}
+.s01-screen .s01-small{background:rgba(255,251,232,.94);border:1px solid #d6b477;border-radius:16px;box-shadow:0 3px 0 rgba(110,71,29,.18);color:#654322}
+.s01-bubble{-webkit-align-items:center;align-items:center;display:-webkit-flex;display:flex;gap:4px;position:absolute;z-index:6}
+.s01-task{color:#624123;-webkit-flex:1;flex:1;font-size:17px;font-weight:800;line-height:1.35;min-width:0;text-align:center}
+.s01-spoken-char{border-radius:5px}
+.s01-speaking{background:#ffdb73;box-shadow:0 2px 0 #dcaa35;color:#9a4c08}
+.s01-screen .s01-voice{background:#e3eed1;border-radius:50%;color:#557b3a;-webkit-flex:0 0 44px;flex:0 0 44px;font-size:25px;height:44px;padding:0;width:44px}
+.s01-board{-webkit-flex-direction:column;flex-direction:column;padding:0 2px;position:absolute;z-index:4}
+.s01-board,.s01-progress{display:-webkit-flex;display:flex}
+.s01-progress{-webkit-align-items:center;align-items:center;color:#9a7247;-webkit-flex:0 0 26px;flex:0 0 26px;font-size:13px;font-weight:700;gap:12px;height:26px;-webkit-justify-content:center;justify-content:center}
+.s01-progress-dots{display:-webkit-flex;display:flex;gap:6px}
+.s01-progress-dot{background:#e4d4b1;border-radius:50%;height:8px;width:8px}
+.s01-progress-dot.done{background:#83aa52}
+.s01-progress-dot.active{background:#e9b23f;box-shadow:0 0 0 2px #fff8dc}
+.s01-scene{-webkit-flex:1;flex:1;min-height:96px;position:relative}
+.s01-canvas{display:block;height:100%;inset:0;position:absolute;width:100%}
+.s01-answer-panel{-webkit-flex:0 0 102px;flex:0 0 102px;min-height:102px}
+.s01-answer-panel,.s01-success,.s01-tapping{display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-justify-content:center;justify-content:center}
+.s01-success,.s01-tapping{-webkit-align-items:center;align-items:center;gap:7px}
+.s01-count{font-size:18px;font-weight:700}
+.s01-number{color:#ce8b22;font-size:28px;padding:0 5px}
+.s01-support{color:#987343;font-size:12px}
+.s01-choice{display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;gap:7px}
+.s01-question-label{font-size:15px;font-weight:700;line-height:22px;text-align:center}
+.s01-answer-cards{display:-webkit-flex;display:flex;gap:10px;-webkit-justify-content:center;justify-content:center}
+.s01-screen .s01-card{border:2px solid #fff7dd;border-radius:18px;box-shadow:inset 0 3px 0 #fff9,0 4px 0 #a36b3230;-webkit-flex:1;flex:1;font-size:34px;height:62px;max-width:116px;min-width:44px}
+.s01-card-blue{background:linear-gradient(#d4edee,#a1d3de);color:#2f6878}
+.s01-card-gold{background:linear-gradient(#ffe9aa,#edc469);color:#80531b}
+.s01-card-pink{background:linear-gradient(#f9d9bc,#eab094);color:#8e5136}
+.s01-screen .s01-next{background:linear-gradient(#a3c775,#739e4e);border:2px solid #eef7d2;border-radius:17px;box-shadow:0 3px 0 #587a3e;color:#fffef0;font-size:18px;min-height:48px;min-width:150px;padding:10px 24px}
+.s01-success-label{color:#648340;font-size:17px;font-weight:800}
+.s01-util-row{display:-webkit-flex;display:flex;gap:8px;-webkit-justify-content:center;justify-content:center;left:0;padding:0 8px;position:absolute;right:0;z-index:8}
+.s01-screen .s01-util-row wx-button{font-size:13px;padding:0 10px}
+.s01-canvas-error,.s01-loading{-webkit-align-items:center;align-items:center;background:#fff7e9e8;border-radius:16px;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;font-size:16px;gap:10px;inset:0;-webkit-justify-content:center;justify-content:center;position:absolute}
+.s01-screen .s01-retry{background:#8faf64;border-radius:12px;color:#fff}
+.s01-modal-mask,.s01-parent-mask{-webkit-align-items:center;align-items:center;background:rgba(46,65,32,.36);display:-webkit-flex;display:flex;inset:0;-webkit-justify-content:center;justify-content:center;padding:18px;position:absolute;z-index:20}
+.s01-parent-mask{z-index:30}
+.s01-modal{-webkit-align-items:stretch;align-items:stretch;background:#fff9e9;border:5px solid #d6ab6e;border-radius:28px;box-shadow:0 12px 40px #34482033;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;gap:14px;max-height:92%;max-width:420px;overflow-y:auto;padding:22px;text-align:center;width:100%}
+.s01-prize{font-size:64px}
+.s01-modal-title{color:#72502d;font-size:23px;font-weight:800}
+.s01-modal-desc{color:#88714e;font-size:15px;line-height:1.65}
+.s01-parent-close{-webkit-align-self:flex-end;align-self:flex-end}
+.s01-screen .s01-secondary{background:#e7eed5;border-radius:14px;color:#557540;font-size:16px;min-height:48px}
+.s01-pad-landscape .s01-task{font-size:24px}
+.s01-pad-landscape .s01-answer-panel{-webkit-flex-basis:110px;flex-basis:110px;min-height:110px}
+.s01-pad-landscape .s01-card{font-size:38px;height:66px;max-width:140px}
+.s01-pad-landscape .s01-progress{font-size:15px}
+.s01-pad-landscape .s01-question-label{font-size:18px}
+.s01-pad-landscape .s01-util-row{gap:14px}
+.s01-pad-landscape .s01-util-row wx-button{font-size:15px;padding:0 18px}
+.s01-compact .s01-task{font-size:14px}
+.s01-compact .s01-answer-panel{-webkit-flex-basis:94px;flex-basis:94px;min-height:94px}
+.s01-compact .s01-card{font-size:30px;height:56px}
+.s01-compact .s01-progress{-webkit-flex-basis:22px;flex-basis:22px;height:22px}
+.s01-compact .s01-support{font-size:11px}
+.s01-art-notice{background:#fff7df;border-radius:16px;bottom:70px;color:#644626;font-size:14px;left:15%;padding:8px;position:absolute;text-align:center;width:70%;z-index:5}
+.s01-art-notice wx-button{background:#e0edbd;display:inline-block;font-size:14px;line-height:2;margin-left:8px}
+

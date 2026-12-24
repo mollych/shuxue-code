@@ -1,0 +1,7 @@
+/* package-memory/number/index.wxss */
+body{background:#fff3e0}
+.stage,.stage-wrap{height:100vh;width:100vw}
+.stage{display:block}
+.fallback{-webkit-align-items:center;align-items:center;color:#b07a44;display:-webkit-flex;display:flex;font-size:15px;inset:0;-webkit-justify-content:center;justify-content:center;position:absolute}
+@media (min-width:768px) and (min-height:500px){.fallback{font-size:20px}
+}
