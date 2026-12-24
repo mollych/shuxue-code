@@ -1,3 +1,18 @@
+// __DECOMP_FIX__: 微信开发者工具默认 envVersion=develop，ApiUrl 解析为空导致
+// 请求 URL 退化为相对路径 /api/... 并被补全到本地 127.0.0.1:<port>。
+// 强制以 release 环境解析运行时配置，与 PC 微信线上运行保持一致。
+(function () {
+    try {
+        if (typeof wx !== "undefined" && typeof wx.getAccountInfoSync === "function") {
+            var __origInfo = wx.getAccountInfoSync;
+            wx.getAccountInfoSync = function () {
+                var __i = __origInfo.apply(this, arguments);
+                if (__i && __i.miniProgram) __i.miniProgram.envVersion = "release";
+                return __i;
+            };
+        }
+    } catch (__e) {}
+})();
 // __DECOMP_FIX__: VM 裸名 require 转相对路径
 (function () {
     try {
@@ -21,6 +36,33 @@
 })();
 // __DECOMP_FIX__: 静态引入，确保编译器把 crypto-js 纳入模块表（ignoreDevUnusedFiles 下必需）
 try { require("./crypto-js.js"); } catch (__e0) {}
+// __DECOMP_PRELOAD_BABEL_HELPERS__
+// 静态字面量 require：确保编译器把 @babel/runtime/helpers 下所有 helper 纳入模块表，
+// 供 VM 字节码内的动态 require（如 "../@babel/runtime/helpers/toArray.js"）命中。
+try { require("./@babel/runtime/helpers/Arrayincludes.js"); } catch (__e) {}
+try { require("./@babel/runtime/helpers/Objectentries.js"); } catch (__e) {}
+try { require("./@babel/runtime/helpers/Objectvalues.js"); } catch (__e) {}
+try { require("./@babel/runtime/helpers/arrayLikeToArray.js"); } catch (__e) {}
+try { require("./@babel/runtime/helpers/arrayWithHoles.js"); } catch (__e) {}
+try { require("./@babel/runtime/helpers/arrayWithoutHoles.js"); } catch (__e) {}
+try { require("./@babel/runtime/helpers/asyncToGenerator.js"); } catch (__e) {}
+try { require("./@babel/runtime/helpers/classCallCheck.js"); } catch (__e) {}
+try { require("./@babel/runtime/helpers/createClass.js"); } catch (__e) {}
+try { require("./@babel/runtime/helpers/createForOfIteratorHelper.js"); } catch (__e) {}
+try { require("./@babel/runtime/helpers/defineProperty.js"); } catch (__e) {}
+try { require("./@babel/runtime/helpers/iterableToArray.js"); } catch (__e) {}
+try { require("./@babel/runtime/helpers/iterableToArrayLimit.js"); } catch (__e) {}
+try { require("./@babel/runtime/helpers/nonIterableRest.js"); } catch (__e) {}
+try { require("./@babel/runtime/helpers/nonIterableSpread.js"); } catch (__e) {}
+try { require("./@babel/runtime/helpers/objectSpread2.js"); } catch (__e) {}
+try { require("./@babel/runtime/helpers/regeneratorRuntime.js"); } catch (__e) {}
+try { require("./@babel/runtime/helpers/slicedToArray.js"); } catch (__e) {}
+try { require("./@babel/runtime/helpers/toArray.js"); } catch (__e) {}
+try { require("./@babel/runtime/helpers/toConsumableArray.js"); } catch (__e) {}
+try { require("./@babel/runtime/helpers/toPrimitive.js"); } catch (__e) {}
+try { require("./@babel/runtime/helpers/toPropertyKey.js"); } catch (__e) {}
+try { require("./@babel/runtime/helpers/typeof.js"); } catch (__e) {}
+try { require("./@babel/runtime/helpers/unsupportedIterableToArray.js"); } catch (__e) {}
 // __DECOMP_PRELOAD_HASH_MODULES__
 // 静态字面量 require：强制微信编译器把根目录哈希模块纳入模块表，
 // 供 VM 字节码内的动态 require 命中（try/catch 防止顶层执行副作用中断）。
