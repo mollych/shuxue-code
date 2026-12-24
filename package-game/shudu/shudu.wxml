@@ -53,7 +53,7 @@
                 <view bindtap="showOptionFun" class="option">
                     <image src="../static/images/ic_lightbulb_outline_white_24dp_2x.png"></image>
                 </view>
-                <view class="title">口算数感天天练--轻巧数独</view>
+                <view class="title">数感天天练--轻巧数独</view>
             </view>
             <view class="sudoku">
                 <view class="pauseShow" wx:if="{{toolTip.type==='pause'}}">PAUSE..</view>

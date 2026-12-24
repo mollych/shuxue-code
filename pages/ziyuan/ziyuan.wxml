@@ -45,7 +45,7 @@
         </block>
         <block wx:elif="{{guide==='favorite'&&added}}">
             <view class="guide-title">已添加到我的小程序</view>
-            <view class="guide-note">在微信聊天列表下拉，就能在「我的小程序」里找到口算数感天天练。</view>
+            <view class="guide-note">在微信聊天列表下拉，就能在「我的小程序」里找到数感天天练。</view>
         </block>
         <block wx:else>
             <view class="guide-title">{{guide==='favorite'?'添加到我的小程序':'添加到桌面'}}</view>

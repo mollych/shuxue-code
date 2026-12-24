@@ -1,5 +1,5 @@
 {
-    "navigationBarTitleText": "口算数感天天练",
+    "navigationBarTitleText": "数感天天练",
     "navigationBarBackgroundColor": "#69B86B",
     "usingComponents": {
         "my-top-tip": "/components/my-top-tip/my-top-tip"
