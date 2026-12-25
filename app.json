@@ -23,27 +23,15 @@
         "list": [
             {
                 "pagePath": "pages/index/index",
-                "text": "我的首页",
+                "text": "首页",
                 "iconPath": "static/my/home.png",
                 "selectedIconPath": "static/my/home-active.png"
             },
             {
                 "pagePath": "pages/zujuan/zujuan",
-                "text": "口算出题",
+                "text": "出题",
                 "iconPath": "static/my/ziliao.png",
                 "selectedIconPath": "static/my/ziliao-active.png"
-            },
-            {
-                "pagePath": "pages/pk-home/index",
-                "text": "PK对战",
-                "iconPath": "static/my/yy.png",
-                "selectedIconPath": "static/my/yy-active.png"
-            },
-            {
-                "pagePath": "pages/ziyuan/ziyuan",
-                "text": "应用推荐",
-                "iconPath": "static/my/yy.png",
-                "selectedIconPath": "static/my/yy-active.png"
             }
         ]
     },

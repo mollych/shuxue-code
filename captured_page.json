@@ -1,0 +1,185 @@
+{
+  "data": {
+    "subjects": [
+      {
+        "id": "chinese",
+        "title": "语文",
+        "type": "app",
+        "appId": "wxc501ae2239fdde30",
+        "path": "pages/index/index"
+      },
+      {
+        "id": "math",
+        "title": "数学",
+        "current": true
+      },
+      {
+        "id": "english",
+        "title": "英语",
+        "type": "app",
+        "appId": "wxf7ee41b04a07cc7b",
+        "path": "pages/index/index"
+      }
+    ],
+    "menuRows": [
+      [
+        {
+          "id": "static",
+          "name": "数感启蒙",
+          "subtitle": "数数、加减与测量",
+          "kind": "legacy",
+          "url": "/pages-static/pages/index/index",
+          "background": "#1CBBB4",
+          "image": "/static/images/sm.png",
+          "wide": false,
+          "enabled": true
+        },
+        {
+          "id": "brain-practice",
+          "name": "启蒙智力练习",
+          "subtitle": "20项能力训练",
+          "kind": "game",
+          "url": "/package-brain/practice/index",
+          "background": "#62B6F5",
+          "image": "/static/images/ym.png",
+          "wide": false
+        }
+      ],
+      [
+        {
+          "id": "math-island",
+          "name": "数学奇妙岛",
+          "subtitle": "闯关探索，快乐学数学",
+          "kind": "game",
+          "url": "/pages-sense/pages/home/index",
+          "background": "#1CBBB4",
+          "image": "/static/images/sm.png",
+          "wide": false
+        },
+        {
+          "id": "0",
+          "name": "幼小衔接",
+          "kind": "practice",
+          "url": "/pages-lianxi/shuxue/list?id=0",
+          "subtitle": "加减",
+          "background": "#39b54a",
+          "image": "/static/images/ym.png",
+          "wide": false
+        }
+      ],
+      [
+        {
+          "id": "1",
+          "name": "一年级",
+          "kind": "practice",
+          "url": "/pages-lianxi/shuxue/list?id=1",
+          "subtitle": "加减",
+          "background": "#FDB93E",
+          "image": "/static/images/zt.png",
+          "wide": false
+        },
+        {
+          "id": "2",
+          "name": "二年级",
+          "kind": "practice",
+          "url": "/pages-lianxi/shuxue/list?id=2",
+          "subtitle": "加减乘除",
+          "background": "#1CBBB4",
+          "image": "/static/images/sd.png",
+          "wide": false
+        }
+      ],
+      [
+        {
+          "id": "3",
+          "name": "三年级",
+          "kind": "practice",
+          "url": "/pages-lianxi/shuxue/list?id=3",
+          "subtitle": "加减乘除",
+          "background": "#62B6F5",
+          "image": "/static/images/zt.png",
+          "wide": false
+        },
+        {
+          "id": "4",
+          "name": "四年级",
+          "kind": "practice",
+          "url": "/pages-lianxi/shuxue/list?id=4",
+          "subtitle": "加减乘除",
+          "background": "#f78675",
+          "image": "/static/images/sd.png",
+          "wide": false
+        }
+      ],
+      [
+        {
+          "id": "5",
+          "name": "五年级",
+          "kind": "practice",
+          "url": "/pages-lianxi/shuxue/list?id=5",
+          "subtitle": "分数小数",
+          "background": "#A374FC",
+          "image": "/static/images/zt.png",
+          "wide": false
+        },
+        {
+          "id": "6",
+          "name": "六年级",
+          "kind": "practice",
+          "url": "/pages-lianxi/shuxue/list?id=6",
+          "subtitle": "百分数方程",
+          "background": "#69B86B",
+          "image": "/static/images/sd.png",
+          "wide": false
+        }
+      ],
+      [
+        {
+          "id": "7",
+          "name": "专项",
+          "kind": "practice",
+          "url": "/pages-lianxi/shuxue/list?id=7",
+          "subtitle": "时钟与人民币",
+          "background": "#1CBBB4",
+          "image": "/static/images/sm.png",
+          "wide": false
+        },
+        {
+          "id": "8",
+          "name": "几何图形",
+          "kind": "practice",
+          "url": "/pages-lianxi/shuxue/list?id=8",
+          "subtitle": "正方形，长方形",
+          "background": "#62B6F5",
+          "image": "/static/images/ym.png",
+          "wide": false
+        }
+      ],
+      [
+        {
+          "id": "games",
+          "name": "益智游戏",
+          "kind": "game",
+          "url": "/package-game/index/index",
+          "subtitle": "数字游戏",
+          "background": "linear-gradient(45deg, #0081ff, #1cbbb4)",
+          "image": "",
+          "wide": true
+        }
+      ],
+      [
+        {
+          "id": "vertical",
+          "name": "竖式计算",
+          "kind": "legacy",
+          "url": "/pages/shushi-demo/shushi-demo",
+          "subtitle": "竖式计算，挑战高手",
+          "background": "linear-gradient(45deg, #0081ff, #1cbbb4)",
+          "image": "",
+          "wide": true
+        }
+      ]
+    ],
+    "showHomeAd": false
+  }
+}

@@ -24,7 +24,7 @@
 .item-b{width:100%}
 .smb{background-color:#32aad1;overflow:hidden;position:relative}
 .kepd{background-color:#f5c92c}
-.bg-image{position:absolute}
+.bg-image{position:absolute; opacity:0}
 .sm-bg{height:100px;width:135px}
 .ym-bg{height:100px;width:173px}
 .small-txt{display:block;font-size:13px;text-align:left}
